@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>推荐学习 Pi · 结语</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 60%, #16314f 100%);
+            color: #ccd6f6;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .stars { position: absolute; width: 100%; height: 100%; z-index: 1; }
+
+        .star {
+            position: absolute;
+            background: #64ffda;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50%      { opacity: 0.8;  transform: scale(1.4); }
+        }
+
+        .container {
+            max-width: 1400px;
+            padding: 2.4rem 3.6rem;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: stretch; }
+
+        /* ---------- Pi card ---------- */
+        .pi-card {
+            background: rgba(17, 34, 64, 0.78);
+            border: 1px solid rgba(100, 255, 218, 0.32);
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pi-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #64ffda, transparent);
+        }
+
+        .pi-head {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .pi-logo {
+            width: 54px; height: 54px;
+            border-radius: 14px;
+            background: rgba(100, 255, 218, 0.12);
+            border: 1px solid rgba(100, 255, 218, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #64ffda;
+            flex-shrink: 0;
+        }
+
+        .pi-name { font-size: 1.9rem; font-weight: 700; color: #64ffda; line-height: 1.1; }
+        .pi-tag  { font-size: 0.92rem; color: #8892b0; margin-top: 0.25rem; }
+
+        .pi-motto {
+            background: rgba(10, 25, 47, 0.6);
+            border-left: 3px solid #64ffda;
+            border-radius: 0 10px 10px 0;
+            padding: 0.95rem 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .pi-motto-en {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: #ccd6f6;
+            line-height: 1.5;
+        }
+
+        .pi-motto-cn {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #64ffda;
+            margin-top: 0.45rem;
+        }
+
+        .pi-feats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .feat {
+            display: flex;
+            gap: 0.6rem;
+            font-size: 0.93rem;
+            line-height: 1.5;
+            color: #a8b2d1;
+        }
+
+        .feat i { color: #64ffda; font-size: 0.72rem; margin-top: 0.42rem; flex-shrink: 0; }
+        .feat code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.86rem;
+            color: #64ffda;
+        }
+
+        .pi-proof {
+            background: rgba(100, 255, 218, 0.08);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            border-radius: 10px;
+            padding: 0.9rem 1.1rem;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            color: #a8b2d1;
+        }
+
+        .pi-proof-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #64ffda;
+            margin-bottom: 0.4rem;
+        }
+
+        .pi-proof strong { color: #ccd6f6; }
+
+        /* ---------- closing ---------- */
+        .closing {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.6rem;
+        }
+
+        .formula-box {
+            background: rgba(17, 34, 64, 0.6);
+            border: 1px solid rgba(100, 255, 218, 0.25);
+            border-radius: 16px;
+            padding: 1.7rem 1.8rem;
+            text-align: center;
+        }
+
+        .formula {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .f-lead { font-size: 1.05rem; color: #8892b0; margin-bottom: 0.5rem; }
+
+        .f-base {
+            font-size: 3.1rem;
+            font-weight: 700;
+            color: #ccd6f6;
+            line-height: 1;
+        }
+
+        .f-base-sub {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #8892b0;
+            margin-top: 0.3rem;
+        }
+
+        .f-exp1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #64ffda;
+            margin-bottom: 1.6rem;
+        }
+
+        .f-exp2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffb75e;
+            margin-bottom: 3.1rem;
+        }
+
+        .formula-note {
+            font-size: 0.97rem;
+            line-height: 1.65;
+            color: #a8b2d1;
+            padding-top: 0.95rem;
+            border-top: 1px dashed rgba(100, 255, 218, 0.22);
+        }
+
+        .formula-note strong { color: #64ffda; }
+
+        .final-quote {
+            text-align: center;
+        }
+
+        .final-quote-text {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.45;
+            color: #ccd6f6;
+            text-shadow: 0 0 26px rgba(100, 255, 218, 0.22);
+        }
+
+        .final-quote-text .hl { color: #64ffda; }
+
+        .thanks {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #8892b0;
+        }
+
+        .thanks i { color: #64ffda; }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <div class="main">
+            <div class="pi-card">
+                <div class="pi-head">
+                    <div class="pi-logo">π</div>
+                    <div>
+                        <div class="pi-name">Pi</div>
+                        <div class="pi-tag">开源 Agent 运行框架 · 定位类似 Claude Code / Codex CLI / OpenCode，但更偏极简与可扩展</div>
+                    </div>
+                </div>
+
+                <div class="pi-motto">
+                    <div class="pi-motto-en">“There are many agent harnesses, but this one is yours.”</div>
+                    <div class="pi-motto-cn">有很多 Agent Harness，但这个是你的</div>
+                </div>
+
+                <div class="pi-feats">
+                    <div class="feat"><i class="fas fa-circle"></i><div>极简内核</div></div>
+                    <div class="feat"><i class="fas fa-circle"></i><div>默认工具很少：<code>read / write / edit / bash</code></div></div>
+                    <div class="feat"><i class="fas fa-circle"></i><div>支持任意大模型 Provider</div></div>
+                    <div class="feat"><i class="fas fa-circle"></i><div>支持 Skills、Extensions、MCP</div></div>
+                    <div class="feat"><i class="fas fa-circle"></i><div>可作为 CLI、SDK、RPC 使用</div></div>
+                    <div class="feat"><i class="fas fa-circle"></i><div>强调本地优先和可控性</div></div>
+                </div>
+
+                <div class="pi-proof">
+                    <div class="pi-proof-title"><i class="fas fa-link"></i>一个意外的交叉印证</div>
+                    飞猪《云端执行》那页的架构图里，<strong>Agent 执行器写的就是 Pi</strong>——它不只是个值得玩的开源项目，已经在生产交付链路里跑着了。
+                </div>
+            </div>
+
+            <div class="closing">
+                <div class="formula-box">
+                    <div class="f-lead">bilibili 那场的落点</div>
+                    <div class="formula">
+                        <div class="f-base">
+                            工程化
+                            <span class="f-base-sub">（确定性工程）</span>
+                        </div>
+                        <div class="f-exp1">自动化</div>
+                        <div class="f-exp2">智能化</div>
+                    </div>
+                    <div class="formula-note">
+                        智能化是指数，<strong>工程化是底数</strong>。<br>
+                        底数太小，指数再大也放不大
+                    </div>
+                </div>
+
+                <div class="final-quote">
+                    <div class="final-quote-text">
+                        代码不再稀缺之后，<br>
+                        最稀缺的是<span class="hl">让人放心的交付</span>
+                    </div>
+                    <div class="thanks">
+                        <i class="fas fa-comments"></i>
+                        以上就是我的收获，欢迎一起聊
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 70; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2.4 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

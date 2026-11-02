@@ -1,0 +1,104 @@
+{
+  "title": "QCon 2026 上海站 · 参会收获分享",
+  "author": "",
+  "description": "大模型正在重新定义软件：路线演进、确定性工程、评测与证据、团队协同",
+  "theme": {
+    "primaryColor": "#64ffda",
+    "secondaryColor": "#0a192f",
+    "fontFamily": "Inter, system-ui, -apple-system, sans-serif",
+    "transition": "fade"
+  },
+  "settings": {
+    "autoPlay": false,
+    "autoPlayInterval": 5000,
+    "loop": false,
+    "showProgress": true,
+    "showThumbnails": true,
+    "enableKeyboardNav": true,
+    "enableTouchNav": true,
+    "autoStartOnHome": false,
+    "autoFullscreenOnHome": false
+  },
+  "slides": [
+    {
+      "id": "slide-1",
+      "title": "大模型正在重新定义软件",
+      "file": "slide-1.html",
+      "visible": true,
+      "notes": "封面。说明这次分享来自 QCon 2026 上海站，重点消化两场演讲：bilibili《当代码不再稀缺》、飞猪《AI Native 交付大脑》。",
+      "duration": null
+    },
+    {
+      "id": "slide-2",
+      "title": "一句话收获 + 四条线",
+      "file": "slide-2.html",
+      "visible": true,
+      "notes": "先抛结论：代码不再稀缺之后，最稀缺的是让人放心的交付。然后交代四条线的先后关系——确定性补上，Loop 才压得下去；Loop 快了，评测才跑得起；评测可信了，协同才敢放手。",
+      "duration": null
+    },
+    {
+      "id": "slide-3",
+      "title": "路线演进：Prompt → Context → Harness → Loop",
+      "file": "slide-3.html",
+      "visible": true,
+      "notes": "每一步不是推翻前一步，而是瓶颈换了位置。重点讲「开 10 个 Agent 不等于快 10 倍」：并发不解决问题，环的长度才解决问题。AiCon 北京站已单独设 Loop & Graph Engineering 专题，可作旁证。",
+      "duration": null
+    },
+    {
+      "id": "slide-4",
+      "title": "AI 是放大器，不负责补短板",
+      "file": "slide-4.html",
+      "visible": true,
+      "notes": "同一个 AI 进不同的仓，结果相反，差别在有没有机器能查的规则。400 人一个仓、九成以上在用 Agent 是真实数据。「仓库的文件就是 AI 的老师」——它会忠实复制仓里的坏习惯。",
+      "duration": null
+    },
+    {
+      "id": "slide-5",
+      "title": "概率的归 Agent，确定的归工程",
+      "file": "slide-5.html",
+      "visible": true,
+      "notes": "本次分享的核心判断。Agent 输出是概率分布，天然不稳定，所以确定性的事封装成原子能力，一次写对、由机器守。左右两列可以请大家对照自己手上的活做分类。",
+      "duration": null
+    },
+    {
+      "id": "slide-6",
+      "title": "四个底座 + 「新」角标的例子",
+      "file": "slide-6.html",
+      "visible": true,
+      "notes": "约束 / 定位 / 验证 / 度量，四件事只回答一句：这个 MR 敢不敢直接合。顺序不能乱。角标例子是全场贯穿的案例：加个字段穿过 5 个地方，没契约时三端各错一种，而且两种错误连报错都没有。",
+      "duration": null
+    },
+    {
+      "id": "slide-7",
+      "title": "规则和工具会腐化",
+      "file": "slide-7.html",
+      "visible": true,
+      "notes": "最该带回团队的提醒。两篇论文数据：800 个项目中 82.3% 曾出现文档与代码不一致；AGENTS.md 类上下文文件并未普遍提高成功率、推理成本还 +20%。结论是与其堆会过时的文档，不如给它能查的工具。",
+      "duration": null
+    },
+    {
+      "id": "slide-8",
+      "title": "代码写完不算完，证据齐了才算完",
+      "file": "slide-8.html",
+      "visible": true,
+      "notes": "评测能力这一块。四份证据 = 造的数据 / 接口返回 / 页面 DOM / 网络和 Console。有了证据 Agent 自己知道改哪一层。构建数据说明验证要便宜大家才肯多跑。150 → 50 → <5 说明人还远没出环。",
+      "duration": null
+    },
+    {
+      "id": "slide-9",
+      "title": "个人提效 ≠ 团队交付提效",
+      "file": "slide-9.html",
+      "visible": true,
+      "notes": "切到飞猪那场。对齐需求、应对变化、验收结果都绕不过多角色。解法是把各环节 AI 小闭环串成端到端大闭环，关键是同一需求共享一份上下文。踩坑 GUI → LUI 很值得一说。",
+      "duration": null
+    },
+    {
+      "id": "slide-10",
+      "title": "推荐学习 Pi + 结语",
+      "file": "slide-10.html",
+      "visible": true,
+      "notes": "推荐 Pi，核心理念是「有很多 Agent Harness，但这个是你的」。顺带点出交叉印证：飞猪云端执行的 Agent 执行器就是 Pi。收尾落在交付能力 = 工程化^自动化^智能化，底数太小指数再大也放不大。",
+      "duration": null
+    }
+  ]
+}

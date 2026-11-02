@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>规则和工具会腐化</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: #ccd6f6;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 255, 218, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            padding: 2.4rem 3.6rem;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .page-head { margin-bottom: 1.7rem; }
+
+        h1 {
+            font-size: 2.85rem;
+            font-weight: 700;
+            color: #64ffda;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.28);
+            margin-bottom: 0.55rem;
+        }
+
+        .page-sub { font-size: 1.1rem; color: #8892b0; }
+        .page-sub strong { color: #ccd6f6; }
+
+        /* ---------- rot rows ---------- */
+        .rot-list { margin-bottom: 1.5rem; }
+
+        .rot {
+            display: grid;
+            grid-template-columns: 220px 1fr 1.25fr;
+            gap: 1.3rem;
+            align-items: center;
+            background: rgba(17, 34, 64, 0.68);
+            border: 1px solid rgba(255, 107, 107, 0.22);
+            border-radius: 12px;
+            padding: 1rem 1.4rem;
+            margin-bottom: 0.75rem;
+            opacity: 0;
+            transform: translateX(-16px);
+        }
+
+        .rot-name {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1.14rem;
+            font-weight: 700;
+            color: #ff9f9f;
+        }
+
+        .rot-name i { font-size: 1rem; }
+
+        .rot-what {
+            font-size: 0.97rem;
+            line-height: 1.55;
+            color: #a8b2d1;
+        }
+
+        .rot-what strong { color: #ccd6f6; }
+
+        .rot-proof {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #8892b0;
+            border-left: 2px solid rgba(100, 255, 218, 0.3);
+            padding-left: 0.95rem;
+        }
+
+        .rot-proof .num {
+            font-family: 'Courier New', monospace;
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: #64ffda;
+        }
+
+        .rot-proof .src { display: block; margin-top: 0.25rem; font-size: 0.8rem; color: #5a6885; font-style: italic; }
+
+        /* ---------- conclusion split ---------- */
+        .so-what {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.4rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .sw {
+            border-radius: 14px;
+            padding: 1.3rem 1.5rem;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            background: rgba(17, 34, 64, 0.62);
+        }
+
+        .sw.bad  { border-color: rgba(255, 107, 107, 0.32); background: rgba(255, 107, 107, 0.06); }
+        .sw.good { border-color: rgba(100, 255, 218, 0.45); background: rgba(100, 255, 218, 0.06); }
+
+        .sw-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+
+        .sw.bad  .sw-title { color: #ff9f9f; }
+        .sw.good .sw-title { color: #64ffda; }
+
+        .sw-item {
+            display: flex;
+            gap: 0.7rem;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #a8b2d1;
+            margin-bottom: 0.6rem;
+        }
+
+        .sw-item i { font-size: 0.75rem; margin-top: 0.4rem; flex-shrink: 0; }
+        .sw.bad  .sw-item i { color: #ff9f9f; }
+        .sw.good .sw-item i { color: #64ffda; }
+
+        .sw-code {
+            display: block;
+            font-family: 'Courier New', monospace;
+            font-size: 0.86rem;
+            color: #64ffda;
+            background: rgba(10, 25, 47, 0.7);
+            border: 1px solid rgba(100, 255, 218, 0.22);
+            border-radius: 6px;
+            padding: 0.55rem 0.7rem;
+            margin-top: 0.7rem;
+        }
+
+        .takeaway {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ccd6f6;
+            padding: 1.1rem 1.5rem;
+            background: rgba(100, 255, 218, 0.07);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            border-radius: 14px;
+        }
+
+        .takeaway .hl { color: #64ffda; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>给 AI 配的规则和工具，会烂，且烂得很快</h1>
+            <div class="page-sub">这页是我觉得<strong>最该带回来提醒大家</strong>的——我们都在往仓里堆 AGENTS.md，但堆了不等于有用</div>
+        </div>
+
+        <div class="rot-list">
+            <div class="rot">
+                <div class="rot-name"><i class="fas fa-hourglass-end"></i>文档会过时</div>
+                <div class="rot-what">代码改了文档没改，<strong>AI 拿着旧信息越写越自信</strong></div>
+                <div class="rot-proof">
+                    所分析的 800 个项目历史中，<span class="num">82.3%</span> 曾出现文档与代码不一致
+                    <span class="src">Detecting outdated code element references in software repository documentation</span>
+                </div>
+            </div>
+
+            <div class="rot">
+                <div class="rot-name"><i class="fas fa-weight-hanging"></i>老规则会拖后腿</div>
+                <div class="rot-what">模型变强了，<strong>当初的限制可能变成绊脚石</strong></div>
+                <div class="rot-proof">
+                    OpenAI 自己也在重新审视 skills 和 prompts 的写法
+                    <span class="src">Rethinking skills and prompts for GPT-6 Astra</span>
+                </div>
+            </div>
+
+            <div class="rot">
+                <div class="rot-name"><i class="fas fa-bandage"></i>补丁越贴越多</div>
+                <div class="rot-what">最后<strong>没人说得清，到底是哪条规则在起作用</strong></div>
+                <div class="rot-proof">
+                    上下文文件并没有普遍提高任务成功率，推理成本平均还增加 <span class="num">20%+</span>
+                    <span class="src">Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="so-what">
+            <div class="sw bad">
+                <div class="sw-title"><i class="fas fa-magnifying-glass"></i>靠猜（硬塞上下文）</div>
+                <div class="sw-item"><i class="fas fa-circle"></i>全仓搜 badge，冒出一堆同名字段</div>
+                <div class="sw-item"><i class="fas fa-circle"></i>问 RAG，索引可能还是上周的</div>
+                <div class="sw-item"><i class="fas fa-circle"></i>研发凭经验报：双端都看看吧</div>
+            </div>
+
+            <div class="sw good">
+                <div class="sw-title"><i class="fas fa-diagram-project"></i>直接问构建图</div>
+                <div class="sw-item"><i class="fas fa-circle"></i>谁依赖了这份契约？最后打进了哪些包？要跑哪些测试？</div>
+                <div class="sw-item"><i class="fas fa-circle"></i>构建挂了先重放失败的 action，看这次真正执行了什么</div>
+                <code class="sw-code">bazel query "rdeps(//..., :card_proto)"</code>
+            </div>
+        </div>
+
+        <div class="takeaway">
+            与其堆一份会过时的文档，不如<span class="hl">给它一个能查的工具</span>：规则写进构建和 CI，才活得过人员更替
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.rot').forEach((el, i) => {
+            setTimeout(() => {
+                el.style.transition = 'all 0.5s ease-out';
+                el.style.opacity = '1';
+                el.style.transform = 'translateX(0)';
+            }, 200 + i * 170);
+        });
+    </script>
+</body>
+</html>

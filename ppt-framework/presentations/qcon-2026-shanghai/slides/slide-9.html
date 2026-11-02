@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人提效 ≠ 团队交付提效</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: #ccd6f6;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 255, 218, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1420px;
+            padding: 2.3rem 3.6rem;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .page-head { margin-bottom: 1.5rem; }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ccd6f6;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 .neq { color: #ffb75e; font-size: 2.6rem; margin: 0 0.3rem; }
+        h1 .hl  { color: #64ffda; text-shadow: 0 0 20px rgba(100, 255, 218, 0.3); }
+
+        .page-sub { font-size: 1.1rem; color: #8892b0; }
+        .page-sub strong { color: #ccd6f6; }
+
+        /* ---------- needs ---------- */
+        .needs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .need {
+            background: rgba(17, 34, 64, 0.72);
+            border: 1px solid rgba(255, 183, 94, 0.28);
+            border-radius: 12px;
+            padding: 1.1rem 1.35rem;
+            display: flex;
+            gap: 0.95rem;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .need i { color: #ffb75e; font-size: 1.15rem; margin-top: 0.2rem; }
+        .need-name { font-size: 1.1rem; font-weight: 700; color: #ffb75e; margin-bottom: 0.3rem; }
+        .need-desc { font-size: 0.93rem; line-height: 1.5; color: #8892b0; }
+
+        /* ---------- loop diagram ---------- */
+        .flow-panel {
+            background: rgba(17, 34, 64, 0.62);
+            border: 1px solid rgba(100, 255, 218, 0.22);
+            border-radius: 16px;
+            padding: 1.4rem 1.7rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .flow-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+        }
+
+        .flow-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #64ffda;
+        }
+
+        .flow-tags { display: flex; gap: 0.55rem; }
+
+        .flow-tag {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #64ffda;
+            background: rgba(100, 255, 218, 0.1);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            border-radius: 999px;
+            padding: 0.26rem 0.8rem;
+        }
+
+        .ring-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .ring {
+            width: 118px; height: 118px;
+            border-radius: 50%;
+            border: 2px dashed rgba(100, 255, 218, 0.4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: rgba(100, 255, 218, 0.04);
+            animation: spinGlow 6s linear infinite;
+        }
+
+        @keyframes spinGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(100, 255, 218, 0.1); }
+            50%      { box-shadow: 0 0 26px rgba(100, 255, 218, 0.26); }
+        }
+
+        .ring-name { font-size: 1.3rem; font-weight: 700; color: #ccd6f6; }
+        .ring-sub  { font-size: 0.72rem; color: #8892b0; margin-top: 0.25rem; }
+
+        .ring-arrow { color: rgba(100, 255, 218, 0.55); font-size: 1rem; }
+
+        .driver {
+            text-align: center;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #64ffda;
+            padding: 0.6rem 0;
+            border-top: 1px dashed rgba(100, 255, 218, 0.25);
+            border-bottom: 1px dashed rgba(100, 255, 218, 0.25);
+        }
+
+        .ctx-row {
+            display: grid;
+            grid-template-columns: 150px repeat(3, 1fr);
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.1rem;
+        }
+
+        .ctx-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ccd6f6;
+            line-height: 1.4;
+        }
+
+        .ctx-label span { display: block; font-size: 0.8rem; color: #8892b0; font-weight: 400; margin-top: 0.2rem; }
+
+        .ctx-box {
+            background: rgba(10, 25, 47, 0.55);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+        }
+
+        .ctx-box-name { font-size: 0.93rem; font-weight: 600; color: #64ffda; margin-bottom: 0.25rem; }
+        .ctx-box-items { font-size: 0.84rem; line-height: 1.5; color: #8892b0; }
+
+        /* ---------- lesson ---------- */
+        .lesson {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1.4rem;
+            align-items: center;
+            background: rgba(100, 255, 218, 0.06);
+            border: 1px solid rgba(100, 255, 218, 0.28);
+            border-radius: 14px;
+            padding: 1.1rem 1.6rem;
+        }
+
+        .lesson-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: #64ffda;
+        }
+
+        .lesson-badge .gui { color: #8892b0; }
+
+        .lesson-text { font-size: 0.98rem; line-height: 1.6; color: #a8b2d1; }
+        .lesson-text strong { color: #ccd6f6; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>个人能力的增强 <span class="neq">≠</span> <span class="hl">团队交付能力的增强</span></h1>
+            <div class="page-sub">AI 可以帮个人更快地完成分析、开发和检查，<strong>但是</strong>生产级交付里，这三件事绕不过多角色协作</div>
+        </div>
+
+        <div class="needs">
+            <div class="need">
+                <i class="fas fa-handshake"></i>
+                <div>
+                    <div class="need-name">对齐需求</div>
+                    <div class="need-desc">产品、设计和研发共同确认范围、方案</div>
+                </div>
+            </div>
+            <div class="need">
+                <i class="fas fa-shuffle"></i>
+                <div>
+                    <div class="need-name">应对变化</div>
+                    <div class="need-desc">相关人员共同判断影响，同步调整设计和开发任务</div>
+                </div>
+            </div>
+            <div class="need">
+                <i class="fas fa-clipboard-list"></i>
+                <div>
+                    <div class="need-name">验收结果</div>
+                    <div class="need-desc">结合各侧实现，验证完整业务是否满足要求</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-panel">
+            <div class="flow-head">
+                <div class="flow-title"><i class="fas fa-infinity"></i>飞猪的解法：把各环节的小闭环，串成端到端大闭环</div>
+                <div class="flow-tags">
+                    <span class="flow-tag">共同目标</span>
+                    <span class="flow-tag">共享上下文</span>
+                    <span class="flow-tag">统一验证</span>
+                </div>
+            </div>
+
+            <div class="ring-row">
+                <div class="ring">
+                    <div class="ring-name">产品</div>
+                    <div class="ring-sub">AI Native 小闭环</div>
+                </div>
+                <div class="ring-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="ring">
+                    <div class="ring-name">设计</div>
+                    <div class="ring-sub">AI Native 小闭环</div>
+                </div>
+                <div class="ring-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="ring">
+                    <div class="ring-name">开发</div>
+                    <div class="ring-sub">AI Native 小闭环</div>
+                </div>
+                <div class="ring-arrow"><i class="fas fa-arrow-right"></i></div>
+                <div class="ring">
+                    <div class="ring-name">测试</div>
+                    <div class="ring-sub">AI Native 小闭环</div>
+                </div>
+            </div>
+
+            <div class="driver"><i class="fas fa-rotate-left"></i>　Agent 主导推动，需求变化或测试发现问题，回到相关环节调整</div>
+
+            <div class="ctx-row">
+                <div class="ctx-label">
+                    同一需求<br>共享一份上下文
+                    <span>不再靠人整理后分别转发给各自的 Agent</span>
+                </div>
+                <div class="ctx-box">
+                    <div class="ctx-box-name">项目背景</div>
+                    <div class="ctx-box-items">业务知识、仓库代码<br>工程规范、可用 Skill</div>
+                </div>
+                <div class="ctx-box">
+                    <div class="ctx-box-name">这次需求</div>
+                    <div class="ctx-box-items">PRD、设计稿、涉及仓库<br>需求范围、验收标准</div>
+                </div>
+                <div class="ctx-box">
+                    <div class="ctx-box-name">过程中的</div>
+                    <div class="ctx-box-items">澄清及补充、已有成果<br>任务进展、待解决问题</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lesson">
+            <div class="lesson-badge">
+                <span class="gui">GUI</span>
+                <i class="fas fa-arrow-right" style="font-size:0.9rem;"></i>
+                <span>LUI</span>
+            </div>
+            <div class="lesson-text">
+                他们最大的一个踩坑：早期以流程节点为主线、GUI 推动交付，<strong>结果要不断补按钮，页面越来越复杂</strong>。
+                现在改成以对话为主线，界面只用来呈现状态、共识与产物——这套交互也更适配「群聊 + 数字员工」的协作方式。
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.need').forEach((el, i) => {
+            setTimeout(() => {
+                el.style.transition = 'all 0.5s ease-out';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 200 + i * 150);
+        });
+    </script>
+</body>
+</html>

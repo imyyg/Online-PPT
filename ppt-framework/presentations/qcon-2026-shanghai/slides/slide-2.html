@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一句话收获</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: #ccd6f6;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 255, 218, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: 1;
+        }
+
+        .halo {
+            position: absolute;
+            width: 760px; height: 760px;
+            top: -22%; left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.10) 0%, transparent 65%);
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1320px;
+            padding: 3rem 4rem;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .quote-block {
+            text-align: center;
+            margin-bottom: 3.6rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(26px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .quote-mark {
+            font-size: 3.4rem;
+            color: rgba(100, 255, 218, 0.3);
+            line-height: 1;
+            margin-bottom: 0.6rem;
+        }
+
+        .quote-text {
+            font-size: 3.1rem;
+            font-weight: 700;
+            line-height: 1.38;
+            color: #ccd6f6;
+        }
+
+        .quote-text .hl {
+            color: #64ffda;
+            text-shadow: 0 0 24px rgba(100, 255, 218, 0.4);
+        }
+
+        .quote-attr {
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+            color: #8892b0;
+            letter-spacing: 0.04em;
+        }
+
+        .quote-sub {
+            margin-top: 0.9rem;
+            display: inline-block;
+            font-size: 1.1rem;
+            color: #a8b2d1;
+            border-left: 3px solid #64ffda;
+            padding-left: 1rem;
+            text-align: left;
+        }
+
+        .thread-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: #8892b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .thread-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(100,255,218,0.35), transparent);
+        }
+
+        .thread-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.4rem;
+        }
+
+        .thread-card {
+            background: rgba(17, 34, 64, 0.8);
+            border: 1px solid rgba(100, 255, 218, 0.22);
+            border-radius: 14px;
+            padding: 1.7rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .thread-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #64ffda, transparent);
+            opacity: 0.6;
+        }
+
+        .thread-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(100, 255, 218, 0.6);
+            box-shadow: 0 14px 40px rgba(100, 255, 218, 0.16);
+        }
+
+        .thread-num {
+            font-family: 'Courier New', monospace;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: rgba(100, 255, 218, 0.55);
+            letter-spacing: 0.08em;
+        }
+
+        .thread-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #64ffda;
+            margin: 0.7rem 0 0.8rem;
+        }
+
+        .thread-desc {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: #a8b2d1;
+        }
+
+        .thread-icon {
+            position: absolute;
+            right: 1.2rem; bottom: 1rem;
+            font-size: 2.4rem;
+            color: rgba(100, 255, 218, 0.1);
+        }
+
+        .footnote {
+            margin-top: 2.2rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #8892b0;
+        }
+
+        .footnote .arrow { color: #64ffda; margin: 0 0.55rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="halo"></div>
+
+    <div class="container">
+        <div class="quote-block">
+            <div class="quote-mark"><i class="fas fa-quote-left"></i></div>
+            <div class="quote-text">
+                代码不再稀缺之后，<br>
+                最稀缺的是<span class="hl">让人放心的交付</span>。
+            </div>
+            <div class="quote-attr">—— 全场给我冲击最大的一句，来自 bilibili 张忻正</div>
+            <div class="quote-sub">两场演讲听下来，大家在讨论的其实是同一件事：Agent 写得够快了，<strong style="color:#64ffda;">卡住的是"凭什么敢合"</strong>。</div>
+        </div>
+
+        <div class="thread-label">本次分享的四条线</div>
+
+        <div class="thread-grid">
+            <div class="thread-card">
+                <div class="thread-num">01</div>
+                <div class="thread-title">路线演进</div>
+                <div class="thread-desc">Prompt → Context → Harness → <strong style="color:#ccd6f6;">Loop</strong>，焦点为什么一路往后挪</div>
+                <i class="fas fa-route thread-icon"></i>
+            </div>
+
+            <div class="thread-card">
+                <div class="thread-num">02</div>
+                <div class="thread-title">确定性工程</div>
+                <div class="thread-desc">Agent 输出是概率分布，确定的事别交给它，封装成原子能力</div>
+                <i class="fas fa-shield-halved thread-icon"></i>
+            </div>
+
+            <div class="thread-card">
+                <div class="thread-num">03</div>
+                <div class="thread-title">评测与证据</div>
+                <div class="thread-desc">代码写完不算完，证据齐了才算完</div>
+                <i class="fas fa-clipboard-check thread-icon"></i>
+            </div>
+
+            <div class="thread-card">
+                <div class="thread-num">04</div>
+                <div class="thread-title">团队协同</div>
+                <div class="thread-desc">个人能力的增强 ≠ 团队交付能力的增强</div>
+                <i class="fas fa-people-group thread-icon"></i>
+            </div>
+        </div>
+
+        <div class="footnote">
+            四条线是有先后的：<span class="arrow">→</span>先把确定性补上，Loop 才压得下去；<span class="arrow">→</span>Loop 快了，评测才跑得起；<span class="arrow">→</span>评测可信了，协同才敢放手
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.thread-card').forEach((card, i) => {
+            setTimeout(() => {
+                card.style.transition = 'all 0.55s ease-out';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, 400 + i * 130);
+        });
+    </script>
+</body>
+</html>

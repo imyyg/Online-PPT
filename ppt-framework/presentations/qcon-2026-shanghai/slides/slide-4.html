@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 是放大器，不负责补短板</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: #ccd6f6;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 255, 218, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1380px;
+            padding: 2.8rem 3.8rem;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .page-head { margin-bottom: 2.1rem; }
+
+        h1 {
+            font-size: 2.9rem;
+            font-weight: 700;
+            color: #64ffda;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.28);
+            margin-bottom: 0.6rem;
+        }
+
+        .page-sub { font-size: 1.12rem; color: #8892b0; }
+
+        /* ---------- equation rows ---------- */
+        .eq-row {
+            display: grid;
+            grid-template-columns: 1fr 86px 1fr;
+            align-items: stretch;
+            gap: 1rem;
+            margin-bottom: 1.3rem;
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .box {
+            border-radius: 14px;
+            padding: 1.4rem 1.6rem;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            background: rgba(17, 34, 64, 0.72);
+        }
+
+        .box-label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ccd6f6;
+        }
+
+        .box-desc { font-size: 0.97rem; line-height: 1.6; color: #8892b0; }
+
+        .multiplier {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .multiplier .x { font-size: 1.15rem; color: #8892b0; margin-bottom: 0.1rem; }
+
+        .good .box-label { color: #64ffda; }
+        .good.result {
+            background: rgba(100, 255, 218, 0.1);
+            border-color: rgba(100, 255, 218, 0.5);
+        }
+        .good.result .box-label { color: #64ffda; }
+        .multiplier.good { color: #64ffda; }
+
+        .bad.result {
+            background: rgba(255, 107, 107, 0.09);
+            border-color: rgba(255, 107, 107, 0.38);
+        }
+        .bad.result .box-label { color: #ff9f9f; }
+        .multiplier.bad { color: #8892b0; }
+
+        .box .metric {
+            display: inline-block;
+            margin-top: 0.6rem;
+            font-family: 'Courier New', monospace;
+            font-size: 1.45rem;
+            font-weight: 700;
+        }
+
+        .good.result .metric { color: #64ffda; }
+        .bad.result .metric  { color: #ff9f9f; }
+
+        /* ---------- punch line ---------- */
+        .punch-line {
+            text-align: center;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ccd6f6;
+            margin: 1.9rem 0 1.8rem;
+        }
+
+        .punch-line .hl { color: #64ffda; }
+
+        /* ---------- bottom strip ---------- */
+        .strip {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 1.4rem;
+        }
+
+        .panel {
+            background: rgba(17, 34, 64, 0.65);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 14px;
+            padding: 1.4rem 1.6rem;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #64ffda;
+            margin-bottom: 0.9rem;
+        }
+
+        .scale-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .scale-num {
+            font-family: 'Courier New', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #64ffda;
+        }
+
+        .scale-txt { font-size: 0.97rem; color: #a8b2d1; }
+
+        .scale-note {
+            font-size: 0.9rem;
+            color: #8892b0;
+            padding-top: 0.7rem;
+            margin-top: 0.4rem;
+            border-top: 1px dashed rgba(100, 255, 218, 0.18);
+        }
+
+        .teacher-quote {
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #ccd6f6;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .teacher-quote .hl { color: #64ffda; }
+
+        .teacher-desc { font-size: 0.97rem; line-height: 1.65; color: #a8b2d1; }
+        .teacher-desc strong { color: #ccd6f6; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>AI 是放大器，不负责补短板</h1>
+            <div class="page-sub">同一个 AI，进不同的仓，结果完全相反——差别不在模型，在仓里有没有机器能查的规则</div>
+        </div>
+
+        <div class="eq-row">
+            <div class="box good">
+                <div class="box-label">工程扎实的地方</div>
+                <div class="box-desc">规则机器能查 · 结果能复现</div>
+            </div>
+            <div class="multiplier good">
+                <span class="x">×</span>AI
+            </div>
+            <div class="box good result">
+                <div class="box-label">交付真的变快</div>
+                <div class="box-desc">快 10 倍、100 倍都有可能</div>
+                <div class="metric">↑ 10~100×</div>
+            </div>
+        </div>
+
+        <div class="eq-row">
+            <div class="box">
+                <div class="box-label">规则只写在文档里的地方</div>
+                <div class="box-desc">靠人记、靠人看</div>
+            </div>
+            <div class="multiplier bad">
+                <span class="x">×</span>AI
+            </div>
+            <div class="box bad result">
+                <div class="box-label">问题扩散得一样快</div>
+                <div class="box-desc">回头再收拾，代价 10 倍不止</div>
+                <div class="metric">↓ 代价 10×+</div>
+            </div>
+        </div>
+
+        <div class="punch-line">
+            放大器不会帮你补规则，<span class="hl">只会让缺规则的后果来得更快</span>
+        </div>
+
+        <div class="strip">
+            <div class="panel">
+                <div class="panel-title"><i class="fas fa-users"></i>这不是假设</div>
+                <div class="scale-row">
+                    <div class="scale-num">400</div>
+                    <div class="scale-txt">人在一个仓里，<strong style="color:#ccd6f6;">九成以上在用 Agent</strong></div>
+                </div>
+                <div class="scale-note">
+                    团队突然多出 100 倍的"人"——review 还看得过来吗？CI 还排得过来吗？文档还跟得上吗？
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title"><i class="fas fa-graduation-cap"></i>一个很扎心的比喻</div>
+                <div class="teacher-quote">「仓库的文件，就是 AI 的<span class="hl">老师</span>。」</div>
+                <div class="teacher-desc">
+                    同一个 B 站做了 N 遍：老 Android 用协程（2875 处）、老 iOS 还是回调为主（5487 处）。
+                    <strong>AI 进了哪个仓，就学会哪一套</strong>——它会忠实复制仓里的坏习惯。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.eq-row').forEach((el, i) => {
+            setTimeout(() => {
+                el.style.transition = 'all 0.6s ease-out';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 250 + i * 300);
+        });
+    </script>
+</body>
+</html>

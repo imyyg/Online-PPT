@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>路线演进：从 Prompt 到 Loop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: #ccd6f6;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 255, 218, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            padding: 2.6rem 3.6rem;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .page-head { margin-bottom: 2.2rem; }
+
+        h1 {
+            font-size: 2.9rem;
+            font-weight: 700;
+            color: #64ffda;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.28);
+            margin-bottom: 0.6rem;
+        }
+
+        .page-sub { font-size: 1.12rem; color: #8892b0; }
+        .page-sub code {
+            font-family: 'Courier New', monospace;
+            color: #a8b2d1;
+            background: rgba(100, 255, 218, 0.07);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        /* ---------- timeline ---------- */
+        .rail {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.3rem;
+            margin-bottom: 2.1rem;
+        }
+
+        .rail::before {
+            content: '';
+            position: absolute;
+            top: 26px; left: 2%;
+            width: 76%; height: 2px;
+            background: linear-gradient(90deg,
+                rgba(100,255,218,0.18) 0%,
+                rgba(100,255,218,0.35) 55%,
+                #64ffda 100%);
+            z-index: 0;
+        }
+
+        .stage {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .dot {
+            width: 54px; height: 54px;
+            border-radius: 50%;
+            background: #112240;
+            border: 2px solid rgba(100, 255, 218, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: rgba(100, 255, 218, 0.7);
+            margin-bottom: 1.1rem;
+        }
+
+        .stage.now .dot {
+            border-color: #64ffda;
+            color: #64ffda;
+            box-shadow: 0 0 0 6px rgba(100, 255, 218, 0.08), 0 0 24px rgba(100, 255, 218, 0.45);
+            animation: beat 2.2s ease-in-out infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { box-shadow: 0 0 0 6px rgba(100,255,218,0.08), 0 0 20px rgba(100,255,218,0.35); }
+            50%      { box-shadow: 0 0 0 10px rgba(100,255,218,0.12), 0 0 32px rgba(100,255,218,0.6); }
+        }
+
+        .card {
+            background: rgba(17, 34, 64, 0.78);
+            border: 1px solid rgba(100, 255, 218, 0.18);
+            border-radius: 14px;
+            padding: 1.5rem 1.4rem;
+            flex: 1;
+            transition: all 0.35s ease;
+        }
+
+        .stage.now .card {
+            border-color: rgba(100, 255, 218, 0.55);
+            background: rgba(100, 255, 218, 0.07);
+            box-shadow: 0 10px 36px rgba(100, 255, 218, 0.14);
+        }
+
+        .card:hover { transform: translateY(-6px); border-color: rgba(100, 255, 218, 0.5); }
+
+        .stage-en {
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: #ccd6f6;
+            line-height: 1.3;
+            margin-bottom: 0.3rem;
+        }
+
+        .stage.now .stage-en { color: #64ffda; }
+
+        .stage-cn {
+            font-size: 0.95rem;
+            color: #8892b0;
+            margin-bottom: 1rem;
+        }
+
+        .stage-core {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #a8b2d1;
+            padding-top: 0.9rem;
+            border-top: 1px dashed rgba(100, 255, 218, 0.18);
+        }
+
+        .stage-core strong { color: #ccd6f6; font-weight: 600; }
+
+        .badge-now {
+            position: absolute;
+            top: -10px; right: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #0a192f;
+            background: #64ffda;
+            border-radius: 999px;
+            padding: 0.22rem 0.7rem;
+        }
+
+        /* ---------- bottom insight ---------- */
+        .insight {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 1.4rem;
+        }
+
+        .panel {
+            background: rgba(17, 34, 64, 0.65);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 14px;
+            padding: 1.5rem 1.7rem;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #64ffda;
+            margin-bottom: 1rem;
+        }
+
+        .lane { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; }
+        .lane-label { font-size: 0.88rem; color: #8892b0; width: 74px; flex-shrink: 0; }
+
+        .bar-single, .bar-ten {
+            flex: 1;
+            height: 26px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            padding: 0 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .bar-single {
+            background: rgba(100, 255, 218, 0.14);
+            border: 1px solid rgba(100, 255, 218, 0.3);
+            color: #a8b2d1;
+        }
+
+        .bar-ten {
+            background: rgba(255, 107, 107, 0.12);
+            border: 1px solid rgba(255, 107, 107, 0.35);
+            color: #ff9f9f;
+        }
+
+        .queue-stack { display: flex; flex-direction: column; gap: 2px; width: 26px; flex-shrink: 0; }
+        .queue-stack span { height: 3px; background: #64ffda; border-radius: 2px; opacity: 0.75; }
+
+        .punch {
+            margin-top: 1rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ccd6f6;
+            padding-top: 0.9rem;
+            border-top: 1px dashed rgba(100, 255, 218, 0.2);
+        }
+
+        .punch .hl { color: #64ffda; }
+
+        .evidence-item {
+            display: flex;
+            gap: 0.8rem;
+            font-size: 0.97rem;
+            line-height: 1.6;
+            color: #a8b2d1;
+            margin-bottom: 0.8rem;
+        }
+
+        .evidence-item i { color: #64ffda; margin-top: 0.3rem; font-size: 0.85rem; }
+        .evidence-item strong { color: #ccd6f6; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>路线演进：焦点一路往后挪</h1>
+            <div class="page-sub">
+                <code>Prompt</code> → <code>Context</code> → <code>Harness</code> → <code>Loop</code>　
+                每一步都不是推翻前一步，而是前一步做顺了之后，瓶颈换了地方
+            </div>
+        </div>
+
+        <div class="rail">
+            <div class="stage">
+                <div class="dot"><i class="fas fa-comment-dots"></i></div>
+                <div class="card">
+                    <div class="stage-en">Prompt<br>Engineering</div>
+                    <div class="stage-cn">把话说准</div>
+                    <div class="stage-core">琢磨怎么问。<strong>瓶颈</strong>：它不知道我的项目长什么样</div>
+                </div>
+            </div>
+
+            <div class="stage">
+                <div class="dot"><i class="fas fa-layer-group"></i></div>
+                <div class="card">
+                    <div class="stage-en">Context<br>Engineering</div>
+                    <div class="stage-cn">把料喂全</div>
+                    <div class="stage-core">喂代码、文档、规范。<strong>瓶颈</strong>：料给够了，它手上没工具去验</div>
+                </div>
+            </div>
+
+            <div class="stage">
+                <div class="dot"><i class="fas fa-screwdriver-wrench"></i></div>
+                <div class="card">
+                    <div class="stage-en">Harness<br>Engineering</div>
+                    <div class="stage-cn">把工具和规则配好</div>
+                    <div class="stage-core">给它能跑的构建、检查、测试。<strong>瓶颈</strong>：工具有了，但一轮反馈要等半小时</div>
+                </div>
+            </div>
+
+            <div class="stage now">
+                <div class="badge-now">现在</div>
+                <div class="dot"><i class="fas fa-rotate"></i></div>
+                <div class="card">
+                    <div class="stage-en">Loop<br>Engineering</div>
+                    <div class="stage-cn">把反馈环压短</div>
+                    <div class="stage-core">「改完 → 跑一遍 → 看结果」这一轮，<strong>压到分钟级</strong></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="insight">
+            <div class="panel">
+                <div class="panel-title"><i class="fas fa-triangle-exclamation"></i>开 10 个 Agent，不等于快 10 倍</div>
+
+                <div class="lane">
+                    <div class="lane-label">1 个 Agent</div>
+                    <div class="bar-single">改 → 等构建、等测试、等真机 → 看结果</div>
+                </div>
+
+                <div class="lane">
+                    <div class="lane-label">10 个 Agent</div>
+                    <div class="queue-stack">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="bar-ten">同一条队：排队等反馈，还可能互相改到同一处</div>
+                </div>
+
+                <div class="punch">
+                    并发不解决问题，<span class="hl">环的长度</span>才解决问题</div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title"><i class="fas fa-signs-post"></i>不只是我的感觉</div>
+                <div class="evidence-item">
+                    <i class="fas fa-circle"></i>
+                    <div>两场演讲的尾页都挂了 <strong>AiCon 北京站</strong>的专题列表，其中已经单独开出 <strong>Loop &amp; Graph Engineering</strong> 专题（腾讯 孙子荀 出品）</div>
+                </div>
+                <div class="evidence-item">
+                    <i class="fas fa-circle"></i>
+                    <div>bilibili 全场的落点就是一句：<strong>要压的是那一轮</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.stage').forEach((el, i) => {
+            setTimeout(() => {
+                el.style.transition = 'all 0.55s ease-out';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 220 + i * 180);
+        });
+    </script>
+</body>
+</html>

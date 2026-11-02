@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四个底座</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 100%);
+            color: #ccd6f6;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .grid-bg {
+            position: absolute; width: 100%; height: 100%;
+            background-image:
+                linear-gradient(rgba(100, 255, 218, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 255, 218, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            padding: 2.4rem 3.6rem;
+            z-index: 10;
+            position: relative;
+            width: 100%;
+        }
+
+        .page-head { margin-bottom: 1.7rem; }
+
+        h1 {
+            font-size: 2.85rem;
+            font-weight: 700;
+            color: #64ffda;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.28);
+            margin-bottom: 0.55rem;
+        }
+
+        .page-sub { font-size: 1.1rem; color: #8892b0; }
+        .page-sub strong { color: #ccd6f6; }
+
+        /* ---------- four pillars ---------- */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .pillar {
+            background: rgba(17, 34, 64, 0.78);
+            border: 1px solid rgba(100, 255, 218, 0.22);
+            border-radius: 14px;
+            padding: 1.4rem 1.3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        .pillar::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #64ffda, transparent);
+            opacity: 0.55;
+        }
+
+        .pillar:hover {
+            transform: translateY(-7px);
+            border-color: rgba(100, 255, 218, 0.6);
+            box-shadow: 0 14px 38px rgba(100, 255, 218, 0.15);
+        }
+
+        .pillar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.7rem;
+        }
+
+        .pillar-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #64ffda;
+        }
+
+        .pillar-idx {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: rgba(100, 255, 218, 0.4);
+        }
+
+        .pillar-q {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #ccd6f6;
+            margin-bottom: 0.7rem;
+        }
+
+        .pillar-how {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #8892b0;
+            padding-top: 0.7rem;
+            border-top: 1px dashed rgba(100, 255, 218, 0.18);
+        }
+
+        .order-note {
+            text-align: center;
+            font-size: 1.02rem;
+            color: #a8b2d1;
+            margin-bottom: 1.6rem;
+        }
+
+        .order-note .hl { color: #64ffda; font-weight: 600; }
+
+        /* ---------- case ---------- */
+        .case {
+            background: rgba(17, 34, 64, 0.62);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 16px;
+            padding: 1.4rem 1.7rem;
+        }
+
+        .case-head {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .case-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #64ffda;
+        }
+
+        .badge-demo {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #fff;
+            background: #e05252;
+            border-radius: 5px;
+            padding: 0.2rem 0.5rem;
+        }
+
+        .case-body {
+            display: grid;
+            grid-template-columns: 0.85fr 1.6fr;
+            gap: 1.6rem;
+            align-items: start;
+        }
+
+        .hop-chain {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .hop {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.93rem;
+            color: #a8b2d1;
+        }
+
+        .hop-dot {
+            width: 22px; height: 22px;
+            border-radius: 50%;
+            background: rgba(100, 255, 218, 0.12);
+            border: 1px solid rgba(100, 255, 218, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Courier New', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #64ffda;
+            flex-shrink: 0;
+        }
+
+        .hop-total {
+            margin-top: 0.6rem;
+            padding-top: 0.7rem;
+            border-top: 1px dashed rgba(100, 255, 218, 0.2);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ccd6f6;
+        }
+
+        .fail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.9rem;
+        }
+
+        .fail {
+            background: rgba(255, 107, 107, 0.07);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+        }
+
+        .fail-end {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #ff9f9f;
+            margin-bottom: 0.4rem;
+        }
+
+        .fail-code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            color: #a8b2d1;
+            background: rgba(10, 25, 47, 0.6);
+            border-radius: 5px;
+            padding: 0.35rem 0.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .fail-why { font-size: 0.86rem; line-height: 1.5; color: #8892b0; }
+
+        .case-foot {
+            margin-top: 1.1rem;
+            padding-top: 0.95rem;
+            border-top: 1px dashed rgba(100, 255, 218, 0.2);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #ccd6f6;
+            text-align: center;
+        }
+
+        .case-foot .hl { color: #64ffda; }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <div class="page-head">
+            <h1>四个底座：把工程规则拆成 Agent 能执行的闭环</h1>
+            <div class="page-sub">四件事合起来只回答一句话：<strong>这个 MR 敢不敢直接合</strong></div>
+        </div>
+
+        <div class="pillars">
+            <div class="pillar">
+                <div class="pillar-top">
+                    <div class="pillar-name">约束</div>
+                    <div class="pillar-idx">01</div>
+                </div>
+                <div class="pillar-q">「什么能写」</div>
+                <div class="pillar-how">规则写进构建，机器来查</div>
+            </div>
+
+            <div class="pillar">
+                <div class="pillar-top">
+                    <div class="pillar-name">定位</div>
+                    <div class="pillar-idx">02</div>
+                </div>
+                <div class="pillar-q">「该看哪里」</div>
+                <div class="pillar-how">让构建图划范围，别硬塞上下文</div>
+            </div>
+
+            <div class="pillar">
+                <div class="pillar-top">
+                    <div class="pillar-name">验证</div>
+                    <div class="pillar-idx">03</div>
+                </div>
+                <div class="pillar-q">「凭什么说对」</div>
+                <div class="pillar-how">证明用户真的看见了</div>
+            </div>
+
+            <div class="pillar">
+                <div class="pillar-top">
+                    <div class="pillar-name">度量</div>
+                    <div class="pillar-idx">04</div>
+                </div>
+                <div class="pillar-q">「敢不敢合」</div>
+                <div class="pillar-how">只数直接能合的 MR</div>
+            </div>
+        </div>
+
+        <div class="order-note">
+            顺序不能乱：<span class="hl">前一步没做，后一步只能靠猜</span>
+        </div>
+
+        <div class="case">
+            <div class="case-head">
+                <span class="badge-demo">新</span>
+                <div class="case-title">贯穿全场的例子：首页卡片加一个「新」角标</div>
+            </div>
+
+            <div class="case-body">
+                <div>
+                    <div class="hop-chain">
+                        <div class="hop"><div class="hop-dot">1</div>Service</div>
+                        <div class="hop"><div class="hop-dot">2</div>BFF</div>
+                        <div class="hop"><div class="hop-dot">3</div>Web 页面</div>
+                        <div class="hop"><div class="hop-dot">4</div>iOS 卡片</div>
+                        <div class="hop"><div class="hop-dot">5</div>Android 卡片</div>
+                    </div>
+                    <div class="hop-total">听着就是加个字段，<br>要穿过 5 个地方</div>
+                </div>
+
+                <div>
+                    <div class="fail-grid">
+                        <div class="fail">
+                            <div class="fail-end">iOS · 名字写错</div>
+                            <code class="fail-code">let badgeText: String?</code>
+                            <div class="fail-why">对不上，永远是空，角标不显示，<strong style="color:#ff9f9f;">也不报错</strong></div>
+                        </div>
+
+                        <div class="fail">
+                            <div class="fail-end">Android · 类型写错</div>
+                            <code class="fail-code">val badge: Int</code>
+                            <div class="fail-why">解析时报错，这张卡直接出问题</div>
+                        </div>
+
+                        <div class="fail">
+                            <div class="fail-end">Web · 漏写了</div>
+                            <code class="fail-code">// 漏写了 badge</code>
+                            <div class="fail-why">页面上没有角标，<strong style="color:#ff9f9f;">类型检查也不报错</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-foot">
+                契约里没有，各端就各写各的：漏了、写错了，<span class="hl">都要跑起来才知道</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.pillar').forEach((el, i) => {
+            setTimeout(() => {
+                el.style.transition = 'all 0.5s ease-out';
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            }, 200 + i * 150);
+        });
+    </script>
+</body>
+</html>
