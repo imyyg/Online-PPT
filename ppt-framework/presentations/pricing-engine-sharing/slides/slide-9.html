@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 2 · Shadow Verification</title>
+    <script src="../deck.js"></script>
+    <style>
+        .divider-body { align-items: center; }
+
+        .left9 { display: flex; flex-direction: column; }
+
+        .left9 .lead { font-size: 15px; max-width: 600px; margin-top: 18px; }
+
+        .compare {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 26px;
+        }
+
+        .compare .item b { font-size: 14px; }
+        .compare .item span { font-size: 12px; }
+
+        .poll { height: 330px; }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 02 · Shadow Verification</div>
+            </div>
+            <div class="page-no"><b>09</b> / 20</div>
+        </header>
+        <section class="divider-body">
+            <div class="left9">
+                <div class="big-part">02</div>
+                <div class="statement">代码对了<br>≠ <em>价格对了</em></div>
+                <p class="lead">单测、Code Review、QA 用例都过了，你敢直接切流吗？</p>
+                <div class="compare">
+                    <div class="item"><b>单元测试验证的是</b><span>"我理解的规则"：写进文档、被开发记住的那部分</span></div>
+                    <div class="item item-cyan"><b>产线订单记录的是</b><span>"老系统真实收的钱"：连没写进任何文档的隐含规则也在里面</span></div>
+                </div>
+            </div>
+            <div class="flip poll" data-reveal>
+                <div class="inner">
+                    <div class="face front">
+                        <div class="qno">◆ 举手投票</div>
+                        <div class="qtext">拿产线订单回放一遍新引擎，你觉得能挖出多少个<span style="color:var(--rose)">真问题</span>？</div>
+                        <div class="opts" style="grid-template-columns:1fr">
+                            <div class="opt"><b>A</b>0 – 5 个：重构做得很扎实</div>
+                            <div class="opt"><b>B</b>5 – 20 个：总有几个漏网之鱼</div>
+                            <div class="opt"><b>C</b>20 个以上：老系统的坑比想象的多</div>
+                        </div>
+                        <div class="tap">CLICK TO FLIP ↻</div>
+                    </div>
+                    <div class="face back">
+                        <div class="qno">ANSWER</div>
+                        <div class="answer">Part 3 揭晓</div>
+                        <p class="explain">先剧透一个定义：<b>真问题</b>是经过取证、数值对账、源码确认后，归因为某一方缺陷的差异。报告里的 FAIL 数量不算。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

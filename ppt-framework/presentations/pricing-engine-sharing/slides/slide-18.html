@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Compounding</title>
+    <script src="../deck.js"></script>
+    <style>
+        .top18 {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1.25fr 1fr 1fr 1fr;
+            margin-bottom: 12px;
+        }
+
+        .loop {
+            align-items: center;
+            display: grid;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            gap: 6px;
+            grid-template-columns: 1fr auto 1fr;
+        }
+
+        .loop div {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 6px 8px;
+            text-align: center;
+        }
+
+        .loop div.v { border-color: rgba(123, 77, 255, 0.45); color: var(--violet); font-weight: 700; }
+        .loop i { color: var(--accent); font-style: normal; font-weight: 700; }
+
+        .stat .bignum { font-size: 46px; }
+        .stat .kicker { margin-bottom: 8px; }
+        .stat .note-muted { margin-top: 6px; }
+
+        .grid18 {
+            display: grid;
+            flex: 1;
+            gap: 12px;
+            grid-template-columns: 1.1fr 1fr;
+            min-height: 0;
+        }
+
+        .six {
+            display: grid;
+            flex: 1;
+            gap: 7px;
+            grid-auto-rows: minmax(0, 1fr);
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .six .item { display: flex; flex-direction: column; justify-content: center; padding: 7px 10px; }
+        .six .item b { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+        .six .item span { font-size: 11px; }
+
+        .bar {
+            background: rgba(147, 166, 192, 0.18);
+            display: flex;
+            height: 30px;
+            margin: 10px 0 8px;
+            overflow: hidden;
+        }
+
+        .bar div {
+            align-items: center;
+            color: #fff;
+            display: flex;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            justify-content: center;
+            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            width: 0;
+        }
+
+        .bar .a { background: var(--cyan); }
+        .bar .b { background: var(--violet); min-width: 16px; }
+
+        .bar-legend {
+            color: var(--muted);
+            display: flex;
+            font-size: 11px;
+            gap: 14px;
+        }
+
+        .bar-legend i {
+            display: inline-block;
+            height: 8px;
+            margin-right: 5px;
+            width: 8px;
+        }
+
+        .scars {
+            display: grid;
+            gap: 6px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 02 · Codify</div>
+                <h1>Every Case Makes the <em>Next One Faster</em></h1>
+                <p class="lead">Workflow 最后一步（Step 6）：确诊的 case 自动沉淀进分析手册。新类型抽象成通用方法；判错了，就订正 RCA 并修订方法本身。</p>
+            </div>
+            <div class="page-no"><b>18</b> / 20</div>
+        </header>
+        <section class="top18">
+            <article class="card card-flat">
+                <div class="kicker">The Loop</div>
+                <div class="loop">
+                    <div>排查新 case</div><i>→</i><div>确诊 + 证据</div>
+                    <div class="v">路由时复用</div><i>←</i><div class="v">写回方法库</div>
+                </div>
+            </article>
+            <article class="card stat">
+                <div class="kicker">investigation-methods.md</div>
+                <div class="bignum"><span class="cu" data-to="1668">0</span><small>行</small></div>
+            </article>
+            <article class="card stat">
+                <div class="kicker">已定型 Method</div>
+                <div class="bignum" style="color:#017d8e"><span class="cu" data-to="27">0</span><small>条</small></div>
+            </article>
+            <article class="card stat">
+                <div class="kicker">Worked Example</div>
+                <div class="bignum" style="color:var(--violet)"><span class="cu" data-to="28">0</span><small>个</small></div>
+            </article>
+        </section>
+        <section class="grid18">
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">Fixed Format</div>
+                        <h2>每条方法固定六栏</h2>
+                    </div>
+                </div>
+                <div class="six">
+                    <div class="item"><b>Symptom Match</b><span>怎么识别这类差异</span></div>
+                    <div class="item item-cyan"><b>Pre-analysis</b><span>查库之前先做什么</span></div>
+                    <div class="item"><b>Query Steps</b><span>连接、库、表、SQL 模板</span></div>
+                    <div class="item item-cyan"><b>Decision Rules</b><span>什么结果判什么根因，<code>is_pricing_defect</code> 怎么取值</span></div>
+                    <div class="item item-amber"><b>Boundary</b><span>这条方法不覆盖什么</span></div>
+                    <div class="item item-violet"><b>Worked Example</b><span>真实订单号 + SQL + 数值对账全过程</span></div>
+                </div>
+            </article>
+            <article class="card card-accent">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">Compounding · Method U</div>
+                        <h2>213 单的报告，103 单批量归因</h2>
+                    </div>
+                </div>
+                <div class="bar"><div class="a" id="barA">101</div><div class="b" id="barB">2</div></div>
+                <div class="bar-legend">
+                    <span><i style="background:var(--cyan)"></i>差异字段完全干净</span>
+                    <span><i style="background:var(--violet)"></i>经促销跨 item 联动后仍自洽</span>
+                    <span><i style="background:rgba(147,166,192,.4)"></i>其余订单</span>
+                </div>
+                <div class="scars">
+                    <div class="item item-amber"><b>连"判错的历史"也保留</b><span>编号变更史、定性修正记录（如 Method A4 于 2026-07-24 修正），每条方法下还有"⛔ 已踩教训"小节。</span></div>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script>
+        Deck.styled.then(function () {
+            setTimeout(function () {
+                document.querySelectorAll('.cu').forEach(function (el) {
+                    Deck.countUp(el, Number(el.dataset.to), { duration: 1400 });
+                });
+                document.getElementById('barA').style.width = (101 / 213 * 100) + '%';
+                document.getElementById('barB').style.width = (2 / 213 * 100) + '%';
+            }, 300);
+        });
+    </script>
+</body>
+</html>

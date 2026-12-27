@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Replay</title>
+    <script src="../deck.js"></script>
+    <style>
+        .hflow { flex: 0 0 236px; }
+        .hflow .node b { font-size: 16px; }
+        .hflow .node span { font-size: 12.5px; }
+
+        .hflow .node .ic {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .hflow .node.skill {
+            background: linear-gradient(150deg, rgba(123, 77, 255, 0.13), #fff 58%);
+            border-color: rgba(123, 77, 255, 0.45);
+        }
+
+        .hflow .node.skill .step-no { color: var(--violet); }
+
+        .fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+        }
+
+        .fields i {
+            background: rgba(0, 178, 201, 0.1);
+            color: #017d8e;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-style: normal;
+            font-weight: 700;
+            padding: 2px 5px;
+        }
+
+        .row10 {
+            display: grid;
+            flex: 1;
+            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 16px;
+            min-height: 0;
+        }
+
+        .row10 .card { justify-content: center; }
+        .row10 .card h3 { font-size: 18px; margin-bottom: 10px; }
+        .row10 .note { font-size: 14.5px; line-height: 1.8; }
+    </style>
+</head>
+<body>
+    <main class="slide" data-steps="3">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 02 · Replay</div>
+                <h1>Replay Production, <em>Diff Every Cent</em></h1>
+                <p class="lead">思路很朴素：老系统已经替我们算好了"标准答案"，就是数据库里每笔订单真实收的钱。把同一笔订单交给新引擎再算一遍，逐字段对比。</p>
+            </div>
+            <div class="page-no"><b>10</b> / 20</div>
+        </header>
+        <section class="hflow">
+            <div class="node fx" data-step="1">
+                <div class="ic">🗄️</div>
+                <div class="step-no">01 · SOURCE</div>
+                <b>产线订单</b>
+                <span>ebd_main 里的原订单与金额明细，就是老链路的计算结果</span>
+            </div>
+            <div class="link fx" data-step="1">→</div>
+            <div class="node fx" data-step="1">
+                <div class="ic">🧩</div>
+                <div class="step-no">02 · BUILD</div>
+                <b>构造请求</b>
+                <span>按订单数据拼出 calculations API 需要的参数</span>
+            </div>
+            <div class="link fx" data-step="1">→</div>
+            <div class="node key fx" data-step="1">
+                <div class="ic">⚙️</div>
+                <div class="step-no">03 · CALL</div>
+                <b>QA 脚本调用新引擎</b>
+                <span>POST<br><code style="font-size:10px">/api/v1/pricing/</code><br><code style="font-size:10px">calculations</code></span>
+            </div>
+            <div class="link fx" data-step="2">→</div>
+            <div class="node fx" data-step="2">
+                <div class="ic">⚖️</div>
+                <div class="step-no">04 · DIFF</div>
+                <b>金额比对</b>
+                <span>新引擎返回 vs 原订单</span>
+                <div class="fields"><i>subtotal</i><i>shipping</i><i>promotion_discount</i><i>grand_total</i><i>item final_price</i></div>
+            </div>
+            <div class="link fx" data-step="2">→</div>
+            <div class="node fx" data-step="2">
+                <div class="ic">📊</div>
+                <div class="step-no">05 · REPORT</div>
+                <b>对比报告</b>
+                <span>Jenkins 构建产出 Allure 报告，每单 PASS / FAIL，附 request_id</span>
+            </div>
+            <div class="link fx" data-step="3">→</div>
+            <div class="node skill fx" data-step="3">
+                <div class="ic">🕵️</div>
+                <div class="step-no">06 · TRIAGE</div>
+                <b>差异分析</b>
+                <span>FAIL 订单交给 Pricing Shadow Triage Skill 定位根因</span>
+            </div>
+        </section>
+        <section class="row10">
+            <article class="card card-flat fx" data-step="1">
+                <h3>为什么叫 Shadow</h3>
+                <p class="note">新引擎在"影子"里跑：拿真实订单做输入，结果只用来对比，<b>不影响任何用户</b>，也不需要切一分流量。</p>
+            </article>
+            <article class="card card-flat fx" data-step="2">
+                <h3>为什么用产线数据</h3>
+                <p class="note">真实订单天然覆盖各种促销叠加、保险、积分、多 item 组合，这些组合靠人手写用例很难写全。</p>
+            </article>
+            <article class="card card-accent fx" data-step="3">
+                <h3>真正的工作量在第 06 步</h3>
+                <p class="note">跑报告只要按一下 Jenkins。<b>每个 FAIL 背后是什么原因</b>，才是最耗人的部分。</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

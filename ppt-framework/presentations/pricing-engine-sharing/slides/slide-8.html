@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Model</title>
+    <script src="../deck.js"></script>
+    <style>
+        .grid8 {
+            display: grid;
+            flex: 1;
+            gap: 14px;
+            grid-template-columns: 0.95fr 1.05fr;
+            min-height: 0;
+        }
+
+        .otable td { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; padding: 5px 8px; }
+        .otable td:first-child { font-size: 10.5px; }
+        .otable tr.spot td { background: rgba(208, 122, 0, 0.1); color: var(--amber); }
+        .otable tr.spot td:first-child { color: var(--amber); }
+
+        .tree {
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .right8 {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 0;
+        }
+
+        .right8 .card { flex: 1; }
+        .right8 .point p { font-size: 11.5px; }
+        .right8 .point i { min-width: 62px; }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 01 · Price Model</div>
+                <h1>The Life of a <em>PricingLine</em></h1>
+                <p class="lead">每个商品被拆成若干条 PricingLine。每条价格行一进 Pipeline 就带着三个价格，每过一个折扣 Stage 就追加一条折扣记录、下调 finalPrice。</p>
+            </div>
+            <div class="page-no"><b>08</b> / 20</div>
+        </header>
+        <section class="grid8">
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">enum PriceComponentType</div>
+                        <h2>10 种组件，各带两套分类</h2>
+                    </div>
+                </div>
+                <table class="otable">
+                    <thead><tr><th>Component</th><th>TaxCategory</th><th>PromotionCategory</th></tr></thead>
+                    <tbody>
+                        <tr><td>FRAME</td><td>FRAME</td><td>FRAME</td></tr>
+                        <tr><td>LENS_TYPE</td><td>LENS</td><td>LENS</td></tr>
+                        <tr><td>COLOR_TYPE</td><td>LENS</td><td>LENS</td></tr>
+                        <tr><td>LENS_INDEX</td><td>LENS</td><td>LENS</td></tr>
+                        <tr><td>LENS_COATING</td><td>LENS</td><td>LENS</td></tr>
+                        <tr><td>LENS_PACKAGE</td><td>LENS</td><td>LENS</td></tr>
+                        <tr><td>LENS_OPTION</td><td>LENS</td><td>LENS</td></tr>
+                        <tr class="spot"><td>LENS_OPTION_ADDON</td><td>ACCESSORY</td><td>LENS_OPTION</td></tr>
+                        <tr><td>ACCESSORY</td><td>ACCESSORY</td><td>ACCESSORY</td></tr>
+                        <tr><td>SERVICE</td><td>SERVICE</td><td>SERVICE</td></tr>
+                    </tbody>
+                </table>
+                <p class="note-muted" style="margin-top:auto;padding-top:8px">橙色这一行两套分类不对称，看起来像漏改了。它到底是 bug 还是有意为之，Part 2 揭晓。</p>
+            </article>
+            <div class="right8">
+                <div class="code tree">PricingLine
+ ├─ type          <span class="a">PriceComponentType</span>
+ ├─ price
+ │   ├─ retailPrice    <span class="c">// 原价（commerce-product）</span>
+ │   ├─ salesPrice     <span class="c">// 售价（commerce-product）</span>
+ │   ├─ finalPrice     <span class="c">// 每个折扣 Stage 原地下调</span>
+ │   └─ discounts[]    { type: <span class="s">promotion | insurance | credits | adjustment</span>, amount }
+ └─ taxes[]            <span class="c">// TAX Stage 直接回写到这条价格行</span></div>
+                <article class="card">
+                    <div class="points">
+                        <div class="point"><i>ALLOCATE</i><p>credits、adjustment 这类整单金额按比例分摊到组件，用 <b>LargestRemainderAllocator（最大余数法）</b>分配尾差，分完的总和和原金额<b>精确到分</b>。</p></div>
+                        <div class="point"><i>TOTAL</i><p><code>grand_total = items_subtotal + netShipping + tax + delivery_fee</code>。netShipping 是被 credits 抵扣后的运费，adjustment 不抵运费。</p></div>
+                        <div class="point"><i>PRECISION</i><p>金额全程用 BigDecimal，输出保留 2 位小数，HALF_UP。</p></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

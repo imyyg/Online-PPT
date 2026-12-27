@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Triage Is Hard</title>
+    <script src="../deck.js"></script>
+    <style>
+        .grid11 {
+            display: grid;
+            flex: 1;
+            gap: 14px;
+            grid-template-columns: 1fr 1fr;
+            min-height: 0;
+        }
+
+        .src {
+            display: grid;
+            flex: 1;
+            gap: 8px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .src .item {
+            align-items: center;
+            display: grid;
+            gap: 10px;
+            grid-template-columns: 30px 1fr;
+        }
+
+        .src .item .em { font-size: 20px; }
+        .src .item b { font-size: 13.5px; }
+        .src .item span { font-size: 11.5px; }
+
+        .ev {
+            display: grid;
+            flex: 1;
+            gap: 10px;
+            grid-template-columns: 1fr 1fr;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .ev .box {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 12px 14px;
+        }
+
+        .ev .box .k {
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .ev .box b { font-size: 14px; }
+
+        .ev .box span {
+            color: var(--muted);
+            font-size: 11.5px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 02 · The Hard Part</div>
+                <h1>A FAIL Is Only <em>the Beginning</em></h1>
+                <p class="lead">报告只告诉你"哪个字段差了多少"，不告诉你"为什么"。同样是差 1.5 元，背后可能是完全不同的原因。</p>
+            </div>
+            <div class="page-no"><b>11</b> / 20</div>
+        </header>
+        <section class="grid11">
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">Suspects</div>
+                        <h2>一个 FAIL，嫌疑人有好几个</h2>
+                    </div>
+                </div>
+                <div class="src">
+                    <div class="item"><span class="em">🧮</span><div><b>commerce-pricing 新引擎</b><span>移植时漏了规则，或者组件分类、scope 匹配写错</span></div></div>
+                    <div class="item item-violet"><span class="em">🎟️</span><div><b>commerce-promotion 促销引擎</b><span>scope × item 分配和老系统不一致</span></div></div>
+                    <div class="item item-amber"><span class="em">🐘</span><div><b>legacy PHP 的隐含规则</b><span>没写进任何文档、只存在于代码分支里的"老规矩"</span></div></div>
+                    <div class="item item-cyan"><span class="em">🚚</span><div><b>部署版本</b><span>修复已经合并，但被测环境部署的版本不一定包含那个 commit</span></div></div>
+                    <div class="item"><span class="em">🧪</span><div><b>验证脚本自己</b><span>报告里附带的报文是脚本另外调的，不等于引擎内部的真实调用</span></div></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">Evidence</div>
+                        <h2>证据散落在四类系统</h2>
+                    </div>
+                </div>
+                <div class="ev">
+                    <div class="box"><span class="k">DATABASE</span><b>自建 SQL 平台</b><span>只能网页操作；一页 25 行；order_id 等字段被脱敏</span></div>
+                    <div class="box"><span class="k">LOGS</span><b>ELK 日志平台</b><span>一次定价请求横跨 5 个服务，真实 SPI 报文只在这里</span></div>
+                    <div class="box"><span class="k">CODE</span><b>3 个代码库</b><span>pricing、promotion（Java）+ 老电商主站（PHP）</span></div>
+                    <div class="box"><span class="k">HISTORY</span><b>git 历史</b><span>某行代码当初为什么这样改，意图只能从提交记录里追</span></div>
+                </div>
+                <div class="strip" style="margin-top:12px">
+                    <strong>SO</strong>
+                    <p>跨系统、重复、要求严谨，这类活人做容易累、容易错。我把它写成了一个 Skill：<b>Pricing Shadow Triage</b>。</p>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

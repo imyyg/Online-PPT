@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Animation</title>
+    <script src="../deck.js"></script>
+    <style>
+        .header { margin-bottom: 6px; }
+
+        #cap {
+            min-height: 46px;
+            transition: opacity 0.25s;
+        }
+
+        #cap.fade { opacity: 0; }
+
+        #cap b { color: var(--ink); }
+
+        /* ---------- track ---------- */
+        .zone {
+            flex: 0 0 178px;
+            position: relative;
+        }
+
+        .track {
+            display: flex;
+            gap: 10px;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 46px;
+        }
+
+        .nd {
+            background: var(--glass-strong);
+            border: 1px solid var(--line);
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            flex: 1 1 0;
+            flex-direction: column;
+            height: 94px;
+            max-width: 160px;
+            min-width: 0;
+            overflow: hidden;
+            padding: 9px 10px;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            user-select: none;
+        }
+
+        .nd .top {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .nd .idx {
+            color: var(--faint);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .nd .badge {
+            border-radius: 2px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 2px 4px;
+        }
+
+        .nd b {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .nd .desc {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .nd .delta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: auto;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .nd.done .delta, .nd.hot .delta { opacity: 1; }
+        .delta.plus { color: #017d8e; }
+        .delta.minus { color: var(--rose); }
+        .delta.zero { color: var(--faint); }
+
+        .nd.fixed {
+            background: linear-gradient(160deg, rgba(23, 99, 255, 0.1), #fff 60%);
+            border-color: rgba(23, 99, 255, 0.4);
+        }
+
+        .nd.fixed .badge { background: var(--accent); color: #fff; }
+
+        .nd.hot {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(0, 178, 201, 0.25), 0 14px 30px -14px rgba(0, 178, 201, 0.8);
+            transform: translateY(-5px);
+        }
+
+        .nd.skip {
+            background: repeating-linear-gradient(135deg, rgba(147, 166, 192, 0.12) 0 6px, transparent 6px 12px), #fff;
+            opacity: 0.55;
+        }
+
+        .nd.skip b { text-decoration: line-through; }
+        .nd.skip .badge { background: var(--faint); color: #fff; }
+
+        .nd.hint .badge { background: var(--amber); color: #fff; }
+
+        .nd.unplugged {
+            border: 1px dashed var(--violet);
+            opacity: 0.5;
+            transform: translateY(-40px) rotate(-4deg);
+        }
+
+        .nd.unplugged .badge { background: var(--violet); color: #fff; }
+
+        .nd.absent {
+            border-width: 0;
+            flex-grow: 0;
+            margin-right: -10px;
+            max-width: 0;
+            opacity: 0;
+            padding-left: 0;
+            padding-right: 0;
+            transform: translateY(-90px);
+        }
+
+        .nd.fresh {
+            animation: dropin 1.6s ease;
+        }
+
+        @keyframes dropin {
+            0%, 60% { box-shadow: 0 0 0 4px rgba(10, 143, 106, 0.35); border-color: #0a8f6a; }
+            100% { box-shadow: none; }
+        }
+
+        .nd.shake { animation: shake 0.4s; }
+
+        @keyframes shake {
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .token {
+            align-items: center;
+            background: var(--ink);
+            border-radius: 999px;
+            box-shadow: 0 8px 18px -8px rgba(11, 27, 51, 0.7);
+            color: #fff;
+            display: flex;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            gap: 6px;
+            left: 0;
+            letter-spacing: 0.04em;
+            opacity: 0;
+            padding: 5px 10px;
+            position: absolute;
+            top: 150px;
+            transform: translateX(-50%);
+            transition: left 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .token::before {
+            background: var(--cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--cyan);
+            content: '';
+            height: 7px;
+            width: 7px;
+        }
+
+        .token.show { opacity: 1; }
+
+        .bean {
+            background: #fff;
+            border: 1px solid rgba(10, 143, 106, 0.5);
+            color: #0a8f6a;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            opacity: 0;
+            padding: 4px 8px;
+            pointer-events: none;
+            position: absolute;
+            top: 4px;
+            transform: translateX(-50%) translateY(-10px);
+            transition: all 0.5s;
+            white-space: nowrap;
+        }
+
+        .bean.show { opacity: 1; transform: translateX(-50%); }
+
+        /* ---------- executor strip ---------- */
+        .exec {
+            align-items: center;
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .exec .code {
+            flex: 1;
+            font-size: 10px;
+            padding: 6px 12px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 6px;
+        }
+
+        .legend span {
+            border-radius: 2px;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8.5px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 3px 5px;
+        }
+
+        /* ---------- bottom panels ---------- */
+        .panels {
+            display: grid;
+            flex: 1;
+            gap: 12px;
+            grid-template-columns: 1fr 1.08fr 1.08fr;
+            min-height: 0;
+        }
+
+        .panels .card {
+            padding: 12px 14px;
+        }
+
+        .ph {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .ph .kicker { margin: 0; }
+
+        .yml {
+            flex: 1;
+            font-size: 11px;
+            line-height: 1.5;
+            padding: 8px 12px;
+        }
+
+        .yml .ln { display: block; transition: all 0.4s; }
+        .yml .ln.new { max-height: 0; opacity: 0; }
+        .yml .ln.new.show { background: rgba(126, 240, 183, 0.14); max-height: 20px; opacity: 1; }
+        .yml .ln.off { color: #ff8db0; opacity: 0.55; text-decoration: line-through; }
+        .yml .ln.flash { background: rgba(98, 227, 242, 0.22); }
+        .yml .loc { display: none; }
+        .yml.override .loc { display: block; }
+        .yml.override .loc-empty { display: none; }
+
+        .req {
+            display: grid;
+            gap: 6px;
+        }
+
+        .sw {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--line-soft);
+            cursor: pointer;
+            display: grid;
+            gap: 8px;
+            grid-template-columns: 26px 1fr auto;
+            padding: 6px 8px;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .sw:hover { background: rgba(123, 77, 255, 0.06); }
+
+        .sw .knob {
+            background: rgba(147, 166, 192, 0.35);
+            border-radius: 999px;
+            height: 14px;
+            position: relative;
+            transition: background 0.25s;
+            width: 26px;
+        }
+
+        .sw .knob::after {
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            content: '';
+            height: 10px;
+            left: 2px;
+            position: absolute;
+            top: 2px;
+            transition: left 0.25s;
+            width: 10px;
+        }
+
+        .sw.on .knob { background: var(--cyan); }
+        .sw.on .knob::after { left: 14px; }
+
+        .sw b {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+        }
+
+        .sw b small {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .sw span {
+            color: var(--faint);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+        }
+
+        .readout {
+            align-items: baseline;
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        .readout .bignum {
+            font-size: 40px;
+        }
+
+        .readout .bignum::before {
+            color: var(--faint);
+            content: '$';
+            font-size: 0.5em;
+            margin-right: 2px;
+        }
+
+        .run-btn {
+            background: var(--accent);
+            border: 0;
+            border-radius: 2px;
+            color: #fff;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 6px 10px;
+        }
+
+        .run-btn:hover { background: #0f50d6; }
+
+        .log {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            gap: 2px;
+            justify-content: flex-end;
+            margin-top: 6px;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .log div {
+            animation: logIn 0.3s ease;
+            border-bottom: 1px dashed var(--line-soft);
+            color: var(--ink-soft);
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+
+        .log div em { font-style: normal; font-weight: 700; }
+        .log .s { color: var(--faint); }
+
+        @keyframes logIn {
+            from { opacity: 0; transform: translateY(6px); }
+        }
+    </style>
+</head>
+<body>
+    <main class="slide" data-steps="5">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 01 · Pipeline · Live Demo</div>
+                <h1>One Pipeline, <em>Hot-Pluggable</em> Stages</h1>
+                <p class="lead" id="cap"></p>
+            </div>
+            <div class="page-no"><b>06</b> / 20</div>
+        </header>
+
+        <section class="zone" id="zone">
+            <div class="bean" id="bean">+ @PipelineStageBinding(ADJUSTMENT)</div>
+            <div class="track" id="track"></div>
+            <div class="token" id="token">PricingSummary</div>
+        </section>
+
+        <div class="exec">
+            <div class="code"><span class="c">// PipelineExecutor.run()</span>  itemsSubtotal → <span class="k">for</span> (stage : ctx.getStages()) <span class="k">if</span> (!<span class="r">shouldSkip</span>(stage, input)) handlers.get(stage).<span class="a">handle</span>(…) → grandTotal</div>
+            <div class="legend">
+                <span style="background:var(--accent)">FIXED</span>
+                <span style="background:var(--faint)">SKIP 请求级</span>
+                <span style="background:var(--violet)">OUT 配置级</span>
+                <span style="background:var(--amber)">HINT</span>
+            </div>
+        </div>
+
+        <section class="panels">
+            <article class="card">
+                <div class="ph"><div class="kicker">application.yml</div><span class="pill">配置层</span></div>
+                <div class="code yml" id="yml"></div>
+            </article>
+            <article class="card">
+                <div class="ph"><div class="kicker">Request · 点击切换</div><span class="pill pill-play">请求层</span></div>
+                <div class="req" id="req"></div>
+            </article>
+            <article class="card card-accent">
+                <div class="ph"><div class="kicker">Running Total · 示例数据</div><button class="run-btn" id="run" type="button">▶ RUN</button></div>
+                <div class="readout"><div class="bignum" id="total">0.00</div><span class="note-muted" style="font-size:10px">税率按 8% 简化</span></div>
+                <div class="log" id="log"></div>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            /* Example numbers only. Stage order, fixed bookends and skip rules mirror
+               PipelineExecutor + application.yml on commerce-pricing master. */
+            var STAGES = [
+                { id: 'ITEMS_SUBTOTAL', desc: '解析价格行', fixed: true, delta: function () { return 120; } },
+                { id: 'INSURANCE', desc: '保险折扣', delta: function () { return -10; },
+                  skip: function (r) { return !r.insurance && 'toggle.insurance = false'; } },
+                { id: 'PROMOTION', desc: '促销折扣', delta: function () { return -11; },
+                  skip: function (r) { return !r.promotions && '没传 promotions'; } },
+                { id: 'SHIPPING', desc: '运费', delta: function (t, r) { return r.address ? 5.95 : 0; } },
+                { id: 'CREDITS', desc: '积分抵扣', delta: function () { return -5; },
+                  skip: function (r) { return !r.credits && '没传 credits'; } },
+                { id: 'ADJUSTMENT', desc: '客服减免', isNew: true, delta: function () { return -3; },
+                  skip: function (r) { return !r.adjustment && '没传 adjustment'; } },
+                { id: 'TAX', desc: '税费', delta: function (t) { return Math.round(t * 8) / 100; },
+                  skip: function (r) { return !r.address && '没传 shipping_address'; } },
+                { id: 'DELIVERY_FEE', desc: 'CO 配送费', delta: function () { return 0.28; },
+                  skip: function (r) { return !r.address && '没传 shipping_address'; } },
+                { id: 'GRAND_TOTAL', desc: '汇总定稿', fixed: true, delta: function () { return 0; } }
+            ];
+            var CONFIG_ORDER = ['INSURANCE', 'PROMOTION', 'SHIPPING', 'CREDITS', 'ADJUSTMENT', 'TAX', 'DELIVERY_FEE'];
+            var REQ = [
+                { key: 'address', label: 'shipping_address', val: '"US · CO"', note: 'SHIPPING / TAX / DELIVERY' },
+                { key: 'promotions', label: 'promotions', val: '[{id}]', note: 'PROMOTION' },
+                { key: 'credits', label: 'credits', val: '"5.00"', note: 'CREDITS' },
+                { key: 'adjustment', label: 'adjustment', val: '"3.00"', note: 'ADJUSTMENT' },
+                { key: 'insurance', label: 'toggle.insurance', val: '配置中心', note: 'INSURANCE' }
+            ];
+            var CAPTIONS = [
+                '这是 IST-28210 之前的 Pipeline：<b>首尾两个 Stage 固定</b>，中间的 Stage 由 <code>application.yml</code> 的 stages 列表决定启用与顺序。按 → 开始。',
+                '① 完整执行：<b>PricingSummary</b> 是唯一的共享状态，依次流经每个 Stage，被原地写入价格行、折扣、运费和税。',
+                '② 请求级跳过：不传 <code>shipping_address</code>，TAX 和 DELIVERY_FEE 被跳过；SHIPPING 不跳过，只算"再买多少免运费"的提示（hint-only）。',
+                '③ 代码级插入（真实案例 IST-28210）：新增 Handler + <code>@PipelineStageBinding</code> + 配置加一行，ADJUSTMENT 就进到了 CREDITS 和 TAX 之间。',
+                '④ 配置级拔插：locale 覆盖 stages 列表后，没列出的 Stage 直接不执行。图中 locale 仅为示例，当前 <code>locales: {}</code> 为空。',
+                '◆ 现场互动：<b>点击 Stage 卡片</b>把它从配置里拔掉或插回，<b>点击请求参数</b>切换开关，Pipeline 会自动重跑。谁来试试？'
+            ];
+
+            var state = { installed: false, plugged: {}, req: {}, override: false };
+            var runId = 0, autoTimer = null;
+            var track = document.getElementById('track');
+            var token = document.getElementById('token');
+            var totalEl = document.getElementById('total');
+            var logEl = document.getElementById('log');
+            var ymlEl = document.getElementById('yml');
+            var reqEl = document.getElementById('req');
+            var capEl = document.getElementById('cap');
+            var nodes = {};
+
+            function fmt(n) { return (n < 0 ? '−' : '+') + Math.abs(n).toFixed(2); }
+
+            /* ---- build DOM ---- */
+            STAGES.forEach(function (s, i) {
+                var el = document.createElement('div');
+                el.className = 'nd' + (s.fixed ? ' fixed' : '');
+                el.innerHTML = '<div class="top"><span class="idx">' + String(i + 1).padStart(2, '0') +
+                    '</span><span class="badge"></span></div><b>' + s.id + '</b><span class="desc">' +
+                    s.desc + '</span><span class="delta"></span>';
+                el.addEventListener('click', function () { onNodeClick(s, el); });
+                track.appendChild(el);
+                nodes[s.id] = el;
+            });
+
+            var ymlHtml = '<span class="ln">pricing:</span><span class="ln">  defaults:</span><span class="ln">    stages:</span>';
+            CONFIG_ORDER.forEach(function (id) {
+                ymlHtml += '<span class="ln' + (id === 'ADJUSTMENT' ? ' new' : '') + '" data-ln="' + id + '">' +
+                    (id === 'ADJUSTMENT' ? '<span class="g">+</span>' : ' ') + '     - <span class="a">' + id + '</span></span>';
+            });
+            ymlHtml += '<span class="ln loc-empty">  locales: <span class="s">{}</span></span>' +
+                '<span class="ln loc">  locales:</span>' +
+                '<span class="ln loc">    <span class="s">en-XX</span>:   <span class="c"># 示例</span></span>' +
+                '<span class="ln loc">      stages: [<span class="a">PROMOTION</span>, <span class="a">SHIPPING</span>, <span class="a">TAX</span>]</span>';
+            ymlEl.innerHTML = ymlHtml;
+
+            REQ.forEach(function (q) {
+                var el = document.createElement('div');
+                el.className = 'sw';
+                el.dataset.key = q.key;
+                el.innerHTML = '<div class="knob"></div><b>' + q.label + ' <small>' + q.val + '</small></b><span>' + q.note + '</span>';
+                el.addEventListener('click', function () {
+                    state.req[q.key] = !state.req[q.key];
+                    paint();
+                    scheduleRun();
+                });
+                reqEl.appendChild(el);
+            });
+
+            /* ---- state → view ---- */
+            function inConfig(id) {
+                if (state.override) return ['PROMOTION', 'SHIPPING', 'TAX'].indexOf(id) >= 0;
+                return !!state.plugged[id];
+            }
+
+            function status(s) {
+                if (s.fixed) return { kind: 'run' };
+                if (s.isNew && !state.installed) return { kind: 'absent' };
+                if (!inConfig(s.id)) return { kind: 'out' };
+                var why = s.skip && s.skip(state.req);
+                if (why) return { kind: 'skip', why: why };
+                if (s.id === 'SHIPPING' && !state.req.address) return { kind: 'hint' };
+                return { kind: 'run' };
+            }
+
+            function paint() {
+                STAGES.forEach(function (s) {
+                    var el = nodes[s.id];
+                    var st = status(s);
+                    el.classList.toggle('absent', st.kind === 'absent');
+                    el.classList.toggle('unplugged', st.kind === 'out');
+                    el.classList.toggle('skip', st.kind === 'skip');
+                    el.classList.toggle('hint', st.kind === 'hint');
+                    el.querySelector('.badge').textContent =
+                        s.fixed ? 'FIXED' : st.kind === 'out' ? 'OUT' : st.kind === 'skip' ? 'SKIP' :
+                        st.kind === 'hint' ? 'HINT' : '';
+                });
+                ymlEl.classList.toggle('override', state.override);
+                CONFIG_ORDER.forEach(function (id) {
+                    var ln = ymlEl.querySelector('[data-ln="' + id + '"]');
+                    if (id === 'ADJUSTMENT') ln.classList.toggle('show', state.installed);
+                    ln.classList.toggle('off', !state.override && !state.plugged[id]);
+                });
+                reqEl.querySelectorAll('.sw').forEach(function (el) {
+                    el.classList.toggle('on', !!state.req[el.dataset.key]);
+                });
+            }
+
+            function clearRun() {
+                runId++;
+                token.classList.remove('show');
+                STAGES.forEach(function (s) {
+                    nodes[s.id].classList.remove('hot', 'done');
+                    nodes[s.id].querySelector('.delta').textContent = '';
+                });
+                totalEl.dataset.v = 0;
+                totalEl.textContent = '0.00';
+                logEl.innerHTML = '';
+            }
+
+            function log(left, right, cls) {
+                var d = document.createElement('div');
+                if (cls) d.className = cls;
+                d.innerHTML = '<span>' + left + '</span><em>' + (right || '') + '</em>';
+                logEl.appendChild(d);
+                while (logEl.children.length > 7) logEl.removeChild(logEl.firstChild);
+            }
+
+            function moveToken(el) {
+                var zr = document.getElementById('zone').getBoundingClientRect();
+                var r = el.getBoundingClientRect();
+                var scale = zr.width / document.getElementById('zone').offsetWidth || 1;
+                token.style.left = ((r.left - zr.left + r.width / 2) / scale) + 'px';
+                token.classList.add('show');
+            }
+
+            async function run() {
+                clearRun();
+                var id = runId;
+                var total = 0;
+                for (var i = 0; i < STAGES.length; i++) {
+                    var s = STAGES[i];
+                    var el = nodes[s.id];
+                    var st = status(s);
+                    if (st.kind === 'absent') continue;
+                    moveToken(el);
+                    await Deck.sleep(st.kind === 'run' || st.kind === 'hint' ? 380 : 220);
+                    if (id !== runId) return;
+                    if (st.kind === 'out') {
+                        log(s.id, '不在 stages 列表', 's');
+                    } else if (st.kind === 'skip') {
+                        log(s.id, 'skip · ' + st.why, 's');
+                    } else {
+                        el.classList.add('hot');
+                        var d = s.delta(total, state.req);
+                        if (s.id === 'GRAND_TOTAL') {
+                            log('GRAND_TOTAL', 'grand_total = ' + total.toFixed(2));
+                        } else if (st.kind === 'hint') {
+                            log('SHIPPING', 'hint-only · 不计运费');
+                        } else {
+                            total = Math.round((total + d) * 100) / 100;
+                            log(s.id, fmt(d));
+                        }
+                        var dEl = el.querySelector('.delta');
+                        dEl.className = 'delta ' + (s.id === 'GRAND_TOTAL' ? 'plus' : d > 0 ? 'plus' : d < 0 ? 'minus' : 'zero');
+                        dEl.textContent = s.id === 'GRAND_TOTAL' ? '= ' + total.toFixed(2) : st.kind === 'hint' ? 'hint' : fmt(d);
+                        Deck.countUp(totalEl, total, { decimals: 2, duration: 420 });
+                        await Deck.sleep(520);
+                        if (id !== runId) return;
+                        el.classList.remove('hot');
+                        el.classList.add('done');
+                    }
+                }
+            }
+
+            function scheduleRun() {
+                clearTimeout(autoTimer);
+                autoTimer = setTimeout(run, 350);
+            }
+
+            function onNodeClick(s, el) {
+                if (s.fixed) {
+                    el.classList.remove('shake');
+                    void el.offsetWidth;
+                    el.classList.add('shake');
+                    log(s.id, '首尾固定，拔不掉', 's');
+                    return;
+                }
+                if (s.isNew && !state.installed) return;
+                if (state.override) state.override = false;
+                state.plugged[s.id] = !state.plugged[s.id];
+                paint();
+                scheduleRun();
+            }
+
+            /* ---- steps ---- */
+            function base() {
+                state.installed = false;
+                state.override = false;
+                state.plugged = {};
+                CONFIG_ORDER.forEach(function (id) { state.plugged[id] = true; });
+                state.req = { address: true, promotions: true, credits: true, adjustment: false, insurance: true };
+            }
+
+            function setCaption(html) {
+                capEl.classList.add('fade');
+                setTimeout(function () { capEl.innerHTML = html; capEl.classList.remove('fade'); }, 200);
+            }
+
+            var bean = document.getElementById('bean');
+
+            function applyStep(n) {
+                clearTimeout(autoTimer);
+                clearRun();
+                base();
+                bean.classList.remove('show');
+                nodes.ADJUSTMENT.classList.remove('fresh');
+                if (n === 2) state.req.address = false;
+                if (n >= 3) { state.installed = true; state.req.adjustment = true; }
+                if (n === 4) state.override = true;
+                paint();
+                setCaption(CAPTIONS[n]);
+                if (n === 3) {
+                    setTimeout(function () {
+                        var zr = document.getElementById('zone');
+                        bean.style.left = (nodes.ADJUSTMENT.offsetLeft + nodes.ADJUSTMENT.offsetWidth / 2) + 'px';
+                        bean.classList.add('show');
+                        nodes.ADJUSTMENT.classList.add('fresh');
+                        var ln = ymlEl.querySelector('[data-ln="ADJUSTMENT"]');
+                        ln.classList.add('flash');
+                        setTimeout(function () { ln.classList.remove('flash'); }, 1600);
+                    }, 560);
+                    autoTimer = setTimeout(run, 1300);
+                } else if (n >= 1 && n <= 4) {
+                    autoTimer = setTimeout(run, 400);
+                }
+            }
+
+            document.getElementById('run').addEventListener('click', run);
+            Deck.onStep(applyStep);
+        })();
+    </script>
+</body>
+</html>

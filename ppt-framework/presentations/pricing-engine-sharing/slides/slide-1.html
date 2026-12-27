@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover</title>
+    <script src="../deck.js"></script>
+    <style>
+        .cover {
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1.35fr 1fr;
+            padding-top: 58px;
+        }
+
+        .cover-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cover-title {
+            font-size: 62px;
+            letter-spacing: -0.025em;
+            line-height: 1.04;
+            margin-top: 10px;
+        }
+
+        .cover-sub {
+            color: var(--ink-soft);
+            font-size: 17px;
+            line-height: 1.7;
+            margin-top: 22px;
+            max-width: 640px;
+        }
+
+        .parts {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: auto;
+        }
+
+        .part {
+            background: var(--glass);
+            border: 1px solid var(--line);
+            border-top: 2px solid var(--accent);
+            padding: 12px 14px;
+        }
+
+        .part:nth-child(2) { border-top-color: var(--cyan); }
+        .part:nth-child(3) { border-top-color: var(--violet); }
+
+        .part i {
+            color: var(--faint);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-style: normal;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .part b {
+            display: block;
+            font-size: 15px;
+            margin: 5px 0 4px;
+        }
+
+        .part span {
+            color: var(--muted);
+            font-size: 11.5px;
+            line-height: 1.5;
+        }
+
+        .byline {
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            margin-top: 16px;
+        }
+
+        .byline b { color: var(--accent); }
+
+        /* vertical mini pipeline */
+        .visual {
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .rail {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding-left: 34px;
+            position: relative;
+        }
+
+        .rail::before {
+            background: linear-gradient(var(--accent), var(--cyan), var(--violet));
+            bottom: 14px;
+            content: '';
+            left: 13px;
+            opacity: 0.35;
+            position: absolute;
+            top: 14px;
+            width: 2px;
+        }
+
+        .pulse {
+            animation: travel 5.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            background: var(--cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px rgba(0, 178, 201, 0.18), 0 0 18px rgba(0, 178, 201, 0.7);
+            height: 12px;
+            left: 8px;
+            position: absolute;
+            top: 8px;
+            width: 12px;
+        }
+
+        @keyframes travel {
+            0% { transform: translateY(0); }
+            92%, 100% { transform: translateY(var(--rail-h, 380px)); }
+        }
+
+        .st {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--line);
+            display: flex;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            gap: 10px;
+            justify-content: space-between;
+            letter-spacing: 0.06em;
+            padding: 8px 12px;
+        }
+
+        .st small {
+            color: var(--faint);
+            font-size: 9.5px;
+            letter-spacing: 0.1em;
+        }
+
+        .st.fixed { border-left: 3px solid var(--accent); }
+    </style>
+</head>
+<body>
+    <main class="slide cover">
+        <section class="cover-main">
+            <div class="eyebrow">IT Sharing · commerce-pricing</div>
+            <h1 class="cover-title">Rebuild the Price,<br><em>Prove It Right</em></h1>
+            <p class="cover-sub">一条可热插拔的定价 Pipeline，以及我们怎样用产线订单回放，证明重构后的 Pricing Engine 和老系统算得一样准。</p>
+            <div class="parts">
+                <div class="part"><i>PART 01</i><b>Pipeline 设计</b><span>注解绑定 · 配置编排 · 请求级跳过</span></div>
+                <div class="part"><i>PART 02</i><b>订单回放 Shadow 验证</b><span>产线订单回放 · Skill 辅助根因分析</span></div>
+                <div class="part"><i>PART 03</i><b>数据与收获</b><span>跑了多少单 · 抓到多少真问题</span></div>
+            </div>
+            <div class="byline"><b>Aidan</b> · 40 min + Q&amp;A</div>
+        </section>
+        <section class="visual">
+            <div class="rail" id="rail">
+                <div class="pulse" id="pulse"></div>
+                <div class="st fixed">ITEMS_SUBTOTAL <small>FIXED</small></div>
+                <div class="st">INSURANCE</div>
+                <div class="st">PROMOTION</div>
+                <div class="st">SHIPPING</div>
+                <div class="st">CREDITS</div>
+                <div class="st">ADJUSTMENT</div>
+                <div class="st">TAX</div>
+                <div class="st">DELIVERY_FEE</div>
+                <div class="st fixed">GRAND_TOTAL <small>FIXED</small></div>
+            </div>
+        </section>
+    </main>
+    <script>
+        Deck.styled.then(function () {
+            var rail = document.getElementById('rail');
+            document.getElementById('pulse').style.setProperty('--rail-h', (rail.offsetHeight - 28) + 'px');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence Tools</title>
+    <script src="../deck.js"></script>
+    <style>
+        .grid13 {
+            display: grid;
+            flex: 1;
+            gap: 14px;
+            grid-template-columns: 1fr 1fr;
+            min-height: 0;
+        }
+
+        .grid13 .card { gap: 10px; }
+        .grid13 .code { font-size: 10.5px; }
+        .grid13 .point p { font-size: 11.5px; }
+        .grid13 .point i { min-width: 58px; }
+
+        .slow {
+            display: grid;
+            gap: 8px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .slow div {
+            background: rgba(224, 52, 107, 0.06);
+            border: 1px solid rgba(224, 52, 107, 0.2);
+            padding: 7px 9px;
+        }
+
+        .slow b {
+            color: var(--rose);
+            display: block;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .slow span { color: var(--muted); font-size: 10.5px; }
+
+        .chain {
+            font-size: 10.5px;
+            line-height: 1.55;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 02 · Evidence Tools</div>
+                <h1>Two Platforms, <em>Two Strategies</em></h1>
+                <p class="lead">同样是"让 AI 自己去查"，SQL 平台用浏览器自动化，ELK 则故意绕开浏览器、直接走 REST。用哪种方式，取决于平台和网络的实际条件。</p>
+            </div>
+            <div class="page-no"><b>13</b> / 20</div>
+        </header>
+        <section class="grid13">
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">run_sql.mjs · Playwright</div>
+                        <h2>把 SQL 网页平台当接口用</h2>
+                    </div>
+                    <span class="pill">Browser</span>
+                </div>
+                <div class="code">node scripts/run_sql.mjs --connection <span class="s">"Prod [Prod]"</span> \
+  --database <span class="s">"ebd_main"</span> --sql <span class="s">"SELECT ..."</span> --json-out /tmp/q.json
+<span class="c"># → { ok, connection, sql, columns[], rows[], rowCount }</span></div>
+                <div class="points">
+                    <div class="point"><i>SESSION</i><p>首次登录后会话存进 <code>.pw-profile/</code>，之后免登录</p></div>
+                    <div class="point"><i>ENV</i><p><code>environments.json</code> 改一个 <code>current</code> 字段，就能在 pre-gray / prod 之间切换</p></div>
+                    <div class="point"><i>READ-ONLY</i><p>只允许 SELECT、EXPLAIN、SHOW</p></div>
+                    <div class="point"><i>INSPECT</i><p><code>--inspect</code> 导出页面结构 + 截图，平台改版时用来重新对齐选择器</p></div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">query_elk.mjs · Plain REST</div>
+                        <h2>ELK：故意不用 Playwright</h2>
+                    </div>
+                    <span class="pill pill-rose">No Browser</span>
+                </div>
+                <div class="slow">
+                    <div><b>~20 s</b><span>单个静态文件加载</span></div>
+                    <div><b>56</b><span>首屏静态文件数</span></div>
+                    <div><b>150–180 s</b><span>冷启动到登录页</span></div>
+                </div>
+                <p class="note">OpenSearch Dashboards 7.10 在当前网络下太慢，浏览器自动化又慢又不稳。改成两个 REST 调用：<code>POST /auth/login</code> 换 session cookie，再带 cookie 调 <code>/api/console/proxy</code> 发 OpenSearch query DSL。</p>
+                <div class="code chain"><span class="c"># --request-id &lt;uuid&gt;，按时间升序 = 完整时序</span>
+commerce-pricing 收到请求
+  → commerce-product        <span class="c">request / response 报文</span>
+  → commerce-promotion      <span class="c">calculate 的 scope × item 分配矩阵</span>
+  → integration-insurance
+  → commerce-customer
+  → pricing 自己的 <span class="r">WARN</span>         <span class="c">如 insurance reconciliation mismatch</span>
+  → 返回响应</div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

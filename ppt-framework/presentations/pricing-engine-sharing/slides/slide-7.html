@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot-Plug in Three Layers</title>
+    <script src="../deck.js"></script>
+    <style>
+        .grid7 {
+            display: grid;
+            flex: 1;
+            gap: 14px;
+            grid-template-columns: 0.92fr 1.08fr;
+            min-height: 0;
+        }
+
+        .layer-row {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--line-soft);
+            border-left: 3px solid var(--accent);
+            display: grid;
+            gap: 4px 12px;
+            grid-template-columns: 64px 1fr;
+            padding: 10px 12px;
+        }
+
+        .layer-row.cfg { border-left-color: var(--cyan); }
+        .layer-row.req { border-left-color: var(--violet); }
+
+        .layer-row .lv {
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            grid-row: span 2;
+            letter-spacing: 0.06em;
+            padding-top: 2px;
+        }
+
+        .layer-row.cfg .lv { color: #017d8e; }
+        .layer-row.req .lv { color: var(--violet); }
+
+        .layer-row b { font-size: 13.5px; }
+
+        .layer-row span {
+            color: var(--ink-soft);
+            font-size: 11.5px;
+            line-height: 1.6;
+        }
+
+        .rows {
+            display: grid;
+            flex: 1;
+            gap: 9px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .diff {
+            display: grid;
+            gap: 4px;
+            margin-top: 10px;
+        }
+
+        .diff div {
+            display: grid;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            gap: 8px;
+            grid-template-columns: 1fr auto;
+        }
+
+        .diff div span:last-child { color: #0a8f6a; font-weight: 700; }
+
+        .right {
+            display: grid;
+            gap: 12px;
+            grid-template-rows: auto 1fr;
+            min-height: 0;
+        }
+
+        .flip.mini { min-height: 128px; }
+        .flip.mini .qtext { font-size: 14.5px; }
+        .flip.mini .opts { grid-template-columns: repeat(3, 1fr); margin-top: 10px; }
+        .flip.mini .opt { font-size: 11.5px; padding: 6px 8px; }
+        .flip.mini .answer { font-size: 20px; }
+        .flip.mini .explain { font-size: 12px; margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 01 · Hot-Pluggable</div>
+                <h1>Plug In at <em>Three Layers</em></h1>
+                <p class="lead">刚才的动画对应三个层次：代码层决定"有哪些 Stage"，配置层决定"跑哪些、按什么顺序"，请求层决定"这一次跳过哪些"。</p>
+            </div>
+            <div class="page-no"><b>07</b> / 20</div>
+        </header>
+        <section class="grid7">
+            <article class="card">
+                <div class="rows">
+                    <div class="layer-row">
+                        <div class="lv">CODE</div>
+                        <b>新增 Stage：注解绑定，启动自注册</b>
+                        <span>实现 <code>StageHandler</code>，类上标 <code>@PipelineStageBinding</code>。Spring 注入全部 Handler，按注解组装成 <code>EnumMap</code>，执行器不用知道具体有哪些 Handler。</span>
+                    </div>
+                    <div class="layer-row cfg">
+                        <div class="lv">CONFIG</div>
+                        <b>启停 + 排序：一个列表</b>
+                        <span><code>pricing.defaults.stages</code> 同时决定启用哪些、按什么顺序；<code>locales.{locale}.stages</code> 可整体覆盖。首尾 ITEMS_SUBTOTAL / GRAND_TOTAL 写死在执行器里，配置改不到。</span>
+                    </div>
+                    <div class="layer-row req">
+                        <div class="lv">REQUEST</div>
+                        <b>按请求跳过：同一条 Pipeline，不同执行深度</b>
+                        <span>没传 promotions / credits / adjustment 就跳过对应 Stage；没传地址跳过 TAX、DELIVERY_FEE；<code>toggle.insurance</code> 关闭则跳过 INSURANCE。Cart 页和 Checkout 页共用一个 API。</span>
+                    </div>
+                </div>
+                <div class="strip">
+                    <strong>IST-28210</strong>
+                    <div class="diff" style="margin:0;flex:1">
+                        <div><span>enums/PipelineStage.java</span><span>+1 ADJUSTMENT</span></div>
+                        <div><span>resources/application.yml</span><span>+1 - ADJUSTMENT</span></div>
+                        <div><span>stage/AdjustmentStageHandler.java</span><span>新文件</span></div>
+                        <div><span>pipeline/PipelineExecutor.java</span><span>+1 条 skip 规则</span></div>
+                    </div>
+                </div>
+            </article>
+            <div class="right">
+                <div class="code"><span class="k">@Component</span>
+<span class="k">@PipelineStageBinding</span>(PipelineStage.<span class="a">ADJUSTMENT</span>)
+<span class="k">public class</span> AdjustmentStageHandler <span class="k">implements</span> StageHandler {
+    <span class="k">public void</span> <span class="a">handle</span>(LocalePricingConfig ctx, PricingPipelineRequest input,
+                       PricingSummary summary) { <span class="c">/* 按比例分摊到 item 组件 */</span> }
+}
+
+<span class="c">// PipelineExecutor：启动时把所有 StageHandler Bean 装进 EnumMap</span>
+<span class="k">for</span> (StageHandler handler : beans) {
+    PipelineStageBinding b =
+            findAnnotation(handler.getClass(), PipelineStageBinding.<span class="k">class</span>);
+    StageHandler existing = map.<span class="a">computeIfAbsent</span>(b.value(), k -> handler);
+    <span class="k">if</span> (existing != handler)
+        <span class="k">throw new</span> <span class="r">IllegalStateException</span>(<span class="s">"Duplicate @PipelineStageBinding ..."</span>);
+}</div>
+                <div class="flip mini" data-reveal>
+                    <div class="inner">
+                        <div class="face front">
+                            <div class="qno">◆ QUICK QUIZ</div>
+                            <div class="qtext">如果有人不小心让两个 Handler 绑定了同一个 Stage，会发生什么？</div>
+                            <div class="opts">
+                                <div class="opt"><b>A</b>后加载的覆盖</div>
+                                <div class="opt"><b>B</b>两个都执行</div>
+                                <div class="opt"><b>C</b>服务启动失败</div>
+                            </div>
+                            <div class="tap">CLICK ↻</div>
+                        </div>
+                        <div class="face back">
+                            <div class="qno">ANSWER</div>
+                            <div class="answer">C · 启动直接失败</div>
+                            <p class="explain">组装 EnumMap 时发现重复绑定就抛 <code>IllegalStateException</code>。<b>Fail fast</b>：冲突在启动时暴露，带不到线上。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="strip strip-amber">
+            <strong>坦白局</strong>
+            <p>请求级 skip 规则目前集中在 <code>PipelineExecutor#shouldSkip*</code>，每加一个可选 Stage，执行器还要改一处；而 <code>AdjustmentStageHandler</code> 内部已经有同样的判断。改进方向：让 Handler 自己声明是否适用，执行器就能对扩展<b>完全封闭</b>。</p>
+        </div>
+    </main>
+</body>
+</html>

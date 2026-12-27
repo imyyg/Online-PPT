@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triage Skill Overview</title>
+    <script src="../deck.js"></script>
+    <style>
+        .hflow { flex: 0 0 360px; }
+        .hflow .node span { font-size: 12.5px; line-height: 1.6; }
+
+        .hflow .node { padding: 12px 12px; }
+        .hflow .node b { font-size: 17px; }
+        .hflow .node .tool {
+            background: rgba(23, 99, 255, 0.05);
+            border-left: 2px solid var(--accent);
+            color: var(--ink-soft);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            line-height: 1.5;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+            padding: 6px 7px;
+        }
+
+        .hflow .node.ev { flex: 1.9 1 0; }
+        .hflow .node.ev .tool { font-size: 11px; padding: 8px 9px; }
+        .hflow .node.ev .tool b { display: inline; font-size: 10.5px; color: var(--accent); }
+
+        .hflow .node.gate { background: linear-gradient(160deg, rgba(224, 52, 107, 0.08), #fff 55%); border-color: rgba(224, 52, 107, 0.35); }
+        .hflow .node.gate .step-no { color: var(--rose); }
+        .hflow .node.loop { background: linear-gradient(160deg, rgba(123, 77, 255, 0.12), #fff 55%); border-color: rgba(123, 77, 255, 0.45); }
+        .hflow .node.loop .step-no { color: var(--violet); }
+
+        .note-tag {
+            color: var(--rose);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: auto;
+            padding-top: 8px;
+        }
+
+        .loopback {
+            align-items: center;
+            border: 2px dashed rgba(123, 77, 255, 0.45);
+            border-top: 0;
+            color: var(--violet);
+            display: flex;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            height: 26px;
+            justify-content: center;
+            letter-spacing: 0.06em;
+            margin: 0 6% 0 63%;
+        }
+
+        .bottom12 {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 1fr 1fr;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide" data-steps="3">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Part 02 · Pricing Shadow Triage Skill</div>
+                <h1>From Report to <em>Root Cause</em></h1>
+                <p class="lead">输入一个 Jenkins build 号或一份本地 HTML 报告，Skill 会逐单取证、判定、出报告，最后把新学到的排查方法写回方法库。</p>
+            </div>
+            <div class="page-no"><b>12</b> / 20</div>
+        </header>
+        <section class="hflow">
+            <div class="node fx" data-step="1">
+                <div class="step-no">INPUT</div>
+                <b>输入</b>
+                <span>Jenkins build 号（支持 <code>77,82,87-90</code> 区间）或本地 HTML 报告</span>
+            </div>
+            <div class="link fx" data-step="1">→</div>
+            <div class="node fx" data-step="1">
+                <div class="step-no">PARSE</div>
+                <b>解析</b>
+                <span>8 并发拉取 Allure 报告，自动抽出每单的 request_id</span>
+                <div class="tool">fetch_allure_curl.py<br>parse_allure.py</div>
+            </div>
+            <div class="link fx" data-step="1">→</div>
+            <div class="node fx" data-step="1">
+                <div class="step-no">ROUTE</div>
+                <b>路由</b>
+                <span>按差异字段 + promo_id 分桶，派给对应的排查方法</span>
+                <div class="tool">triage_signature.py</div>
+                <div class="note-tag">只分诊，不下结论</div>
+            </div>
+            <div class="link fx" data-step="2">→</div>
+            <div class="node key ev fx" data-step="2">
+                <div class="step-no">EVIDENCE</div>
+                <b>取证</b>
+                <div class="tool"><b>run_sql.mjs</b> · Playwright → SQL 平台 → ebd_main（只读）</div>
+                <div class="tool"><b>query_elk.mjs</b> · REST → ELK → 全链路真实 SPI 报文</div>
+                <div class="tool"><b>代码分析</b> · pricing / promotion / 老 PHP + git log</div>
+                <div class="tool"><b>报文静态数据</b> · migration op_total、pricing request / response</div>
+            </div>
+            <div class="link fx" data-step="3">→</div>
+            <div class="node gate fx" data-step="3">
+                <div class="step-no">JUDGE</div>
+                <b>判定</b>
+                <span>27 条排查方法，必须<b style="display:inline;font-size:11.5px">数值对账</b>通过</span>
+                <div class="note-tag">confirmed / pending</div>
+            </div>
+            <div class="link fx" data-step="3">→</div>
+            <div class="node fx" data-step="3">
+                <div class="step-no">OUTPUT</div>
+                <b>产出</b>
+                <span>HTML 批注报告、Excel、按方法聚合的根因汇总</span>
+            </div>
+            <div class="link fx" data-step="3">→</div>
+            <div class="node loop fx" data-step="3">
+                <div class="step-no">CODIFY</div>
+                <b>沉淀</b>
+                <span>新类型抽象成通用方法；判错了就订正结论、修订方法</span>
+            </div>
+        </section>
+        <div class="loopback fx" data-step="3">↺ 回写 investigation-methods.md，下次判定直接复用</div>
+        <section class="bottom12">
+            <div class="strip fx" data-step="3">
+                <strong>彩蛋</strong>
+                <p>发现了吗？这个 Skill 本身也是<b>一条 Pipeline</b>：每个阶段职责单一，取证手段可以按需增加。</p>
+            </div>
+            <div class="strip strip-amber fx" data-step="3">
+                <strong>RULE</strong>
+                <p>结论必须附证据：<b>SQL + 结果 / ELK 报文 / 报告数值 / 源码位置</b>，四选一，<code>rca.json</code> 里 evidence 是必填字段。</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

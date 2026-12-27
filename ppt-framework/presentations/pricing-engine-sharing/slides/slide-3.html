@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warm-up Quiz</title>
+    <script src="../deck.js"></script>
+    <style>
+        .quiz {
+            display: grid;
+            flex: 1;
+            gap: 16px;
+            grid-template-columns: repeat(3, 1fr);
+            min-height: 0;
+        }
+
+        .chips-sm {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 12px;
+        }
+
+        .chips-sm span {
+            background: rgba(23, 99, 255, 0.07);
+            border: 1px solid var(--line);
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 6px;
+        }
+
+        .chips-sm span.fx2 {
+            background: rgba(0, 178, 201, 0.1);
+            color: #017d8e;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Warm-up · 举手竞猜</div>
+                <h1>Guess First, <em>Then Flip</em></h1>
+                <p class="lead">每题先举手投票，再点击卡片翻牌。答案都来自 commerce-pricing 当前 master 的代码。</p>
+            </div>
+            <div class="page-no"><b>03</b> / 20</div>
+        </header>
+        <section class="quiz">
+            <div class="flip" data-reveal>
+                <div class="inner">
+                    <div class="face front">
+                        <div class="qno">Q1 · PIPELINE</div>
+                        <div class="qtext">一次价格计算，Pipeline 里最多会依次经过几个 Stage？</div>
+                        <div class="opts">
+                            <div class="opt"><b>A</b>3 个</div>
+                            <div class="opt"><b>B</b>5 个</div>
+                            <div class="opt"><b>C</b>9 个</div>
+                            <div class="opt"><b>D</b>12 个</div>
+                        </div>
+                        <div class="tap">CLICK TO FLIP ↻</div>
+                    </div>
+                    <div class="face back">
+                        <div class="qno">ANSWER</div>
+                        <div class="answer">C · 9 个</div>
+                        <p class="explain">首尾两个固定，中间 7 个由配置编排。最新加入的是 <b>ADJUSTMENT</b>（客服手动减免），稍后动画里现场把它"插"进去。</p>
+                        <div class="chips-sm">
+                            <span class="fx2">ITEMS_SUBTOTAL</span><span>INSURANCE</span><span>PROMOTION</span><span>SHIPPING</span><span>CREDITS</span><span>ADJUSTMENT</span><span>TAX</span><span>DELIVERY_FEE</span><span class="fx2">GRAND_TOTAL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flip" data-reveal>
+                <div class="inner">
+                    <div class="face front">
+                        <div class="qno">Q2 · PRICE MODEL</div>
+                        <div class="qtext">一副配好镜片的眼镜，在引擎里会被拆成几种价格组件类型？</div>
+                        <div class="opts">
+                            <div class="opt"><b>A</b>2 种</div>
+                            <div class="opt"><b>B</b>5 种</div>
+                            <div class="opt"><b>C</b>10 种</div>
+                            <div class="opt"><b>D</b>16 种</div>
+                        </div>
+                        <div class="tap">CLICK TO FLIP ↻</div>
+                    </div>
+                    <div class="face back">
+                        <div class="qno">ANSWER</div>
+                        <div class="answer">C · 10 种</div>
+                        <p class="explain">枚举 <code>PriceComponentType</code>。每种组件各自绑定<b>税分类</b>和<b>促销分类</b>，这两个分类后面还会在一个真实案例里出场。</p>
+                        <div class="chips-sm">
+                            <span>FRAME</span><span>LENS_TYPE</span><span>COLOR_TYPE</span><span>LENS_INDEX</span><span>LENS_COATING</span><span>LENS_PACKAGE</span><span>LENS_OPTION</span><span>LENS_OPTION_ADDON</span><span>ACCESSORY</span><span>SERVICE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flip" data-reveal>
+                <div class="inner">
+                    <div class="face front">
+                        <div class="qno">Q3 · SHADOW</div>
+                        <div class="qtext">为了证明新引擎算对了，我们一共回放了多少笔产线订单？</div>
+                        <div class="opts">
+                            <div class="opt"><b>A</b>几百笔</div>
+                            <div class="opt"><b>B</b>几千笔</div>
+                            <div class="opt"><b>C</b>几万笔</div>
+                            <div class="opt"><b>D</b>更多</div>
+                        </div>
+                        <div class="tap">CLICK TO FLIP ↻</div>
+                    </div>
+                    <div class="face back">
+                        <div class="qno">ANSWER</div>
+                        <div class="answer">Part 3 揭晓</div>
+                        <p class="explain">先记住你选的答案。Part 3 会公布真实数字：跑了多少单、抓到多少<b>真问题</b>、验证花了多少时间。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

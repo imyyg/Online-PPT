@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Fire · Pitfalls</title>
+    <script src="../deck.js"></script>
+    <style>
+        .qf {
+            display: grid;
+            flex: 1;
+            gap: 12px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 1fr 1fr;
+            min-height: 0;
+        }
+
+        .qf .face { padding: 14px 16px; }
+        .qf .qtext { font-size: 15px; }
+
+        .tf {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .tf span {
+            border: 1px solid var(--line);
+            flex: 1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 0;
+            text-align: center;
+        }
+
+        .tf span:first-child { color: #0a8f6a; }
+        .tf span:last-child { color: var(--rose); }
+
+        .qf .answer { font-size: 22px; }
+        .qf .explain { font-size: 12px; margin-top: 6px; }
+
+
+        .score {
+            color: var(--violet);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide" data-steps="1">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Quick Fire · 判断对错 · 互动</div>
+                <h1>True or False? <em>All Real Pitfalls</em></h1>
+                <p class="lead">每一题都是排查中真实踩过、并写进 Skill 的坑。大家喊出"对"或"错"，再点卡片翻牌。<span class="score" id="score">已翻 0 / 6</span></p>
+            </div>
+            <div class="page-no"><b>14</b> / 20</div>
+        </header>
+        <section class="qf" id="qf">
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q1 · ELK</div>
+                    <div class="qtext">调用 <code>/api/status</code> 返回 200，说明 ELK 账号密码是对的。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">这是公开的健康检查端点，<b>空凭证也返回 200</b>。我们真的被它误判过一次。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q2 · ELK</div>
+                    <div class="qtext">查日志时带上 HTTP Basic Auth，就能直接调 <code>/api/console/proxy</code>。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain"><code>/_search</code> 和 <code>/api/console/proxy</code> <b>只认 session cookie</b>，用 Basic Auth 一律 401。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q3 · ELK</div>
+                    <div class="qtext">对 <code>request_id</code> 字段做 term 精确查询，就能按 request_id 捞到日志。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">裸 <code>request_id</code> 是分词后的全文索引，term 查不到。要查 <b><code>request_id.keyword</code></b>。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q4 · ELK</div>
+                    <div class="qtext">登录提示 "Invalid username or password"，说明密码输错了。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">表单登录多次失败会触发<b>临时限流</b>，这时凭证正确也报同样的错。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q5 · SQL</div>
+                    <div class="qtext">SQL 平台查出来的 <code>order_id</code>，可以直接当 dict 的 key 做关联。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">order_id、user_id、op_id 会被脱敏成 <code>15****81</code>，当 key 会<b>碰撞、丢数据</b>。改用 <code>order_number</code> 这类不脱敏的主键。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q6 · SQL</div>
+                    <div class="qtext">查询结果正好 25 行，说明满足条件的数据就是 25 条。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">平台一页只显示 25 行，结果可能被截断。脚本按 25 一批拆分，JOIN 一对多时降到 <b>10 或 6</b>。</p>
+                </div>
+            </div></div>
+        </section>
+        <div class="strip strip-amber fx" data-step="1">
+            <strong>全是 ✗</strong>
+            <p>这些坑全部写进了 SKILL.md 和脚本里。<b>踩过一次的坑，不让 AI 和后来的人再踩第二次。</b></p>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('click', function () {
+            setTimeout(function () {
+                var n = document.querySelectorAll('#qf .flip.revealed').length;
+                document.getElementById('score').textContent = '已翻 ' + n + ' / 6';
+            }, 0);
+        });
+    </script>
+</body>
+</html>

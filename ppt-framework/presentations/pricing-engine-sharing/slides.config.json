@@ -1,0 +1,184 @@
+{
+  "title": "Pricing Engine · Pipeline Design & Shadow Verification",
+  "author": "Aidan",
+  "description": "Hot-pluggable pricing pipeline, and proving correctness by replaying production orders",
+  "theme": {
+    "primaryColor": "#1763ff",
+    "secondaryColor": "#f4f7fb",
+    "fontFamily": "Space Grotesk, Noto Sans SC, sans-serif",
+    "transition": "fade"
+  },
+  "settings": {
+    "autoPlay": false,
+    "autoPlayInterval": 5000,
+    "loop": false,
+    "showProgress": true,
+    "showThumbnails": true,
+    "enableKeyboardNav": true,
+    "enableTouchNav": true,
+    "autoStartOnHome": false,
+    "autoFullscreenOnHome": false
+  },
+  "slides": [
+    {
+      "id": "slide-1",
+      "title": "Cover",
+      "file": "slide-1.html",
+      "visible": true,
+      "notes": "开场：今天讲两件事，引擎怎么设计、怎么证明它算对了。约 1 min",
+      "duration": null
+    },
+    {
+      "id": "slide-2",
+      "title": "Agenda",
+      "file": "slide-2.html",
+      "visible": true,
+      "notes": "三部分 + 紫色◆互动环节，提醒大家准备参与。约 1 min",
+      "duration": null
+    },
+    {
+      "id": "slide-3",
+      "title": "Warm-up Quiz",
+      "file": "slide-3.html",
+      "visible": true,
+      "notes": "三题举手竞猜，Q3 留到 Part 3 揭晓。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-4",
+      "title": "Why Rebuild",
+      "file": "slide-4.html",
+      "visible": true,
+      "notes": "PHP 2019 四个问题 → 五个对策；强调价格错=资损，引出 Part 2。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-5",
+      "title": "Architecture",
+      "file": "slide-5.html",
+      "visible": true,
+      "notes": "调用方/下游/分层；容错以代码为准：Promotion 失败阻断，与设计文档不同。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-6",
+      "title": "Pipeline Live Demo",
+      "file": "slide-6.html",
+      "visible": true,
+      "notes": "按 → 逐步：完整执行 / 请求级跳过 / 插入 ADJUSTMENT / locale 覆盖 / 观众现场点击拔插。约 5 min",
+      "duration": null
+    },
+    {
+      "id": "slide-7",
+      "title": "Hot-Plug in Three Layers",
+      "file": "slide-7.html",
+      "visible": true,
+      "notes": "代码/配置/请求三层；IST-28210 改动清单；快问快答；坦白局改进点。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-8",
+      "title": "Price Model",
+      "file": "slide-8.html",
+      "visible": true,
+      "notes": "10 种组件 + 两套分类（橙色行为 Part 2 埋伏笔）；discounts[]、最大余数法、grand_total 公式。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-9",
+      "title": "Part 2 Divider",
+      "file": "slide-9.html",
+      "visible": true,
+      "notes": "代码对了≠价格对了；举手投票真问题数量，Part 3 揭晓。约 1.5 min",
+      "duration": null
+    },
+    {
+      "id": "slide-10",
+      "title": "Order Replay",
+      "file": "slide-10.html",
+      "visible": true,
+      "notes": "按 → 逐步展示回放流程，重点：真正工作量在差异分析。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-11",
+      "title": "Why Triage Is Hard",
+      "file": "slide-11.html",
+      "visible": true,
+      "notes": "嫌疑人 + 证据散落四类系统 → 引出 Skill。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-12",
+      "title": "Triage Skill Overview",
+      "file": "slide-12.html",
+      "visible": true,
+      "notes": "按 → 逐步：解析路由 / 取证 / 判定产出沉淀；彩蛋：Skill 本身也是 Pipeline。约 2.5 min",
+      "duration": null
+    },
+    {
+      "id": "slide-13",
+      "title": "Evidence Tools",
+      "file": "slide-13.html",
+      "visible": true,
+      "notes": "SQL 用 Playwright；ELK 故意不用浏览器，改纯 REST。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-14",
+      "title": "Quick Fire Pitfalls",
+      "file": "slide-14.html",
+      "visible": true,
+      "notes": "6 张判断题让观众喊对错再翻牌，最后按 → 出现'全是✗'。约 2.5 min",
+      "duration": null
+    },
+    {
+      "id": "slide-15",
+      "title": "Source-level RCA",
+      "file": "slide-15.html",
+      "visible": true,
+      "notes": "三个仓库；Method H 双向定责；Method T 翻牌回应第 8 页伏笔；C2 修复可复核。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-16",
+      "title": "Detective Time",
+      "file": "slide-16.html",
+      "visible": true,
+      "notes": "两个案例先投票再翻牌：BOGO 配对、捆绑折扣排序。约 2.5 min",
+      "duration": null
+    },
+    {
+      "id": "slide-17",
+      "title": "Three Gates",
+      "file": "slide-17.html",
+      "visible": true,
+      "notes": "按 → 逐条：每道闸配一个真实事故。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-18",
+      "title": "Knowledge Compounding",
+      "file": "slide-18.html",
+      "visible": true,
+      "notes": "Step 6 沉淀闭环；1668 行 / 27 Method / 28 example；Method U 103/213。约 1.5 min",
+      "duration": null
+    },
+    {
+      "id": "slide-19",
+      "title": "The Numbers",
+      "file": "slide-19.html",
+      "visible": true,
+      "notes": "数据待补充：编辑 slide-19.html 顶部 DATA。先让观众喊数再翻牌。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-20",
+      "title": "Takeaways & Q&A",
+      "file": "slide-20.html",
+      "visible": true,
+      "notes": "按 → 逐条出现三点收获，然后进入 Q&A。约 1.5 min",
+      "duration": null
+    }
+  ]
+}

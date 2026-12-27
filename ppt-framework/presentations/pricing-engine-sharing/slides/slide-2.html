@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda</title>
+    <script src="../deck.js"></script>
+    <style>
+        .agenda {
+            display: grid;
+            flex: 1;
+            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            min-height: 0;
+        }
+
+        .agenda .card {
+            gap: 12px;
+        }
+
+        .mins {
+            align-items: baseline;
+            display: flex;
+            gap: 6px;
+        }
+
+        .mins strong {
+            color: var(--accent);
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        .mins span {
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+        }
+
+        .card:nth-child(2) .mins strong { color: #017d8e; }
+        .card:nth-child(3) .mins strong { color: var(--violet); }
+
+        .toc {
+            display: grid;
+            gap: 6px;
+        }
+
+        .toc div {
+            border-bottom: 1px dashed var(--line-soft);
+            color: var(--ink-soft);
+            font-size: 13px;
+            padding: 6px 0;
+        }
+
+        .toc div.int {
+            color: var(--violet);
+            font-weight: 700;
+        }
+
+        .toc div.int::before {
+            content: '◆ ';
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Agenda · 40 min</div>
+                <h1>Three Parts, <em>Plenty of Games</em></h1>
+                <p class="lead">先讲引擎怎么设计，再讲怎么证明它算对了，最后看数据。紫色 ◆ 是互动环节，需要大家参与。</p>
+            </div>
+            <div class="page-no"><b>02</b> / 20</div>
+        </header>
+        <section class="agenda">
+            <article class="card card-accent">
+                <div class="kicker">Part 01</div>
+                <h2>Pipeline 设计</h2>
+                <div class="mins"><strong>15</strong><span>MIN</span></div>
+                <div class="toc">
+                    <div class="int">热身竞猜</div>
+                    <div>为什么要重构 · 架构总览</div>
+                    <div class="int">Pipeline 动画 · 现场拔插 Stage</div>
+                    <div>热插拔的三个层次</div>
+                    <div>价格模型：一条 PricingLine 的一生</div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="kicker">Part 02</div>
+                <h2>订单回放 Shadow 验证</h2>
+                <div class="mins"><strong>18</strong><span>MIN</span></div>
+                <div class="toc">
+                    <div>回放流程 · 差异分析为什么难</div>
+                    <div>Pricing Shadow Triage Skill 全景</div>
+                    <div class="int">快问快答：那些年踩过的坑</div>
+                    <div class="int">侦探时间：你来判根因</div>
+                    <div>三道闸 · 知识沉淀闭环</div>
+                </div>
+            </article>
+            <article class="card">
+                <div class="kicker">Part 03</div>
+                <h2>数据与收获</h2>
+                <div class="mins"><strong>7</strong><span>MIN</span></div>
+                <div class="toc">
+                    <div class="int">先猜后揭晓：回放数据</div>
+                    <div>Takeaways</div>
+                    <div>Q&amp;A（会后 20 min）</div>
+                </div>
+                <div class="strip" style="margin-top:auto">
+                    <strong>TIP</strong>
+                    <p>猜得最准的同学，Q&amp;A 环节优先提问 😉</p>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>
