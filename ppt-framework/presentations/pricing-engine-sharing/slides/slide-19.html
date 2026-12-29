@@ -3,101 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Numbers</title>
+    <title>Source-level RCA</title>
     <script src="../deck.js"></script>
     <style>
-        .nums {
+        .repos {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 14px;
+        }
+
+        .repo {
+            align-items: center;
+            background: var(--panel);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 10px;
+            display: flex;
+            gap: 12px;
+            padding: 10px 14px;
+        }
+
+        .repo .lang {
+            border-radius: 4px;
+            color: var(--bg0);
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 8px;
+        }
+
+        .repo b { color: var(--hi); font-family: var(--mono); font-size: 17px; }
+
+        .cases {
             display: grid;
             flex: 1;
-            gap: 16px;
+            gap: 14px;
             grid-template-columns: repeat(3, 1fr);
             min-height: 0;
         }
 
-        .nums .face {
-            align-items: flex-start;
-            justify-content: center;
-            padding: 22px 24px;
-        }
+        .cases .card { justify-content: center; }
+        .cases .card h3 { margin-bottom: 12px; }
+        .cases .note { font-size: 16.5px; }
 
-        .nums .front .qtext { font-size: 20px; }
-
-        .nums .front .big-q {
-            color: rgba(123, 77, 255, 0.18);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 120px;
+        .mtag {
+            color: var(--mint);
+            font-family: var(--mono);
+            font-size: 14px;
             font-weight: 700;
-            line-height: 1;
-            margin-top: 10px;
+            margin-bottom: 8px;
         }
 
-        .nums .back .bignum { font-size: 72px; margin: 6px 0 10px; }
-        .nums .back .bignum.tbd { color: var(--faint); font-size: 40px; }
-        .nums .back .explain { font-size: 13px; }
-
-        .callback {
-            display: grid;
-            gap: 12px;
-            grid-template-columns: 1fr 1fr;
-            margin-top: 14px;
-        }
+        .flip.case .face .mtag { color: var(--violet); }
+        .flip.case .back .mtag { color: var(--mint); }
+        .flip.case .qtext { font-size: 21px; }
+        .flip.case .explain { font-size: 16px; margin-top: 10px; }
     </style>
 </head>
 <body>
     <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 03 · ◆ Reveal</div>
-                <h1>The Numbers, <em>Finally</em></h1>
-                <p class="lead">还记得热身题 Q3 和 Part 2 开头的投票吗？每张卡先请大家喊一个数，再翻牌。</p>
+                <div class="eyebrow"><i class="fas fa-microscope"></i> PART 02 · SOURCE-LEVEL RCA</div>
+                <h1>Read the Code, <em>Both Sides</em></h1>
+                <p class="lead">源码是给根因定性的决定性证据。新旧两边对照着读。</p>
             </div>
-            <div class="page-no"><b>19</b> / 20</div>
+            <div class="page-no"><b>19</b> / 25</div>
         </header>
-        <section class="nums" id="nums"></section>
-        <section class="callback">
-            <div class="strip">
-                <strong>Q3</strong>
-                <p>回放了多少笔产线订单：几百、几千、几万，还是更多？</p>
-            </div>
-            <div class="strip strip-amber">
-                <strong>POLL</strong>
-                <p>挖出多少个真问题：0–5、5–20，还是 20 个以上？</p>
-            </div>
+        <section class="repos">
+            <div class="repo"><span class="lang" style="background:var(--mint)">JAVA</span><b>commerce-pricing</b></div>
+            <div class="repo"><span class="lang" style="background:var(--mint)">JAVA</span><b>commerce-promotion</b></div>
+            <div class="repo"><span class="lang" style="background:var(--violet)">PHP</span><b>老电商主站</b></div>
         </section>
+        <section class="cases">
+            <article class="card card-accent">
+                <div class="mtag">METHOD H · 双向定责</div>
+                <h3>506 单配件折扣，一次没生效</h3>
+                <p class="note"><b>新引擎：</b>配件的 scopeCode 设错，促销匹配不上。</p>
+                <p class="note"><b>老系统：</b>白名单只有 packaging / cloth / chain。</p>
+                <p class="note">两边对照，<b>主责在 pricing</b>。</p>
+            </article>
+            <div class="flip case" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="mtag">METHOD T · ◆ 还记得第 8 页吗</div>
+                    <div class="qtext"><code>LENS_OPTION_ADDON</code> 税分类改了，促销分类没改。<br><br>bug，还是有意为之？</div>
+                    <div class="tap">CLICK ↻</div>
+                </div>
+                <div class="face back">
+                    <div class="mtag">ANSWER · 有意为之</div>
+                    <p class="explain"><code>git log</code> 查到 <b>PR #152</b> 专门改了税分类，但 commit 只有标题，一度被判为"改了一半"。</p>
+                    <p class="explain">最后 <b>PR 作者本人确认</b>是有意变更。改的原因，有时只能去问人。</p>
+                </div>
+            </div></div>
+            <article class="card">
+                <div class="mtag">METHOD C2 · 修复可复核</div>
+                <h3>说"修了"不算</h3>
+                <p class="note">记录精确到 <b>spec 目录、新增类、插入位置</b>。</p>
+                <p class="note">复核：当前 HEAD 仍含修复，测试 <b>19 / 19</b> 通过。</p>
+            </article>
+        </section>
+        <div class="strip strip-amber">
+            <strong>HARD RULE</strong>
+            <p>标了"已修复"，也要先核实<b>被测环境确实部署了那个 commit</b>。</p>
+        </div>
     </main>
-    <script>
-        /* ===== 填数据：把 value 改成真实数字即可，null 显示"待补充" ===== */
-        var DATA = [
-            { q: '一共回放了多少笔产线订单？', value: null, unit: '笔', note: '' },
-            { q: '验证出了多少个真问题？', value: null, unit: '个', note: '经取证、数值对账、源码确认后归因的缺陷' },
-            { q: '花在验证上的时间？', value: null, unit: '', note: '' }
-        ];
-        /* ===================================================================== */
-        var box = document.getElementById('nums');
-        DATA.forEach(function (d, i) {
-            var el = document.createElement('div');
-            el.className = 'flip';
-            el.setAttribute('data-reveal', '');
-            var shown = d.value == null
-                ? '<div class="bignum tbd">待补充</div>'
-                : '<div class="bignum"><span class="v" data-to="' + d.value + '">0</span><small>' + d.unit + '</small></div>';
-            el.innerHTML = '<div class="inner">' +
-                '<div class="face front"><div class="qno">NUMBER 0' + (i + 1) + '</div><div class="qtext">' + d.q +
-                '</div><div class="big-q">?</div><div class="tap">CLICK TO FLIP ↻</div></div>' +
-                '<div class="face back"><div class="qno">NUMBER 0' + (i + 1) + '</div><div class="qtext" style="font-size:15px">' + d.q +
-                '</div>' + shown + (d.note ? '<p class="explain">' + d.note + '</p>' : '') + '</div></div>';
-            el.addEventListener('click', function () {
-                /* the shared [data-reveal] handler toggles the class after this one runs */
-                setTimeout(function () {
-                    var v = el.querySelector('.v');
-                    if (v && el.classList.contains('revealed') && !v.dataset.done) {
-                        v.dataset.done = '1';
-                        Deck.countUp(v, Number(v.dataset.to), { duration: 1300 });
-                    }
-                }, 250);
-            });
-            box.appendChild(el);
-        });
-    </script>
 </body>
 </html>

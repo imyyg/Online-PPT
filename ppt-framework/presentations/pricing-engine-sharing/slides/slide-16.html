@@ -3,100 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detective Time</title>
+    <title>Triage Skill Overview</title>
     <script src="../deck.js"></script>
     <style>
-        .det {
+        .hflow { flex: 1; min-height: 0; }
+        .hflow .link { flex-basis: 24px; }
+        .hflow .node { padding: 16px 14px; }
+        .hflow .node b { font-size: 22px; }
+        .hflow .node span { font-size: 17px; line-height: 1.6; }
+
+        .tool {
+            background: rgba(100, 255, 218, 0.08);
+            border-left: 3px solid var(--mint);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.45;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+            padding: 6px 8px;
+        }
+
+        .hflow .node.ev { flex: 1.9 1 0; }
+        .hflow .node.ev .tool { font-size: 14px; padding: 8px 10px; }
+        .hflow .node.ev .tool b { color: var(--mint); display: inline; font-size: 14px; }
+
+        .hflow .node.gate { border-top-color: var(--coral); }
+        .hflow .node.loop { border-top-color: var(--violet); }
+
+        .warn {
+            color: var(--coral);
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        .loopback {
+            border: 2px dashed rgba(195, 166, 255, 0.6);
+            border-top: 0;
+            border-radius: 0 0 10px 10px;
+            color: var(--violet);
+            font-size: 16px;
+            font-weight: 700;
+            height: 34px;
+            line-height: 30px;
+            margin: 0 4% 0 64%;
+            text-align: center;
+        }
+
+        .bottom12 {
             display: grid;
-            flex: 1;
             gap: 16px;
             grid-template-columns: 1fr 1fr;
-            min-height: 0;
-        }
-
-        .det .face { padding: 18px 20px; }
-        .det .qtext { font-size: 16px; line-height: 1.6; }
-        .det .opts { grid-template-columns: 1fr; }
-        .det .opt { font-size: 13px; }
-        .det .answer { font-size: 24px; }
-        .det .explain { font-size: 12.5px; line-height: 1.75; }
-
-        .clue {
-            background: rgba(208, 122, 0, 0.08);
-            border-left: 2px solid var(--amber);
-            color: var(--ink-soft);
-            font-size: 12px;
-            line-height: 1.6;
-            margin-top: 12px;
-            padding: 8px 10px;
-        }
-
-        .clue b { color: var(--amber); }
-
-        .lesson {
-            background: rgba(23, 99, 255, 0.06);
-            border: 1px dashed rgba(23, 99, 255, 0.35);
-            color: var(--ink);
-            font-size: 12.5px;
-            font-weight: 600;
-            line-height: 1.6;
-            margin-top: auto;
-            padding: 9px 11px;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="1">
+    <main class="slide" data-steps="2">
         <header class="header">
             <div>
-                <div class="eyebrow">Detective Time · 你来判根因 · 互动</div>
-                <h1>Two Cases, <em>You Be the Judge</em></h1>
-                <p class="lead">两个真实案例，都来自老 PHP 代码里的隐含规则。先投票，再翻牌看源码怎么说。</p>
+                <div class="eyebrow"><i class="fas fa-robot"></i> PART 02 · PRICING SHADOW TRIAGE SKILL</div>
+                <h1>From Report to <em>Root Cause</em></h1>
+                <p class="lead">输入一个 Jenkins build 号，逐单取证、判定、出报告，最后把新方法写回方法库。</p>
             </div>
-            <div class="page-no"><b>16</b> / 20</div>
+            <div class="page-no"><b>16</b> / 25</div>
         </header>
-        <section class="det">
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">CASE 1 · METHOD R · BOGO 配对</div>
-                    <div class="qtext">一单买一送一，两件商品一贵一便宜。哪件付钱（CHARGE），哪件免费（FREE）？</div>
-                    <div class="clue"><b>线索：</b>用订单金额反推，"低价那件 CHARGE"这个方向<b>数字完全对得上</b>。</div>
-                    <div class="opts">
-                        <div class="opt"><b>A</b>低价 = CHARGE，数字都对上了</div>
-                        <div class="opt"><b>B</b>高价 = CHARGE，反推只是巧合</div>
-                    </div>
-                    <div class="tap">CLICK TO FLIP ↻</div>
-                </div>
-                <div class="face back">
-                    <div class="qno">SOURCE SAYS</div>
-                    <div class="answer">B · 更高价 = CHARGE</div>
-                    <p class="explain">我们一开始就判反了，因为一次金额反推恰好吻合了错误方向。后来完整读 <code>BogoDiscount.php::checkCouponProduct()</code>：<b>sortCart 降序 + 配对循环</b>，逐行推导，才确认真实规则。</p>
-                    <div class="lesson">数字对上 ≠ 机制对上。反推只能指方向，结论要靠读源码。</div>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">CASE 2 · METHOD N · 捆绑折扣排序</div>
-                    <div class="qtext">捆绑折扣配置写的是 <code>discount_scope = 'frame'</code>。挑哪几件打折时，按什么排序？</div>
-                    <div class="opts" style="margin-top:16px">
-                        <div class="opt"><b>A</b>按 frame 价格排序，字段写得很清楚</div>
-                        <div class="opt"><b>B</b>按整单 subtotal 排序</div>
-                        <div class="opt"><b>C</b>要看另一个条件</div>
-                    </div>
-                    <div class="tap">CLICK TO FLIP ↻</div>
-                </div>
-                <div class="face back">
-                    <div class="qno">SOURCE SAYS · BaseCoupon.php:460</div>
-                    <div class="answer">C · 看有没有附加折扣</div>
-                    <p class="explain"><code>discount_scope</code> 只决定折扣的主分类。真正决定排序基准的是 <code>isset($this-&gt;info['additional'])</code>：有附加折扣时，改按整单 <code>total.subtotal.price</code> 排序。<code>calculateAdditionalAmount()</code> 复用同一批已排序的 identifiers，<b>一次排序，绑定两种折扣</b>。</p>
-                    <div class="lesson">字段名会骗人。一笔 diff = 1.5 的订单曾被草率归为"未分类"，实际就是这个规则。</div>
-                </div>
-            </div></div>
+        <section class="hflow">
+            <div class="node fx" data-step="0">
+                <div class="step-no">INPUT</div>
+                <b>输入</b>
+                <span>build 号，支持区间；或本地报告</span>
+            </div>
+            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="0">
+                <div class="step-no">PARSE</div>
+                <b>解析</b>
+                <span>8 并发拉报告，抽出 request_id</span>
+            </div>
+            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="0">
+                <div class="step-no">ROUTE</div>
+                <b>路由</b>
+                <span>按差异字段分桶，派给排查方法</span>
+                <div class="warn">只分诊<br>不下结论</div>
+            </div>
+            <div class="link fx" data-step="1"><i class="fas fa-chevron-right"></i></div>
+            <div class="node ev fx" data-step="1">
+                <div class="step-no">EVIDENCE</div>
+                <b>取证</b>
+                <div class="tool"><b>run_sql</b> Playwright → SQL 平台</div>
+                <div class="tool"><b>query_elk</b> REST → 全链路日志</div>
+                <div class="tool"><b>代码</b> 3 个仓库 + git log</div>
+                <div class="tool"><b>报文</b> 报告里的静态数据</div>
+            </div>
+            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
+            <div class="node gate fx" data-step="2">
+                <div class="step-no">JUDGE</div>
+                <b>判定</b>
+                <span>27 条方法，数值必须对得上</span>
+                <div class="warn" style="color:var(--mint)">confirmed<br>/ pending</div>
+            </div>
+            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="2">
+                <div class="step-no">OUTPUT</div>
+                <b>产出</b>
+                <span>HTML 批注、Excel、根因汇总</span>
+            </div>
+            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
+            <div class="node loop fx" data-step="2">
+                <div class="step-no">CODIFY</div>
+                <b>沉淀</b>
+                <span>新类型写成方法；判错就修订</span>
+            </div>
         </section>
-        <div class="strip fx" data-step="1">
-            <strong>WHY IT MATTERS</strong>
-            <p>这类规则不在任何文档里，单测也覆盖不到，只有<b>产线订单 + 读老代码</b>才能挖出来。这正是订单回放的价值。</p>
-        </div>
+        <div class="loopback fx" data-step="2"><i class="fas fa-undo"></i> 写回方法库，下次直接复用</div>
+        <section class="bottom12">
+            <div class="strip fx" data-step="2">
+                <strong>彩蛋</strong>
+                <p>这个 Skill 本身也是<b>一条 Pipeline</b>。</p>
+            </div>
+            <div class="strip strip-amber fx" data-step="2">
+                <strong>RULE</strong>
+                <p>每条结论<b>必须附证据</b>：SQL / 日志 / 报文 / 源码。</p>
+            </div>
+        </section>
     </main>
 </body>
 </html>

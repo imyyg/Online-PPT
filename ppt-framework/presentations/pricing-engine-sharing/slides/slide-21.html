@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Gates</title>
+    <script src="../deck.js"></script>
+    <style>
+        .grid17 {
+            display: grid;
+            flex: 1;
+            gap: 16px;
+            grid-template-columns: 1fr 1.08fr;
+            min-height: 0;
+        }
+
+        .gates {
+            display: grid;
+            gap: 10px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .gate {
+            background: var(--panel);
+            border: 1.5px solid var(--line-soft);
+            border-left: 5px solid var(--mint);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 18px;
+        }
+
+        .gate .g {
+            color: var(--mint);
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .gate b { color: var(--hi); font-size: 21px; margin-bottom: 4px; }
+        .gate span { color: var(--text); font-size: 16px; line-height: 1.5; }
+
+        .gate.rev { border-left-color: var(--violet); }
+        .gate.rev .g { color: var(--violet); }
+
+        .card > .tl {
+            flex: 1;
+            grid-auto-rows: minmax(0, 1fr);
+            min-height: 0;
+        }
+
+        .tl-row.rule { background: rgba(100, 255, 218, 0.08); border-left-color: var(--mint); }
+        .tl-row.rule .date { color: var(--mint); }
+        .gate-tag.rev { border-color: rgba(195, 166, 255, 0.6); color: var(--violet); }
+    </style>
+</head>
+<body>
+    <main class="slide" data-steps="3">
+        <header class="header">
+            <div>
+                <div class="eyebrow"><i class="fas fa-shield-alt"></i> PART 02 · GUARDRAILS</div>
+                <h1>Every Rule <em>Has a Scar</em></h1>
+                <p class="lead">Skill 的三道闸，每一道背后都有一次差点出错的真实经历。</p>
+            </div>
+            <div class="page-no"><b>21</b> / 25</div>
+        </header>
+        <section class="grid17">
+            <div class="gates">
+                <div class="gate fx" data-step="0">
+                    <div class="g">GATE 1</div>
+                    <b>分类器只路由，不出结论</b>
+                    <span>数值对得上才能 confirmed，否则 pending</span>
+                </div>
+                <div class="gate fx" data-step="1">
+                    <div class="g">GATE 2</div>
+                    <b>唯一可信的证据源</b>
+                    <span>报告自带的报文不可信，一律查 ELK 真实报文</span>
+                </div>
+                <div class="gate fx" data-step="2">
+                    <div class="g">GATE 3</div>
+                    <b>禁止金额反推自证</b>
+                    <span>反推只能指方向，结论要靠读源码</span>
+                </div>
+                <div class="gate rev fx" data-step="3">
+                    <div class="g">REVERSE GATE</div>
+                    <b>pending 不是偷懒出口</b>
+                    <span>能查的先查完，确实查不了才 pending</span>
+                </div>
+            </div>
+            <article class="card">
+                <div class="kicker">INCIDENT LOG</div>
+                <div class="tl">
+                    <div class="tl-row fx" data-step="0">
+                        <span class="date">2026-07-04</span>
+                        <p>分类器"秒判" <b>327 单</b>，差点直接当结论</p>
+                        <span class="gate-tag">GATE 1</span>
+                    </div>
+                    <div class="tl-row rule fx" data-step="1">
+                        <span class="date">2026-08-20</span>
+                        <p>立规：促销差异不论多小，<b>一律查 ELK</b></p>
+                        <span class="gate-tag">GATE 2</span>
+                    </div>
+                    <div class="tl-row fx" data-step="2">
+                        <span class="date">2026-07-21</span>
+                        <p>反推 <code>5×0.07×0.5</code> 吻合，就给 <b>29 单</b>下了结论</p>
+                        <span class="gate-tag">GATE 3</span>
+                    </div>
+                    <div class="tl-row fx" data-step="3">
+                        <span class="date">2026-08-19</span>
+                        <p>diff = 1.5 草率归为"未分类"，实际是 <b>Method N</b></p>
+                        <span class="gate-tag rev">REVERSE</span>
+                    </div>
+                    <div class="tl-row fx" data-step="3">
+                        <span class="date">2026-08-19</span>
+                        <p>查下报文就能定性，却标 pending <b>甩给人工</b></p>
+                        <span class="gate-tag rev">REVERSE</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

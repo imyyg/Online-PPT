@@ -3,9 +3,9 @@
   "author": "Aidan",
   "description": "Hot-pluggable pricing pipeline, and proving correctness by replaying production orders",
   "theme": {
-    "primaryColor": "#1763ff",
-    "secondaryColor": "#f4f7fb",
-    "fontFamily": "Space Grotesk, Noto Sans SC, sans-serif",
+    "primaryColor": "#64ffda",
+    "secondaryColor": "#0a192f",
+    "fontFamily": "Inter, Noto Sans SC, sans-serif",
     "transition": "fade"
   },
   "settings": {
@@ -73,7 +73,7 @@
       "title": "Hot-Plug in Three Layers",
       "file": "slide-7.html",
       "visible": true,
-      "notes": "代码/配置/请求三层；IST-28210 改动清单；快问快答；坦白局改进点。约 2 min",
+      "notes": "代码/配置/请求三层；口述 IST-28210 改动：枚举 +1、yml +1、新 Handler 文件、Executor +1 条 skip 规则；快问快答。约 2 min",
       "duration": null
     },
     {
@@ -86,96 +86,136 @@
     },
     {
       "id": "slide-9",
-      "title": "Part 2 Divider",
+      "title": "爆料",
       "file": "slide-9.html",
+      "visible": true,
+      "notes": "过渡页：进入自动播放爆炸动画，点击画面可以再炸一次。停顿一下制造悬念，再翻到下一页讲内幕。约 0.5 min",
+      "duration": null
+    },
+    {
+      "id": "slide-10",
+      "title": "Behind the Scenes · 爆料",
+      "file": "slide-10.html",
+      "visible": true,
+      "notes": "爆料：逐个需求喂给 AI + 中途方案变更 → 补丁式开发、中间模型堆积。后期做了一次整体重构（PR #127，feature/simplify-pricing-execution-model，2026-08-07 合并），靠 QA 回归测试 + 每个任务的自测脚本保证行为不变。按 → 三步：起因 / 重构 / 安全网。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-11",
+      "title": "Since Go-Live",
+      "file": "slide-11.html",
+      "visible": true,
+      "notes": "先问大家：EBD 上线至今业务代码改过几次？按 → 揭晓：只有 1 次（insurance 折扣改成按 cart id 查询，PR #179/#180，2026-09）。底部小字说明'业务代码'的口径：Java / Spring Boot 升级、DevOps 迁移 GitHub 带来的 workflow 与 action 不算。约 1 min",
+      "duration": null
+    },
+    {
+      "id": "slide-12",
+      "title": "GD Banner Roll-out",
+      "file": "slide-12.html",
+      "visible": true,
+      "notes": "GD banner 接入，用数据证明架构的扩展性和平台化：新增 56 个类、9,399 行（86% 是退款/VAT/BOGO 等 GD 独有业务）；存量改写仅 310 行，占基线 10,955 行的 2.8%；3 个新 Stage（TWO_FOR_ONE / PARTIAL_REFUND / VAT）全部走既有扩展点；PipelineExecutor 只改 9 行，就是一条 PARTIAL_REFUND 的请求级跳过规则。先让大家猜 PipelineExecutor 改了几行再翻牌。按 → 出现下半部分。数字口径：gdqa3 相对 master 的 merge-base，src/main/java。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-13",
+      "title": "Part 2 Divider",
+      "file": "slide-13.html",
       "visible": true,
       "notes": "代码对了≠价格对了；举手投票真问题数量，Part 3 揭晓。约 1.5 min",
       "duration": null
     },
     {
-      "id": "slide-10",
+      "id": "slide-14",
       "title": "Order Replay",
-      "file": "slide-10.html",
+      "file": "slide-14.html",
       "visible": true,
       "notes": "按 → 逐步展示回放流程，重点：真正工作量在差异分析。约 2 min",
       "duration": null
     },
     {
-      "id": "slide-11",
+      "id": "slide-15",
       "title": "Why Triage Is Hard",
-      "file": "slide-11.html",
+      "file": "slide-15.html",
       "visible": true,
       "notes": "嫌疑人 + 证据散落四类系统 → 引出 Skill。约 2 min",
       "duration": null
     },
     {
-      "id": "slide-12",
+      "id": "slide-16",
       "title": "Triage Skill Overview",
-      "file": "slide-12.html",
+      "file": "slide-16.html",
       "visible": true,
       "notes": "按 → 逐步：解析路由 / 取证 / 判定产出沉淀；彩蛋：Skill 本身也是 Pipeline。约 2.5 min",
       "duration": null
     },
     {
-      "id": "slide-13",
+      "id": "slide-17",
       "title": "Evidence Tools",
-      "file": "slide-13.html",
+      "file": "slide-17.html",
       "visible": true,
       "notes": "SQL 用 Playwright；ELK 故意不用浏览器，改纯 REST。约 2 min",
       "duration": null
     },
     {
-      "id": "slide-14",
+      "id": "slide-18",
       "title": "Quick Fire Pitfalls",
-      "file": "slide-14.html",
+      "file": "slide-18.html",
       "visible": true,
       "notes": "6 张判断题让观众喊对错再翻牌，最后按 → 出现'全是✗'。约 2.5 min",
       "duration": null
     },
     {
-      "id": "slide-15",
+      "id": "slide-19",
       "title": "Source-level RCA",
-      "file": "slide-15.html",
+      "file": "slide-19.html",
       "visible": true,
       "notes": "三个仓库；Method H 双向定责；Method T 翻牌回应第 8 页伏笔；C2 修复可复核。约 2 min",
       "duration": null
     },
     {
-      "id": "slide-16",
+      "id": "slide-20",
       "title": "Detective Time",
-      "file": "slide-16.html",
+      "file": "slide-20.html",
       "visible": true,
       "notes": "两个案例先投票再翻牌：BOGO 配对、捆绑折扣排序。约 2.5 min",
       "duration": null
     },
     {
-      "id": "slide-17",
+      "id": "slide-21",
       "title": "Three Gates",
-      "file": "slide-17.html",
+      "file": "slide-21.html",
       "visible": true,
       "notes": "按 → 逐条：每道闸配一个真实事故。约 2 min",
       "duration": null
     },
     {
-      "id": "slide-18",
+      "id": "slide-22",
       "title": "Knowledge Compounding",
-      "file": "slide-18.html",
+      "file": "slide-22.html",
       "visible": true,
       "notes": "Step 6 沉淀闭环；1668 行 / 27 Method / 28 example；Method U 103/213。约 1.5 min",
       "duration": null
     },
     {
-      "id": "slide-19",
+      "id": "slide-23",
       "title": "The Numbers",
-      "file": "slide-19.html",
+      "file": "slide-23.html",
       "visible": true,
-      "notes": "数据待补充：编辑 slide-19.html 顶部 DATA。先让观众喊数再翻牌。约 2 min",
+      "notes": "先让观众喊数再翻牌：回放 43 万+ 笔产线订单；验证出 13 个真问题（经取证、数值对账、源码确认后归因的缺陷）；13 个的去向：5 个已修复，3 个与业务确认后以重构后的做法为准，5 个是一致的重构后的偏离。回扣开场竞猜 Q3（答案：更多）和 Part 2 投票（答案：5–20）。约 2 min",
       "duration": null
     },
     {
-      "id": "slide-20",
+      "id": "slide-24",
+      "title": "Part 4 · Next Step",
+      "file": "slide-24.html",
+      "visible": true,
+      "notes": "Part 4 下一步：基于 Pricing Shadow Triage Skill 开发 Pricing Engine Troubleshooting Agent，价格一旦算错可快速定位根因。按 → 两步：今天的 Skill → 下一步的 Agent → 复用哪些能力。约 2 min",
+      "duration": null
+    },
+    {
+      "id": "slide-25",
       "title": "Takeaways & Q&A",
-      "file": "slide-20.html",
+      "file": "slide-25.html",
       "visible": true,
       "notes": "按 → 逐条出现三点收获，然后进入 Q&A。约 1.5 min",
       "duration": null

@@ -3,142 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Fire · Pitfalls</title>
+    <title>Order Replay</title>
     <script src="../deck.js"></script>
     <style>
-        .qf {
+        .hflow { flex: 0 0 250px; }
+        .hflow .node.skill { border-top-color: var(--violet); }
+        .hflow .node.skill .ic { color: var(--violet); }
+
+        .fields {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .fields i {
+            background: rgba(100, 255, 218, 0.12);
+            border-radius: 4px;
+            color: var(--mint);
+            font-family: var(--mono);
+            font-size: 13px;
+            font-style: normal;
+            font-weight: 700;
+            padding: 1px 6px;
+        }
+
+        .row10 {
             display: grid;
             flex: 1;
-            gap: 12px;
+            gap: 16px;
             grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: 1fr 1fr;
+            margin-top: 18px;
             min-height: 0;
         }
 
-        .qf .face { padding: 14px 16px; }
-        .qf .qtext { font-size: 15px; }
-
-        .tf {
-            display: flex;
-            gap: 8px;
-            margin-top: auto;
-        }
-
-        .tf span {
-            border: 1px solid var(--line);
-            flex: 1;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 5px 0;
-            text-align: center;
-        }
-
-        .tf span:first-child { color: #0a8f6a; }
-        .tf span:last-child { color: var(--rose); }
-
-        .qf .answer { font-size: 22px; }
-        .qf .explain { font-size: 12px; margin-top: 6px; }
-
-
-        .score {
-            color: var(--violet);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 700;
-        }
+        .row10 .card { justify-content: center; }
+        .row10 .card h3 { margin-bottom: 10px; }
+        .row10 .card h3 i { color: var(--mint); margin-right: 8px; }
+        .row10 .card-accent h3 i { color: var(--amber); }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="1">
+    <main class="slide" data-steps="2">
         <header class="header">
             <div>
-                <div class="eyebrow">Quick Fire · 判断对错 · 互动</div>
-                <h1>True or False? <em>All Real Pitfalls</em></h1>
-                <p class="lead">每一题都是排查中真实踩过、并写进 Skill 的坑。大家喊出"对"或"错"，再点卡片翻牌。<span class="score" id="score">已翻 0 / 6</span></p>
+                <div class="eyebrow"><i class="fas fa-redo"></i> PART 02 · REPLAY</div>
+                <h1>Replay Production, <em>Diff Every Cent</em></h1>
+                <p class="lead">老系统已经算好了"标准答案"：数据库里每笔订单真实收的钱。让新引擎再算一遍，逐字段对比。</p>
             </div>
-            <div class="page-no"><b>14</b> / 20</div>
+            <div class="page-no"><b>14</b> / 25</div>
         </header>
-        <section class="qf" id="qf">
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q1 · ELK</div>
-                    <div class="qtext">调用 <code>/api/status</code> 返回 200，说明 ELK 账号密码是对的。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">这是公开的健康检查端点，<b>空凭证也返回 200</b>。我们真的被它误判过一次。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q2 · ELK</div>
-                    <div class="qtext">查日志时带上 HTTP Basic Auth，就能直接调 <code>/api/console/proxy</code>。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain"><code>/_search</code> 和 <code>/api/console/proxy</code> <b>只认 session cookie</b>，用 Basic Auth 一律 401。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q3 · ELK</div>
-                    <div class="qtext">对 <code>request_id</code> 字段做 term 精确查询，就能按 request_id 捞到日志。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">裸 <code>request_id</code> 是分词后的全文索引，term 查不到。要查 <b><code>request_id.keyword</code></b>。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q4 · ELK</div>
-                    <div class="qtext">登录提示 "Invalid username or password"，说明密码输错了。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">表单登录多次失败会触发<b>临时限流</b>，这时凭证正确也报同样的错。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q5 · SQL</div>
-                    <div class="qtext">SQL 平台查出来的 <code>order_id</code>，可以直接当 dict 的 key 做关联。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">order_id、user_id、op_id 会被脱敏成 <code>15****81</code>，当 key 会<b>碰撞、丢数据</b>。改用 <code>order_number</code> 这类不脱敏的主键。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q6 · SQL</div>
-                    <div class="qtext">查询结果正好 25 行，说明满足条件的数据就是 25 条。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">平台一页只显示 25 行，结果可能被截断。脚本按 25 一批拆分，JOIN 一对多时降到 <b>10 或 6</b>。</p>
-                </div>
-            </div></div>
+        <section class="hflow">
+            <div class="node fx" data-step="0">
+                <i class="ic fas fa-database"></i>
+                <div class="step-no">01</div>
+                <b>产线订单</b>
+                <span>老链路算出的真实金额</span>
+            </div>
+            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="0">
+                <i class="ic fas fa-puzzle-piece"></i>
+                <div class="step-no">02</div>
+                <b>构造请求</b>
+                <span>按订单拼出 API 参数</span>
+            </div>
+            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="0">
+                <i class="ic fas fa-cogs"></i>
+                <div class="step-no">03</div>
+                <b>调用新引擎</b>
+                <span>QA 脚本调 calculations API</span>
+            </div>
+            <div class="link fx" data-step="1"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="1">
+                <i class="ic fas fa-balance-scale"></i>
+                <div class="step-no">04</div>
+                <b>金额比对</b>
+                <span>新结果 vs 原订单</span>
+                <div class="fields"><i>subtotal</i><i>shipping</i><i>discount</i><i>grand_total</i></div>
+            </div>
+            <div class="link fx" data-step="1"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="1">
+                <i class="ic fas fa-chart-bar"></i>
+                <div class="step-no">05</div>
+                <b>对比报告</b>
+                <span>Jenkins + Allure，每单 PASS / FAIL</span>
+            </div>
+            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
+            <div class="node skill fx" data-step="2">
+                <i class="ic fas fa-user-secret"></i>
+                <div class="step-no">06</div>
+                <b>差异分析</b>
+                <span>交给 Triage Skill 定位根因</span>
+            </div>
         </section>
-        <div class="strip strip-amber fx" data-step="1">
-            <strong>全是 ✗</strong>
-            <p>这些坑全部写进了 SKILL.md 和脚本里。<b>踩过一次的坑，不让 AI 和后来的人再踩第二次。</b></p>
-        </div>
+        <section class="row10">
+            <article class="card fx" data-step="0">
+                <h3><i class="fas fa-ghost"></i>为什么叫 Shadow</h3>
+                <p class="note">新引擎在"影子"里跑，结果只用来对比，<b>不影响任何用户</b>。</p>
+            </article>
+            <article class="card fx" data-step="1">
+                <h3><i class="fas fa-random"></i>为什么用产线数据</h3>
+                <p class="note">促销叠加、保险、积分、多商品组合，手写用例很难写全。</p>
+            </article>
+            <article class="card card-accent fx" data-step="2">
+                <h3><i class="fas fa-weight-hanging"></i>真正的工作量在 06</h3>
+                <p class="note">跑报告只要点一下。<b>每个 FAIL 为什么错</b>，才最耗人。</p>
+            </article>
+        </section>
     </main>
-    <script>
-        document.addEventListener('click', function () {
-            setTimeout(function () {
-                var n = document.querySelectorAll('#qf .flip.revealed').length;
-                document.getElementById('score').textContent = '已翻 ' + n + ' / 6';
-            }, 0);
-        });
-    </script>
 </body>
 </html>

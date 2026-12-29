@@ -3,138 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Triage Skill Overview</title>
+    <title>GD Banner Roll-out</title>
     <script src="../deck.js"></script>
     <style>
-        .hflow { flex: 0 0 360px; }
-        .hflow .node span { font-size: 12.5px; line-height: 1.6; }
-
-        .hflow .node { padding: 12px 12px; }
-        .hflow .node b { font-size: 17px; }
-        .hflow .node .tool {
-            background: rgba(23, 99, 255, 0.05);
-            border-left: 2px solid var(--accent);
-            color: var(--ink-soft);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            line-height: 1.5;
-            margin-top: 8px;
-            overflow-wrap: anywhere;
-            padding: 6px 7px;
-        }
-
-        .hflow .node.ev { flex: 1.9 1 0; }
-        .hflow .node.ev .tool { font-size: 11px; padding: 8px 9px; }
-        .hflow .node.ev .tool b { display: inline; font-size: 10.5px; color: var(--accent); }
-
-        .hflow .node.gate { background: linear-gradient(160deg, rgba(224, 52, 107, 0.08), #fff 55%); border-color: rgba(224, 52, 107, 0.35); }
-        .hflow .node.gate .step-no { color: var(--rose); }
-        .hflow .node.loop { background: linear-gradient(160deg, rgba(123, 77, 255, 0.12), #fff 55%); border-color: rgba(123, 77, 255, 0.45); }
-        .hflow .node.loop .step-no { color: var(--violet); }
-
-        .note-tag {
-            color: var(--rose);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            margin-top: auto;
-            padding-top: 8px;
-        }
-
-        .loopback {
-            align-items: center;
-            border: 2px dashed rgba(123, 77, 255, 0.45);
-            border-top: 0;
-            color: var(--violet);
-            display: flex;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
-            font-weight: 700;
-            height: 26px;
-            justify-content: center;
-            letter-spacing: 0.06em;
-            margin: 0 6% 0 63%;
-        }
-
-        .bottom12 {
+        .stats {
             display: grid;
             gap: 14px;
+            grid-template-columns: repeat(4, 1fr);
+            height: 168px;
+            margin-bottom: 14px;
+        }
+
+        .stat {
+            justify-content: center;
+            padding: 16px 20px;
+        }
+
+        .stat .kicker { margin-bottom: 6px; }
+        .stat .bignum { font-size: 58px; }
+        .stat .bignum small { font-size: 0.36em; }
+
+        .stat .sub {
+            color: var(--text);
+            font-size: 15.5px;
+            margin-top: 8px;
+        }
+
+        .stat .sub b { color: var(--amber); }
+        .stat.small-change .bignum { color: var(--coral); text-shadow: 0 0 20px rgba(255, 107, 107, 0.3); }
+        .stat.small-change .sub b { color: var(--coral); }
+
+        .flip.stat-q .face { padding: 16px 20px; }
+        .flip.stat-q .qtext { font-size: 19px; }
+        .flip.stat-q .bignum { font-size: 58px; }
+        .flip.stat-q .explain { font-size: 15px; margin-top: 6px; }
+
+        .body12 {
+            display: grid;
+            flex: 1;
+            gap: 14px;
             grid-template-columns: 1fr 1fr;
-            margin-top: auto;
+            min-height: 0;
+        }
+
+        /* ---------- bars ---------- */
+        .bars {
+            display: grid;
+            flex: 1;
+            gap: 18px;
+            align-content: center;
+        }
+
+        .bar-row .lbl {
+            align-items: baseline;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .bar-row .lbl b { color: var(--hi); font-size: 18px; }
+        .bar-row .lbl span { color: var(--muted); font-family: var(--mono); font-size: 15px; font-weight: 700; }
+
+        .bar {
+            background: rgba(136, 146, 176, 0.2);
+            border-radius: 6px;
+            display: flex;
+            height: 34px;
+            overflow: hidden;
+        }
+
+        .bar div {
+            align-items: center;
+            color: var(--bg0);
+            display: flex;
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            justify-content: center;
+            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            white-space: nowrap;
+            width: 0;
+        }
+
+        .bar .base { background: rgba(100, 255, 218, 0.35); color: var(--hi); }
+        .bar .rewrite { background: var(--coral); min-width: 6px; }
+        .bar .gd { background: var(--amber); }
+        .bar .other { background: rgba(100, 255, 218, 0.55); }
+
+        .legend12 {
+            color: var(--text);
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 14.5px;
+            gap: 6px 16px;
+        }
+
+        .legend12 i {
+            border-radius: 2px;
+            display: inline-block;
+            height: 11px;
+            margin-right: 6px;
+            width: 11px;
+        }
+
+        /* ---------- stages ---------- */
+        .stg {
+            display: grid;
+            flex: 1;
+            gap: 8px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .stg .item {
+            align-items: center;
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 1fr auto;
+        }
+
+        .stg .item b { font-family: var(--mono); font-size: 18px; margin: 0; }
+        .stg .item span { font-size: 15px; }
+
+        .stg .ok-tag {
+            background: rgba(126, 231, 135, 0.14);
+            border: 1.5px solid rgba(126, 231, 135, 0.55);
+            border-radius: 999px;
+            color: var(--green);
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 10px;
+            white-space: nowrap;
         }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="3">
+    <main class="slide" data-steps="1">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 02 · Pricing Shadow Triage Skill</div>
-                <h1>From Report to <em>Root Cause</em></h1>
-                <p class="lead">输入一个 Jenkins build 号或一份本地 HTML 报告，Skill 会逐单取证、判定、出报告，最后把新学到的排查方法写回方法库。</p>
+                <div class="eyebrow"><i class="fas fa-flag"></i> ROLL-OUT · GD BANNER</div>
+                <h1>Second Banner, <em>Same Engine</em></h1>
+                <p class="lead">架构设计得好不好，第二个品牌接进来就知道。<b>用数据说话。</b></p>
             </div>
-            <div class="page-no"><b>12</b> / 20</div>
+            <div class="page-no"><b>12</b> / 25</div>
         </header>
-        <section class="hflow">
-            <div class="node fx" data-step="1">
-                <div class="step-no">INPUT</div>
-                <b>输入</b>
-                <span>Jenkins build 号（支持 <code>77,82,87-90</code> 区间）或本地 HTML 报告</span>
-            </div>
-            <div class="link fx" data-step="1">→</div>
-            <div class="node fx" data-step="1">
-                <div class="step-no">PARSE</div>
-                <b>解析</b>
-                <span>8 并发拉取 Allure 报告，自动抽出每单的 request_id</span>
-                <div class="tool">fetch_allure_curl.py<br>parse_allure.py</div>
-            </div>
-            <div class="link fx" data-step="1">→</div>
-            <div class="node fx" data-step="1">
-                <div class="step-no">ROUTE</div>
-                <b>路由</b>
-                <span>按差异字段 + promo_id 分桶，派给对应的排查方法</span>
-                <div class="tool">triage_signature.py</div>
-                <div class="note-tag">只分诊，不下结论</div>
-            </div>
-            <div class="link fx" data-step="2">→</div>
-            <div class="node key ev fx" data-step="2">
-                <div class="step-no">EVIDENCE</div>
-                <b>取证</b>
-                <div class="tool"><b>run_sql.mjs</b> · Playwright → SQL 平台 → ebd_main（只读）</div>
-                <div class="tool"><b>query_elk.mjs</b> · REST → ELK → 全链路真实 SPI 报文</div>
-                <div class="tool"><b>代码分析</b> · pricing / promotion / 老 PHP + git log</div>
-                <div class="tool"><b>报文静态数据</b> · migration op_total、pricing request / response</div>
-            </div>
-            <div class="link fx" data-step="3">→</div>
-            <div class="node gate fx" data-step="3">
-                <div class="step-no">JUDGE</div>
-                <b>判定</b>
-                <span>27 条排查方法，必须<b style="display:inline;font-size:11.5px">数值对账</b>通过</span>
-                <div class="note-tag">confirmed / pending</div>
-            </div>
-            <div class="link fx" data-step="3">→</div>
-            <div class="node fx" data-step="3">
-                <div class="step-no">OUTPUT</div>
-                <b>产出</b>
-                <span>HTML 批注报告、Excel、按方法聚合的根因汇总</span>
-            </div>
-            <div class="link fx" data-step="3">→</div>
-            <div class="node loop fx" data-step="3">
-                <div class="step-no">CODIFY</div>
-                <b>沉淀</b>
-                <span>新类型抽象成通用方法；判错了就订正结论、修订方法</span>
+        <section class="stats">
+            <article class="card stat">
+                <div class="kicker">新增类</div>
+                <div class="bignum"><span class="cu" data-to="56">0</span><small>个</small></div>
+                <div class="sub">全部是新文件</div>
+            </article>
+            <article class="card stat">
+                <div class="kicker">新增代码</div>
+                <div class="bignum"><span class="cu" data-to="9399">0</span><small>行</small></div>
+                <div class="sub"><b>86%</b> 是退款 / VAT / BOGO 等 GD 独有业务</div>
+            </article>
+            <article class="card stat small-change">
+                <div class="kicker" style="color:var(--coral)">存量代码改写</div>
+                <div class="bignum"><span class="cu" data-to="310">0</span><small>行</small></div>
+                <div class="sub">仅占基线 <b>2.8%</b></div>
+            </article>
+            <div class="flip stat-q" data-reveal>
+                <div class="inner">
+                    <div class="face front">
+                        <div class="qno">◆ 猜一猜</div>
+                        <div class="qtext">核心编排器 PipelineExecutor 改了几行？</div>
+                        <div class="tap">CLICK ↻</div>
+                    </div>
+                    <div class="face back">
+                        <div class="qno">PipelineExecutor</div>
+                        <div class="bignum">9<small>行</small></div>
+                        <p class="explain">只加了一条 PARTIAL_REFUND 的请求级跳过规则</p>
+                    </div>
+                </div>
             </div>
         </section>
-        <div class="loopback fx" data-step="3">↺ 回写 investigation-methods.md，下次判定直接复用</div>
-        <section class="bottom12">
-            <div class="strip fx" data-step="3">
-                <strong>彩蛋</strong>
-                <p>发现了吗？这个 Skill 本身也是<b>一条 Pipeline</b>：每个阶段职责单一，取证手段可以按需增加。</p>
-            </div>
-            <div class="strip strip-amber fx" data-step="3">
-                <strong>RULE</strong>
-                <p>结论必须附证据：<b>SQL + 结果 / ELK 报文 / 报告数值 / 源码位置</b>，四选一，<code>rca.json</code> 里 evidence 是必填字段。</p>
-            </div>
+        <section class="body12 fx" data-step="1">
+            <article class="card">
+                <div class="card-head"><h2>改动集中在新增，不是改写</h2></div>
+                <div class="bars">
+                    <div class="bar-row">
+                        <div class="lbl"><b>存量基线</b><span>10,955 行</span></div>
+                        <div class="bar"><div class="rewrite" data-w="2.83"></div><div class="base" data-w="97.17">原样保留</div></div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="lbl"><b>GD 新增</b><span>9,399 行</span></div>
+                        <div class="bar"><div class="gd" data-w="86">86% GD 独有业务</div><div class="other" data-w="14">14%</div></div>
+                    </div>
+                </div>
+                <div class="legend12">
+                    <span><i style="background:var(--coral)"></i>改写 310 行（2.8%）</span>
+                    <span><i style="background:var(--amber)"></i>退款 / VAT / BOGO 等</span>
+                </div>
+            </article>
+            <article class="card card-accent">
+                <div class="card-head"><h2>3 个全新计价阶段</h2></div>
+                <div class="stg">
+                    <div class="item item-amber"><div><b>TWO_FOR_ONE</b><span>GD 的买一送一</span></div><span class="ok-tag">既有扩展点</span></div>
+                    <div class="item item-amber"><div><b>PARTIAL_REFUND</b><span>部分退款</span></div><span class="ok-tag">既有扩展点</span></div>
+                    <div class="item item-amber"><div><b>VAT</b><span>英国增值税</span></div><span class="ok-tag">既有扩展点</span></div>
+                </div>
+                <p class="note" style="margin-top:8px">每个都是：枚举 + Handler + <code>@PipelineStageBinding</code></p>
+            </article>
         </section>
     </main>
+    <script>
+        Deck.styled.then(function () {
+            setTimeout(function () {
+                document.querySelectorAll('.cu').forEach(function (el) {
+                    Deck.countUp(el, Number(el.dataset.to), { duration: 1400 });
+                });
+            }, 300);
+        });
+        Deck.onStep(function (n) {
+            document.querySelectorAll('.bar [data-w]').forEach(function (el) {
+                el.style.width = n >= 1 ? el.dataset.w + '%' : '0';
+            });
+        });
+    </script>
 </body>
 </html>

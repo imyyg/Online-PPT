@@ -3,114 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Source-level Root Cause</title>
+    <title>Why Triage Is Hard</title>
     <script src="../deck.js"></script>
     <style>
-        .repos {
-            display: grid;
-            gap: 10px;
-            grid-template-columns: repeat(3, 1fr);
-            margin-bottom: 12px;
-        }
-
-        .repo {
-            align-items: center;
-            background: var(--glass-strong);
-            border: 1px solid var(--line);
-            display: grid;
-            gap: 2px 10px;
-            grid-template-columns: auto 1fr;
-            padding: 9px 12px;
-        }
-
-        .repo .lang {
-            border-radius: 2px;
-            color: #fff;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 9px;
-            font-weight: 700;
-            grid-row: span 2;
-            padding: 4px 6px;
-        }
-
-        .repo b { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-        .repo span { color: var(--muted); font-size: 11px; }
-
-        .cases {
+        .grid11 {
             display: grid;
             flex: 1;
-            gap: 12px;
-            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            grid-template-columns: 1fr 1fr;
             min-height: 0;
         }
 
-        .cases .card { justify-content: center; padding: 18px 20px; }
-        .cases .card h3 { font-size: 17px; margin-bottom: 12px; }
-        .cases .note { font-size: 13px; line-height: 1.8; }
-        .cases .note + .note { margin-top: 6px; }
-
-        .mtag {
-            color: var(--accent);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            margin-bottom: 6px;
+        .src {
+            display: grid;
+            flex: 1;
+            gap: 9px;
+            grid-auto-rows: minmax(0, 1fr);
         }
 
-        .flip.case .face { padding: 14px 16px; }
-        .flip.case .qtext { font-size: 16px; line-height: 1.7; }
-        .flip.case .explain { font-size: 12.5px; line-height: 1.75; margin-top: 8px; }
-        .flip.case .answer { font-size: 19px; }
+        .src .item {
+            align-items: center;
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 28px 1fr;
+        }
+
+        .src .item > i {
+            color: var(--mint);
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .src .item-violet > i { color: var(--violet); }
+        .src .item-amber > i { color: var(--amber); }
+        .src .item-cyan > i { color: var(--cyan); }
+        .src .item-coral > i { color: var(--coral); }
+
+        .ev {
+            display: grid;
+            flex: 1;
+            gap: 12px;
+            grid-auto-rows: minmax(0, 1fr);
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ev .box {
+            background: rgba(204, 214, 246, 0.05);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            justify-content: center;
+            padding: 14px 16px;
+        }
+
+        .ev .box i {
+            color: var(--mint);
+            font-size: 24px;
+        }
+
+        .ev .box b {
+            color: var(--hi);
+            font-size: 19px;
+        }
+
+        .ev .box span {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
     <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 02 · Source-level RCA</div>
-                <h1>Read the Code, <em>Both Sides</em></h1>
-                <p class="lead">在方法库里，源码分析是给根因定性的决定性证据，不只是补充说明。跨三个仓库、两种技术栈，新旧两边对照着读。</p>
+                <div class="eyebrow"><i class="fas fa-exclamation-triangle"></i> PART 02 · THE HARD PART</div>
+                <h1>A FAIL Is Only <em>the Beginning</em></h1>
+                <p class="lead">报告只说"哪个字段差了多少"，不说"为什么"。同样差 1.5 元，原因可能完全不同。</p>
             </div>
-            <div class="page-no"><b>15</b> / 20</div>
+            <div class="page-no"><b>15</b> / 25</div>
         </header>
-        <section class="repos">
-            <div class="repo"><span class="lang" style="background:var(--accent)">JAVA</span><b>commerce-pricing</b><span>新定价引擎</span></div>
-            <div class="repo"><span class="lang" style="background:var(--accent)">JAVA</span><b>commerce-promotion</b><span>新促销引擎</span></div>
-            <div class="repo"><span class="lang" style="background:var(--violet)">PHP</span><b>老电商主站</b><span>legacy 定价逻辑：BaseCoupon / BogoDiscount / Shipping / CartItem</span></div>
-        </section>
-        <section class="cases">
+        <section class="grid11">
             <article class="card">
-                <div class="mtag">METHOD H · 双向对照定责</div>
-                <h3>506 单 accessory addon 折扣，一次都没生效</h3>
-                <p class="note"><b>新引擎：</b><code>ItemPriceComponents.of()</code> 把 accessory 组件的 scopeCode 设成了 <code>acc.getType()</code>，PromotionStageHandler 的 matchesScope 因此匹配不上。</p>
-                <p class="note"><b>老系统：</b><code>CartItem::applyTax()</code> 白名单只有 packaging / cloth / chain。</p>
-                <p class="note">两边一对照，<b>主责在 commerce-pricing</b>。</p>
+                <div class="card-head"><h2>嫌疑人有好几个</h2></div>
+                <div class="src">
+                    <div class="item"><i class="fas fa-calculator"></i><div><b>新引擎 commerce-pricing</b><span>漏了规则，或分类、scope 写错</span></div></div>
+                    <div class="item item-violet"><i class="fas fa-ticket-alt"></i><div><b>促销引擎 commerce-promotion</b><span>折扣分配和老系统不一致</span></div></div>
+                    <div class="item item-amber"><i class="fas fa-scroll"></i><div><b>legacy PHP 隐含规则</b><span>没写进任何文档的"老规矩"</span></div></div>
+                    <div class="item item-cyan"><i class="fas fa-truck"></i><div><b>部署版本</b><span>修复合并了，被测环境未必部署</span></div></div>
+                    <div class="item item-coral"><i class="fas fa-vial"></i><div><b>验证脚本自己</b><span>报告附带的报文不等于真实调用</span></div></div>
+                </div>
             </article>
-            <div class="flip case" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="mtag">METHOD T · ◆ 还记得第 8 页吗</div>
-                    <div class="qtext"><code>LENS_OPTION_ADDON</code> 的税分类是 ACCESSORY，促销分类却还是 LENS_OPTION。<br><br>这是改了一半的 bug，还是有意为之？</div>
-                    <div class="tap">CLICK TO FLIP ↻</div>
-                </div>
-                <div class="face back">
-                    <div class="mtag">ANSWER · 有意为之</div>
-                    <p class="explain"><code>git log -- PriceComponentType.java</code> 查到 <b>PR #152</b> 专门把税分类从 LENS 改成 ACCESSORY。</p>
-                    <p class="explain">但 commit 只有标题，没有 body，也没有关联 spec，促销分类也没跟着改。一度被判为<b>改动不完整的手动 fix</b>。</p>
-                    <p class="explain">最后由 <b>PR 作者本人确认</b>是有意变更。git 历史能告诉你改了什么，改的原因有时只能去问人。</p>
-                </div>
-            </div></div>
             <article class="card">
-                <div class="mtag">METHOD C2 · 修复要落到实处</div>
-                <h3>说"修了"不算，要能复核</h3>
-                <p class="note">记录精确到 spec 目录、新增类 <code>PostcodeNormalizer.normalizeForTaxLookup</code>，以及插入位置：<code>findTaxRates</code> 调用<b>之前</b>。</p>
-                <p class="note">2026-07-20 复核：当前 HEAD 仍包含该修复，<code>PostcodeNormalizerTest</code> 19 / 19 通过。</p>
+                <div class="card-head"><h2>证据散落在四处</h2></div>
+                <div class="ev">
+                    <div class="box"><i class="fas fa-database"></i><b>SQL 网页平台</b><span>只能网页操作，一页 25 行，字段被脱敏</span></div>
+                    <div class="box"><i class="fas fa-stream"></i><b>ELK 日志</b><span>一次请求横跨 5 个服务</span></div>
+                    <div class="box"><i class="fas fa-code"></i><b>3 个代码库</b><span>2 个 Java + 1 个老 PHP</span></div>
+                    <div class="box"><i class="fas fa-code-branch"></i><b>git 历史</b><span>改动意图只能从提交记录追</span></div>
+                </div>
+                <div class="strip">
+                    <strong>SO</strong>
+                    <p>跨系统、重复、要严谨：我把它写成了 <b>Pricing Shadow Triage</b> Skill。</p>
+                </div>
             </article>
         </section>
-        <div class="strip strip-amber">
-            <strong>HARD RULE</strong>
-            <p>方法库里标了"已修复"，不代表当前报告能直接套用旧结论。必须先核实<b>被测环境的部署版本确实包含那个修复 commit</b>。</p>
-        </div>
     </main>
 </body>
 </html>

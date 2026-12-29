@@ -3,111 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Takeaways &amp; Q&amp;A</title>
+    <title>Detective Time</title>
     <script src="../deck.js"></script>
     <style>
-        .grid20 {
+        .det {
             display: grid;
             flex: 1;
-            gap: 16px;
-            grid-template-columns: 1.35fr 1fr;
+            gap: 18px;
+            grid-template-columns: 1fr 1fr;
             min-height: 0;
         }
 
-        .take {
-            display: grid;
-            flex: 1;
-            gap: 12px;
-            grid-auto-rows: minmax(0, 1fr);
+        .det .face { padding: 22px 26px; }
+        .det .qtext { font-size: 23px; }
+        .det .opts { grid-template-columns: 1fr; }
+        .det .answer { font-size: 32px; }
+
+        .clue {
+            background: rgba(255, 203, 107, 0.12);
+            border-left: 4px solid var(--amber);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 17px;
+            line-height: 1.55;
+            margin-top: 14px;
+            padding: 10px 14px;
         }
 
-        .take .method { padding: 16px 20px; }
-        .take .method h2 { font-size: 20px; margin-bottom: 6px; }
-        .take .method .note { font-size: 13px; line-height: 1.7; }
-        .take .method .wm { font-size: 70px; }
+        .clue b { color: var(--amber); }
 
-        .qa {
-            align-items: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .qa .huge {
-            background: linear-gradient(110deg, var(--accent), var(--cyan) 60%, var(--violet));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-size: 120px;
+        .lesson {
+            background: rgba(100, 255, 218, 0.1);
+            border: 1.5px dashed rgba(100, 255, 218, 0.5);
+            border-radius: 8px;
+            color: var(--hi);
+            font-size: 17px;
             font-weight: 700;
-            letter-spacing: -0.04em;
-            line-height: 1;
-        }
-
-        .qa .note { margin-top: 14px; max-width: 340px; }
-
-        .seeds {
-            display: grid;
-            gap: 7px;
-            margin-top: 22px;
-            text-align: left;
-            width: 100%;
-        }
-
-        .seeds div {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px dashed rgba(123, 77, 255, 0.35);
-            color: var(--ink-soft);
-            font-size: 12px;
-            padding: 7px 10px;
-        }
-
-        .seeds div::before {
-            color: var(--violet);
-            content: '? ';
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
+            line-height: 1.55;
+            margin-top: 16px;
+            padding: 10px 14px;
         }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="3">
+    <main class="slide" data-steps="1">
         <header class="header">
             <div>
-                <div class="eyebrow">Wrap-up</div>
-                <h1>Three Things to <em>Take Home</em></h1>
+                <div class="eyebrow"><i class="fas fa-user-secret"></i> DETECTIVE TIME · 你来判根因 · 互动</div>
+                <h1>Two Cases, <em>You Be the Judge</em></h1>
+                <p class="lead">两个都来自老 PHP 代码里的隐含规则。先投票，再翻牌看源码。</p>
             </div>
-            <div class="page-no"><b>20</b> / 20</div>
+            <div class="page-no"><b>20</b> / 25</div>
         </header>
-        <section class="grid20">
-            <div class="take">
-                <article class="card method fx" data-step="1">
-                    <div class="wm">01</div>
-                    <h2>把扩展点放在最常变的地方</h2>
-                    <p class="note">价格规则最常变，所以 Stage 用注解绑定、用配置编排、按请求跳过。加一个计算环节，改动只发生在局部。</p>
-                </article>
-                <article class="card method fx" data-step="2">
-                    <div class="wm">02</div>
-                    <h2>正确性要用真实数据证明</h2>
-                    <p class="note">产线订单是老系统最完整的"规格说明书"，连没人记得的隐含规则也写在里面。回放一遍，能发现手写用例想不到的组合。</p>
-                </article>
-                <article class="card method card-accent fx" data-step="3">
-                    <div class="wm">03</div>
-                    <h2>AI 负责取证，人负责定规则</h2>
-                    <p class="note">强制附证据、三道闸、方法沉淀：让每个结论都能复核，让每次排查的经验都能复利。</p>
-                </article>
-            </div>
-            <article class="card qa">
-                <div class="huge">Q&amp;A</div>
-                <p class="note">任何问题都可以，Pipeline、回放、Skill 都行。</p>
-                <div class="seeds">
-                    <div>要新增一个 Stage，最少要改几个文件？</div>
-                    <div>回放出来的差异，怎么区分是新引擎错了还是老系统错了？</div>
-                    <div>这个 Skill 能复用到别的服务重构上吗？</div>
+        <section class="det">
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">CASE 1 · BOGO 买一送一</div>
+                    <div class="qtext">两件商品一贵一便宜，<br>哪件付钱（CHARGE）？</div>
+                    <div class="clue"><b>线索：</b>按"便宜的付钱"反推，金额<b>完全对得上</b>。</div>
+                    <div class="opts">
+                        <div class="opt"><b>A</b>便宜的付钱</div>
+                        <div class="opt"><b>B</b>贵的付钱</div>
+                    </div>
+                    <div class="tap">CLICK ↻</div>
                 </div>
-            </article>
+                <div class="face back">
+                    <div class="qno">SOURCE SAYS</div>
+                    <div class="answer">B · 贵的付钱</div>
+                    <p class="explain">我们一开始就判反了。读完 <code>BogoDiscount.php</code> 的<b>降序排序 + 配对循环</b>，才确认真实规则。</p>
+                    <div class="lesson">数字对上 ≠ 机制对上</div>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">CASE 2 · 捆绑折扣</div>
+                    <div class="qtext">配置写着 <code>discount_scope = 'frame'</code>，挑打折商品时按什么排序？</div>
+                    <div class="opts">
+                        <div class="opt"><b>A</b>按 frame 价格</div>
+                        <div class="opt"><b>B</b>按整单 subtotal</div>
+                        <div class="opt"><b>C</b>看另一个条件</div>
+                    </div>
+                    <div class="tap">CLICK ↻</div>
+                </div>
+                <div class="face back">
+                    <div class="qno">SOURCE SAYS · BaseCoupon.php:460</div>
+                    <div class="answer">C · 看有没有附加折扣</div>
+                    <p class="explain">有附加折扣时，<b>改按整单 subtotal 排序</b>。scope 字段只决定折扣主分类。</p>
+                    <div class="lesson">字段名会骗人</div>
+                </div>
+            </div></div>
         </section>
+        <div class="strip fx" data-step="1">
+            <strong>WHY</strong>
+            <p>这类规则不在文档里，单测覆盖不到，只有<b>产线订单 + 读老代码</b>才挖得出来。</p>
+        </div>
     </main>
 </body>
 </html>

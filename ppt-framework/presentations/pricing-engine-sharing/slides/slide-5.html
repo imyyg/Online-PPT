@@ -9,8 +9,8 @@
         .arch {
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: 1.32fr 1fr;
+            gap: 18px;
+            grid-template-columns: 1.3fr 1fr;
             min-height: 0;
         }
 
@@ -19,145 +19,147 @@
             flex: 1;
             flex-direction: column;
             gap: 8px;
-            min-height: 0;
+            justify-content: center;
         }
 
-        .tier-lbl {
+        .tier {
             color: var(--faint);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 9.5px;
+            font-family: var(--mono);
+            font-size: 13px;
             font-weight: 700;
-            letter-spacing: 0.16em;
         }
 
         .boxes {
             display: grid;
             gap: 8px;
+            grid-template-columns: repeat(3, 1fr);
         }
 
         .box {
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid var(--line);
-            padding: 7px 10px;
+            background: rgba(204, 214, 246, 0.06);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 8px;
+            padding: 8px 12px;
         }
 
         .box b {
+            color: var(--hi);
             display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11.5px;
+            font-family: var(--mono);
+            font-size: 15px;
         }
 
         .box span {
             color: var(--muted);
-            font-size: 10.5px;
-            line-height: 1.45;
+            font-size: 14px;
         }
 
         .down {
-            color: var(--accent);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            opacity: 0.6;
+            color: var(--mint);
+            font-family: var(--mono);
+            font-size: 15px;
+            font-weight: 700;
             text-align: center;
         }
 
         .core {
-            background: linear-gradient(150deg, rgba(23, 99, 255, 0.09), rgba(255, 255, 255, 0.95) 60%);
-            border: 1px solid rgba(23, 99, 255, 0.4);
-            padding: 10px 12px;
+            background: linear-gradient(150deg, rgba(100, 255, 218, 0.16), rgba(17, 34, 64, 0.9) 70%);
+            border: 2px solid rgba(100, 255, 218, 0.55);
+            border-radius: 10px;
+            box-shadow: 0 0 24px rgba(100, 255, 218, 0.15);
+            padding: 12px 14px;
         }
 
         .core-title {
-            align-items: center;
-            display: flex;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
+            color: var(--mint);
+            font-family: var(--mono);
+            font-size: 20px;
             font-weight: 700;
-            justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .layers {
             display: grid;
-            gap: 5px;
+            gap: 6px;
             grid-template-columns: repeat(4, 1fr);
         }
 
         .layer {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-top: 2px solid var(--accent);
-            font-size: 10.5px;
-            padding: 6px 8px;
+            background: rgba(10, 25, 47, 0.7);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 6px;
+            color: var(--hi);
+            font-family: var(--mono);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 8px 10px;
+            text-align: center;
         }
 
-        .layer b {
-            display: block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            margin-bottom: 2px;
+        .layer.pipe {
+            border-color: var(--mint);
+            color: var(--mint);
         }
 
-        .layer span { color: var(--muted); }
-        .layer.pipe { border-top-color: var(--cyan); background: rgba(0, 178, 201, 0.06); }
+        .right .points {
+            flex: 1;
+            grid-auto-rows: minmax(0, 1fr);
+        }
 
-        .ft .point p { font-size: 12px; }
-        .ft .point i { min-width: 82px; }
+        .right .point { align-items: center; }
+        .right .point i { min-width: 96px; }
     </style>
 </head>
 <body>
     <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 01 · Architecture</div>
+                <div class="eyebrow"><i class="fas fa-sitemap"></i> PART 01 · ARCHITECTURE</div>
                 <h1>Where Pricing <em>Sits</em></h1>
-                <p class="lead">调用方只管传商品和上下文，commerce-pricing 负责调下游拿价格、折扣、保险，再按 Pipeline 算出完整的价格明细。</p>
+                <p class="lead">调用方只传商品和上下文，commerce-pricing 去下游拿价格、折扣、保险，再按 Pipeline 算出完整明细。</p>
             </div>
-            <div class="page-no"><b>05</b> / 20</div>
+            <div class="page-no"><b>05</b> / 25</div>
         </header>
         <section class="arch">
             <article class="card">
                 <div class="diagram">
-                    <div class="tier-lbl">CALLERS</div>
-                    <div class="boxes" style="grid-template-columns:repeat(3,1fr)">
-                        <div class="box"><b>commerce-cart</b><span>新 Cart / Checkout（经 commerce-api）</span></div>
+                    <div class="tier">CALLERS</div>
+                    <div class="boxes">
+                        <div class="box"><b>commerce-cart</b><span>新 Cart / Checkout</span></div>
                         <div class="box"><b>management-api</b><span>Easy 后台</span></div>
-                        <div class="box"><b>QA 回放脚本</b><span>Part 2 的主角</span></div>
+                        <div class="box"><b>QA 回放脚本</b><span>Part 2 主角</span></div>
                     </div>
                     <div class="down">▼ POST /api/v1/pricing/calculations</div>
                     <div class="core">
-                        <div class="core-title">commerce-pricing <span class="pill">单向依赖</span></div>
+                        <div class="core-title">commerce-pricing</div>
                         <div class="layers">
-                            <div class="layer"><b>API</b><span>Controller · ApiExecutor · 校验</span></div>
-                            <div class="layer"><b>Service</b><span>配置解析 · 编排</span></div>
-                            <div class="layer pipe"><b>Pipeline</b><span>StageHandler 链</span></div>
-                            <div class="layer"><b>SPI</b><span>HttpSpiClient 调下游</span></div>
+                            <div class="layer">API</div>
+                            <div class="layer">Service</div>
+                            <div class="layer pipe">Pipeline</div>
+                            <div class="layer">SPI</div>
                         </div>
                     </div>
                     <div class="down">▼ SPI</div>
-                    <div class="tier-lbl">DOWNSTREAM</div>
-                    <div class="boxes" style="grid-template-columns:repeat(3,1fr)">
-                        <div class="box"><b>commerce-product</b><span>镜框 / 镜片属性 / 选项 / 配件 / 服务价格</span></div>
-                        <div class="box"><b>commerce-promotion</b><span>evaluate → calculate 两步调用</span></div>
-                        <div class="box"><b>integration-insurance</b><span>按 item 查已认领的保险</span></div>
-                        <div class="box"><b>commerce-customer</b><span>用户信息 → 会员免运费</span></div>
-                        <div class="box"><b>webservice</b><span>legacy 网关，查镜框价格</span></div>
-                        <div class="box"><b>MySQL ebd_main</b><span>税率映射（Caffeine 缓存 30 min）</span></div>
+                    <div class="tier">DOWNSTREAM</div>
+                    <div class="boxes">
+                        <div class="box"><b>commerce-product</b><span>各组件价格</span></div>
+                        <div class="box"><b>commerce-promotion</b><span>evaluate → calculate</span></div>
+                        <div class="box"><b>integration-insurance</b><span>保险折扣</span></div>
+                        <div class="box"><b>commerce-customer</b><span>会员免运费</span></div>
+                        <div class="box"><b>webservice</b><span>legacy 镜框价格</span></div>
+                        <div class="box"><b>MySQL</b><span>税率映射</span></div>
                     </div>
                 </div>
             </article>
-            <article class="card ft">
+            <article class="card right">
                 <div class="card-head">
-                    <div>
-                        <div class="kicker">Orchestration &amp; Resilience</div>
-                        <h2>编排与容错（以代码为准）</h2>
-                    </div>
+                    <h2>编排与容错（以代码为准）</h2>
                 </div>
                 <div class="points">
-                    <div class="point"><i>PREFETCH</i><p>ITEMS_SUBTOTAL 里 <b>5 路异步并行</b>拉价格：frame、lens attribute、lens option、accessory、service，按 productId / lens 去重。</p></div>
-                    <div class="point"><i>INSURANCE</i><p>逐 item 并行查询，<b>失败降级为"无保险"</b>，只打 WARN，不阻断。</p></div>
-                    <div class="point"><i>PROMOTION</i><p>失败直接返回 <b>502 阻断请求</b>。注意：设计文档里写的是 fail-open，当前代码实现是阻断。</p></div>
-                    <div class="point"><i>ORDER</i><p>进 Pipeline 前 items <b>按 identifier 排序</b>，跨 item 分摊与传入顺序无关；响应前再还原调用方顺序。</p></div>
+                    <div class="point"><i>PREFETCH</i><p><b>5 路并行</b>拉取各组件价格，按商品去重</p></div>
+                    <div class="point"><i>INSURANCE</i><p>失败<b>降级为无保险</b>，不阻断</p></div>
+                    <div class="point"><i>PROMOTION</i><p>失败<b>返回 502</b>，阻断请求<br><span class="muted" style="font-size:14px">设计文档写的是 fail-open</span></p></div>
+                    <div class="point"><i>ORDER</i><p>按 identifier 排序后计算，<b>与传入顺序无关</b></p></div>
                 </div>
             </article>
         </section>

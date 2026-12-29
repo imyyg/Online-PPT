@@ -3,124 +3,280 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Replay</title>
+    <title>Behind the Scenes</title>
     <script src="../deck.js"></script>
     <style>
-        .hflow { flex: 0 0 236px; }
-        .hflow .node b { font-size: 16px; }
-        .hflow .node span { font-size: 12.5px; }
+        .eyebrow.leak { color: var(--coral); }
 
-        .hflow .node .ic {
-            font-size: 22px;
-            margin-bottom: 6px;
-        }
-
-        .hflow .node.skill {
-            background: linear-gradient(150deg, rgba(123, 77, 255, 0.13), #fff 58%);
-            border-color: rgba(123, 77, 255, 0.45);
-        }
-
-        .hflow .node.skill .step-no { color: var(--violet); }
-
-        .fields {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 6px;
-        }
-
-        .fields i {
-            background: rgba(0, 178, 201, 0.1);
-            color: #017d8e;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 9px;
-            font-style: normal;
-            font-weight: 700;
-            padding: 2px 5px;
-        }
-
-        .row10 {
+        .grid9 {
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: repeat(3, 1fr);
-            margin-top: 16px;
+            gap: 16px;
+            grid-template-columns: 0.95fr 1.25fr 0.9fr;
             min-height: 0;
         }
 
-        .row10 .card { justify-content: center; }
-        .row10 .card h3 { font-size: 18px; margin-bottom: 10px; }
-        .row10 .note { font-size: 14.5px; line-height: 1.8; }
+        .grid9 .card { gap: 10px; }
+
+        /* ---------- column 1: how it got bloated ---------- */
+        .chain {
+            display: grid;
+            flex: 1;
+            gap: 8px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .chain .item {
+            align-items: center;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 26px 1fr;
+        }
+
+        .chain .item > i {
+            color: var(--amber);
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .chain .item b { font-size: 18px; margin: 0; }
+
+        .result {
+            background: rgba(255, 107, 107, 0.12);
+            border: 1.5px solid rgba(255, 107, 107, 0.5);
+            border-radius: 8px;
+            color: var(--coral);
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.5;
+            padding: 10px 14px;
+        }
+
+        /* ---------- column 2: model wall ---------- */
+        .wall {
+            align-content: flex-start;
+            display: flex;
+            flex: 1;
+            flex-wrap: wrap;
+            gap: 7px;
+            min-height: 0;
+        }
+
+        .wall span {
+            background: rgba(255, 203, 107, 0.1);
+            border: 1.5px solid rgba(255, 203, 107, 0.45);
+            border-radius: 6px;
+            color: var(--amber);
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 4px 9px;
+            transition: all 0.6s ease;
+        }
+
+        .wall.gone span {
+            background: transparent;
+            border-color: rgba(136, 146, 176, 0.3);
+            color: var(--faint);
+            opacity: 0.5;
+            text-decoration: line-through;
+            transform: translateY(4px) rotate(var(--tilt, 0deg));
+        }
+
+        /* overlays the lower part of the (struck-through) model wall */
+        .after {
+            background: #0f2a40;
+            border: 1.5px solid rgba(100, 255, 218, 0.55);
+            border-radius: 10px;
+            bottom: 18px;
+            box-shadow: 0 -12px 30px rgba(10, 25, 47, 0.85);
+            left: 20px;
+            padding: 12px 14px;
+            position: absolute;
+            right: 20px;
+        }
+
+        .after .kicker { margin-bottom: 8px; }
+
+        .flowline {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            font-family: var(--mono);
+            font-size: 15px;
+            font-weight: 700;
+            gap: 6px;
+        }
+
+        .flowline span {
+            background: rgba(10, 25, 47, 0.7);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 6px;
+            color: var(--hi);
+            padding: 3px 9px;
+        }
+
+        .flowline span.core {
+            border-color: var(--mint);
+            box-shadow: 0 0 14px rgba(100, 255, 218, 0.35);
+            color: var(--mint);
+        }
+
+        .flowline i { color: var(--mint); font-size: 13px; font-style: normal; }
+
+        .after p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        /* ---------- column 3: numbers ---------- */
+        .stats {
+            display: grid;
+            flex: 1;
+            gap: 10px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .stat {
+            background: rgba(204, 214, 246, 0.05);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 14px;
+        }
+
+        .stat .bignum { font-size: 40px; }
+        .stat .bignum .from { color: var(--coral); text-shadow: none; }
+        .stat .bignum .arrow { color: var(--faint); font-size: 0.6em; margin: 0 6px; text-shadow: none; }
+
+        .stat > span {
+            color: var(--text);
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .net {
+            color: var(--hi);
+            font-family: var(--mono);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .net .g { color: var(--green); }
+        .net .r { color: var(--coral); }
+
+        .safety {
+            align-items: center;
+            display: grid;
+            gap: 16px;
+            grid-template-columns: auto 1fr 1fr 1.25fr;
+        }
+
+        .safety .net-item {
+            align-items: center;
+            display: flex;
+            gap: 10px;
+        }
+
+        .safety .net-item i {
+            color: var(--mint);
+            font-size: 22px;
+        }
+
+        .safety .net-item b {
+            color: var(--hi);
+            font-size: 17px;
+        }
+
+        .safety .net-item small {
+            color: var(--muted);
+            display: block;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="3">
+    <main class="slide" data-steps="2">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 02 · Replay</div>
-                <h1>Replay Production, <em>Diff Every Cent</em></h1>
-                <p class="lead">思路很朴素：老系统已经替我们算好了"标准答案"，就是数据库里每笔订单真实收的钱。把同一笔订单交给新引擎再算一遍，逐字段对比。</p>
+                <div class="eyebrow leak"><i class="fas fa-bullhorn"></i> 爆料 · BEHIND THE SCENES</div>
+                <h1>It Wasn't <em>Born Clean</em></h1>
+                <p class="lead">刚才看到的 Pipeline 是重构后的样子。早期版本，其实被 AI 写"胖"了。</p>
             </div>
-            <div class="page-no"><b>10</b> / 20</div>
+            <div class="page-no"><b>10</b> / 25</div>
         </header>
-        <section class="hflow">
-            <div class="node fx" data-step="1">
-                <div class="ic">🗄️</div>
-                <div class="step-no">01 · SOURCE</div>
-                <b>产线订单</b>
-                <span>ebd_main 里的原订单与金额明细，就是老链路的计算结果</span>
-            </div>
-            <div class="link fx" data-step="1">→</div>
-            <div class="node fx" data-step="1">
-                <div class="ic">🧩</div>
-                <div class="step-no">02 · BUILD</div>
-                <b>构造请求</b>
-                <span>按订单数据拼出 calculations API 需要的参数</span>
-            </div>
-            <div class="link fx" data-step="1">→</div>
-            <div class="node key fx" data-step="1">
-                <div class="ic">⚙️</div>
-                <div class="step-no">03 · CALL</div>
-                <b>QA 脚本调用新引擎</b>
-                <span>POST<br><code style="font-size:10px">/api/v1/pricing/</code><br><code style="font-size:10px">calculations</code></span>
-            </div>
-            <div class="link fx" data-step="2">→</div>
-            <div class="node fx" data-step="2">
-                <div class="ic">⚖️</div>
-                <div class="step-no">04 · DIFF</div>
-                <b>金额比对</b>
-                <span>新引擎返回 vs 原订单</span>
-                <div class="fields"><i>subtotal</i><i>shipping</i><i>promotion_discount</i><i>grand_total</i><i>item final_price</i></div>
-            </div>
-            <div class="link fx" data-step="2">→</div>
-            <div class="node fx" data-step="2">
-                <div class="ic">📊</div>
-                <div class="step-no">05 · REPORT</div>
-                <b>对比报告</b>
-                <span>Jenkins 构建产出 Allure 报告，每单 PASS / FAIL，附 request_id</span>
-            </div>
-            <div class="link fx" data-step="3">→</div>
-            <div class="node skill fx" data-step="3">
-                <div class="ic">🕵️</div>
-                <div class="step-no">06 · TRIAGE</div>
-                <b>差异分析</b>
-                <span>FAIL 订单交给 Pricing Shadow Triage Skill 定位根因</span>
-            </div>
-        </section>
-        <section class="row10">
-            <article class="card card-flat fx" data-step="1">
-                <h3>为什么叫 Shadow</h3>
-                <p class="note">新引擎在"影子"里跑：拿真实订单做输入，结果只用来对比，<b>不影响任何用户</b>，也不需要切一分流量。</p>
+        <section class="grid9">
+            <article class="card card-coral fx" data-step="0">
+                <div class="card-head"><h2>怎么变臃肿的</h2></div>
+                <div class="chain">
+                    <div class="item item-amber"><i class="fas fa-stream"></i><b>需求逐个喂给 AI</b></div>
+                    <div class="item item-amber"><i class="fas fa-random"></i><b>中途方案变更</b></div>
+                    <div class="item item-amber"><i class="fas fa-band-aid"></i><b>AI 只会打补丁</b></div>
+                    <div class="item item-amber"><i class="fas fa-cubes"></i><b>中间模型越堆越多</b></div>
+                </div>
+                <div class="result"><i class="fas fa-exclamation-circle"></i> 逻辑绕、冗余转换多、难以维护</div>
             </article>
-            <article class="card card-flat fx" data-step="2">
-                <h3>为什么用产线数据</h3>
-                <p class="note">真实订单天然覆盖各种促销叠加、保险、积分、多 item 组合，这些组合靠人手写用例很难写全。</p>
+            <article class="card fx" data-step="0">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker" style="color:var(--amber)">重构前的模型（部分）</div>
+                        <h2>19 个旧模型类被替换</h2>
+                    </div>
+                </div>
+                <div class="wall" id="wall">
+                    <span>MoneyBreakdown</span><span>SubtotalPipeline</span><span>SubtotalSummary</span>
+                    <span>PipelineContext</span><span>ItemPriceComponents</span><span>ItemComponentPrices</span>
+                    <span>ItemPriceDetail</span><span>ItemsPricingSummary</span><span>ComponentPriceSnapshot</span>
+                    <span>AllocatedCharges</span><span>LensAttributePrices</span><span>TaxCalculation</span>
+                    <span>FramePrice</span><span>LensPrice</span><span>…</span>
+                </div>
+                <div class="after fx" data-step="1">
+                    <div class="kicker">重构后：一个计算单元，两端一步映射</div>
+                    <div class="flowline">
+                        <span>Form</span><i>→</i><span>PricingItem</span><i>→</i><span class="core">PricingLine</span><i>→</i><span>PricingSummary</span><i>→</i><span>Receipt</span>
+                    </div>
+                    <p>所有 Stage 只操作 PricingLine；入参、出参用 BeanMapper 一步映射</p>
+                </div>
             </article>
-            <article class="card card-accent fx" data-step="3">
-                <h3>真正的工作量在第 06 步</h3>
-                <p class="note">跑报告只要按一下 Jenkins。<b>每个 FAIL 背后是什么原因</b>，才是最耗人的部分。</p>
+            <article class="card card-accent fx" data-step="1">
+                <div class="card-head"><h2>重构 PR #127</h2></div>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="bignum"><span class="from">533</span><span class="arrow">→</span>61</div>
+                        <span>API 入口类行数</span>
+                    </div>
+                    <div class="stat">
+                        <div class="bignum">28</div>
+                        <span>删除的生产代码文件</span>
+                    </div>
+                    <div class="stat">
+                        <div class="net"><span class="g">+3,753</span> / <span class="r">−4,407</span></div>
+                        <span>src/main 106 个文件</span>
+                    </div>
+                </div>
             </article>
         </section>
+        <div class="strip fx" data-step="2">
+            <div class="safety">
+                <strong>安全网</strong>
+                <div class="net-item"><i class="fas fa-vial"></i><div><b>QA 回归测试</b><small>365 个 API 场景</small></div></div>
+                <div class="net-item"><i class="fas fa-terminal"></i><div><b>每个任务的自测脚本</b><small>逐任务验证行为</small></div></div>
+                <div class="net-item"><i class="fas fa-lock"></i><div><b>对外 API 契约不变</b><small>703 个单测通过</small></div></div>
+            </div>
+        </div>
     </main>
+    <script>
+        Deck.onStep(function (n) {
+            var wall = document.getElementById('wall');
+            wall.querySelectorAll('span').forEach(function (s, i) {
+                s.style.setProperty('--tilt', ((i % 5) - 2) * 2 + 'deg');
+                s.style.transitionDelay = (n >= 1 ? i * 40 : 0) + 'ms';
+            });
+            wall.classList.toggle('gone', n >= 1);
+        });
+    </script>
 </body>
 </html>

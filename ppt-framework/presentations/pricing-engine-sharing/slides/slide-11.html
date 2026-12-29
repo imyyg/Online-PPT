@@ -3,114 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Why Triage Is Hard</title>
+    <title>Since Go-Live</title>
     <script src="../deck.js"></script>
     <style>
-        .grid11 {
+        .body11 {
+            align-items: stretch;
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            grid-template-columns: 0.9fr 1.1fr;
             min-height: 0;
         }
 
-        .src {
-            display: grid;
-            flex: 1;
-            gap: 8px;
-            grid-auto-rows: minmax(0, 1fr);
-        }
-
-        .src .item {
+        /* ---------- left: the number ---------- */
+        .hero {
             align-items: center;
-            display: grid;
-            gap: 10px;
-            grid-template-columns: 30px 1fr;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
         }
 
-        .src .item .em { font-size: 20px; }
-        .src .item b { font-size: 13.5px; }
-        .src .item span { font-size: 11.5px; }
-
-        .ev {
-            display: grid;
-            flex: 1;
-            gap: 10px;
-            grid-template-columns: 1fr 1fr;
-            grid-auto-rows: minmax(0, 1fr);
-        }
-
-        .ev .box {
-            background: rgba(255, 255, 255, 0.75);
-            border: 1px solid var(--line);
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            padding: 12px 14px;
-        }
-
-        .ev .box .k {
-            color: var(--accent);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
+        .hero .ask {
+            color: var(--hi);
+            font-size: 26px;
             font-weight: 700;
-            letter-spacing: 0.12em;
+            line-height: 1.45;
         }
 
-        .ev .box b { font-size: 14px; }
+        .num {
+            color: var(--violet);
+            font-family: var(--sans);
+            font-size: 230px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+            line-height: 1;
+            margin: 6px 0 2px;
+            text-shadow: 0 0 30px rgba(195, 166, 255, 0.35);
+            transition: color 0.3s;
+        }
 
-        .ev .box span {
+        .num.done {
+            animation: land 0.6s cubic-bezier(0.2, 1.5, 0.4, 1);
+            color: var(--mint);
+            text-shadow: 0 0 40px rgba(100, 255, 218, 0.55);
+        }
+
+        @keyframes land {
+            0% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        .unit {
+            color: var(--text);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .hero .hint-key {
+            color: var(--violet);
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 14px;
+        }
+
+        /* ---------- right: timeline ---------- */
+        .tl-card {
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .track {
+            height: 120px;
+            margin: 0 8px;
+            position: relative;
+        }
+
+        .track .bar {
+            background: linear-gradient(90deg, var(--mint), rgba(100, 255, 218, 0.25));
+            border-radius: 999px;
+            height: 6px;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 56px;
+        }
+
+        .track .end {
+            color: var(--hi);
+            font-size: 17px;
+            font-weight: 700;
+            position: absolute;
+            top: 76px;
+        }
+
+        .track .end.l { left: 0; }
+        .track .end.r { right: 0; }
+
+        .track .end::before {
+            background: var(--mint);
+            border-radius: 50%;
+            content: '';
+            height: 16px;
+            position: absolute;
+            top: -27px;
+            width: 16px;
+        }
+
+        .track .end.l::before { left: 0; }
+        .track .end.r::before { right: 0; }
+
+        .pin {
+            left: 24%;
+            position: absolute;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        .pin .dot {
+            animation: ping 1.8s ease-out infinite;
+            background: var(--amber);
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px rgba(255, 203, 107, 0.25);
+            height: 22px;
+            left: 50%;
+            position: absolute;
+            top: 48px;
+            transform: translateX(-50%);
+            width: 22px;
+        }
+
+        @keyframes ping {
+            0% { box-shadow: 0 0 0 0 rgba(255, 203, 107, 0.6); }
+            100% { box-shadow: 0 0 0 18px rgba(255, 203, 107, 0); }
+        }
+
+        .pin .tag {
+            background: rgba(255, 203, 107, 0.14);
+            border: 1.5px solid rgba(255, 203, 107, 0.6);
+            border-radius: 6px;
+            color: var(--amber);
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            left: 50%;
+            padding: 3px 10px;
+            position: absolute;
+            top: 0;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        .only {
+            background: rgba(255, 203, 107, 0.08);
+            border-left: 4px solid var(--amber);
+            border-radius: 8px;
+            padding: 14px 18px;
+        }
+
+        .only .kicker { color: var(--amber); }
+
+        .only b {
+            color: var(--hi);
+            display: block;
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        .only span {
             color: var(--muted);
-            font-size: 11.5px;
-            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .quiet {
+            color: rgba(136, 146, 176, 0.62);
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin-top: 12px;
         }
     </style>
 </head>
 <body>
-    <main class="slide">
+    <main class="slide" data-steps="1">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 02 · The Hard Part</div>
-                <h1>A FAIL Is Only <em>the Beginning</em></h1>
-                <p class="lead">报告只告诉你"哪个字段差了多少"，不告诉你"为什么"。同样是差 1.5 元，背后可能是完全不同的原因。</p>
+                <div class="eyebrow"><i class="fas fa-rocket"></i> SINCE GO-LIVE · EBD</div>
+                <h1>Quiet <em>in Production</em></h1>
+                <p class="lead">先猜一下，再按 → 揭晓。</p>
             </div>
-            <div class="page-no"><b>11</b> / 20</div>
+            <div class="page-no"><b>11</b> / 25</div>
         </header>
-        <section class="grid11">
-            <article class="card">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker">Suspects</div>
-                        <h2>一个 FAIL，嫌疑人有好几个</h2>
-                    </div>
-                </div>
-                <div class="src">
-                    <div class="item"><span class="em">🧮</span><div><b>commerce-pricing 新引擎</b><span>移植时漏了规则，或者组件分类、scope 匹配写错</span></div></div>
-                    <div class="item item-violet"><span class="em">🎟️</span><div><b>commerce-promotion 促销引擎</b><span>scope × item 分配和老系统不一致</span></div></div>
-                    <div class="item item-amber"><span class="em">🐘</span><div><b>legacy PHP 的隐含规则</b><span>没写进任何文档、只存在于代码分支里的"老规矩"</span></div></div>
-                    <div class="item item-cyan"><span class="em">🚚</span><div><b>部署版本</b><span>修复已经合并，但被测环境部署的版本不一定包含那个 commit</span></div></div>
-                    <div class="item"><span class="em">🧪</span><div><b>验证脚本自己</b><span>报告里附带的报文是脚本另外调的，不等于引擎内部的真实调用</span></div></div>
-                </div>
+        <section class="body11">
+            <article class="card card-accent hero">
+                <div class="ask">EBD pricing engine 上线至今，<br>业务代码改动上线过几次？</div>
+                <div class="num" id="num">?</div>
+                <div class="unit fx" data-step="1">次</div>
+                <div class="hint-key" id="hintKey">◆ 举手猜一个数</div>
             </article>
-            <article class="card">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker">Evidence</div>
-                        <h2>证据散落在四类系统</h2>
-                    </div>
+            <article class="card tl-card fx" data-step="1">
+                <div class="track">
+                    <div class="bar"></div>
+                    <div class="pin"><div class="tag">2026-09</div><div class="dot"></div></div>
+                    <div class="end l">上线</div>
+                    <div class="end r">今天</div>
                 </div>
-                <div class="ev">
-                    <div class="box"><span class="k">DATABASE</span><b>自建 SQL 平台</b><span>只能网页操作；一页 25 行；order_id 等字段被脱敏</span></div>
-                    <div class="box"><span class="k">LOGS</span><b>ELK 日志平台</b><span>一次定价请求横跨 5 个服务，真实 SPI 报文只在这里</span></div>
-                    <div class="box"><span class="k">CODE</span><b>3 个代码库</b><span>pricing、promotion（Java）+ 老电商主站（PHP）</span></div>
-                    <div class="box"><span class="k">HISTORY</span><b>git 历史</b><span>某行代码当初为什么这样改，意图只能从提交记录里追</span></div>
-                </div>
-                <div class="strip" style="margin-top:12px">
-                    <strong>SO</strong>
-                    <p>跨系统、重复、要求严谨，这类活人做容易累、容易错。我把它写成了一个 Skill：<b>Pricing Shadow Triage</b>。</p>
+                <div class="only">
+                    <div class="kicker">唯一的一次</div>
+                    <b>insurance 折扣改成按 cart id 查询</b>
+                    <span>除此之外，再没有新的业务代码改动上线</span>
                 </div>
             </article>
         </section>
+        <p class="quiet fx" data-step="1">* 之所以说"业务代码"，是因为还有 Java 和 Spring Boot 的升级，以及 DevOps 迁移 GitHub 带来的 workflow 与 action。</p>
     </main>
+    <script>
+        (function () {
+            var num = document.getElementById('num');
+            var hint = document.getElementById('hintKey');
+            var timer = null;
+            Deck.onStep(function (n) {
+                clearInterval(timer);
+                num.classList.remove('done');
+                if (n < 1) {
+                    num.textContent = '?';
+                    hint.style.visibility = 'visible';
+                    return;
+                }
+                hint.style.visibility = 'hidden';
+                /* roll down from a "big" guess to the real answer */
+                var v = 30;
+                timer = setInterval(function () {
+                    v = v > 10 ? v - 3 : v - 1;
+                    if (v <= 1) {
+                        clearInterval(timer);
+                        num.textContent = '1';
+                        void num.offsetWidth;
+                        num.classList.add('done');
+                        return;
+                    }
+                    num.textContent = String(v);
+                }, 55);
+            });
+        })();
+    </script>
 </body>
 </html>

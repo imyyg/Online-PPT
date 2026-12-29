@@ -3,129 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Three Gates</title>
+    <title>Evidence Tools</title>
     <script src="../deck.js"></script>
     <style>
-        .grid17 {
+        .grid13 {
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: 1fr 1.05fr;
+            gap: 16px;
+            grid-template-columns: 1fr 1fr;
             min-height: 0;
         }
 
-        .gates {
-            display: grid;
-            gap: 9px;
+        .grid13 .card { gap: 12px; }
+
+        .grid13 .points {
+            flex: 1;
             grid-auto-rows: minmax(0, 1fr);
         }
 
-        .gate {
-            background: var(--glass-strong);
-            border: 1px solid var(--line);
-            border-left: 3px solid var(--accent);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 10px 14px;
+        .grid13 .point i { min-width: 96px; }
+
+        .slow {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(3, 1fr);
         }
 
-        .gate .g {
-            color: var(--accent);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            margin-bottom: 4px;
+        .slow div {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1.5px solid rgba(255, 107, 107, 0.4);
+            border-radius: 8px;
+            padding: 10px 12px;
         }
 
-        .gate b { font-size: 14.5px; margin-bottom: 4px; }
-        .gate span { color: var(--ink-soft); font-size: 11.5px; line-height: 1.6; }
-
-        .gate.rev { border-left-color: var(--violet); background: linear-gradient(110deg, rgba(123, 77, 255, 0.08), #fff 60%); }
-        .gate.rev .g { color: var(--violet); }
-
-        .card > .tl { flex: 1; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
-        .tl-row p { font-size: 13px; line-height: 1.65; }
-        .tl-row .date { font-size: 12px; }
-
-        .tl-row.rule { border-left-color: var(--accent); }
-        .tl-row.rule .date { color: var(--accent); }
-
-        .tl-row .gate-tag.rev { border-color: rgba(123, 77, 255, 0.4); color: var(--violet); }
-
-        .tl-head {
-            color: var(--faint);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            margin-bottom: 8px;
+        .slow b {
+            color: var(--coral);
+            display: block;
+            font-size: 28px;
+            font-weight: 800;
         }
+
+        .slow span { color: var(--text); font-size: 15px; }
+
+        .chain { font-size: 14px; line-height: 1.55; }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="4">
+    <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 02 · Guardrails</div>
-                <h1>Every Rule <em>Has a Scar</em></h1>
-                <p class="lead">Skill 有 9 条不可违反的原则，核心是三道闸。每一道闸背后，都有一次差点出错的真实经历。</p>
+                <div class="eyebrow"><i class="fas fa-tools"></i> PART 02 · EVIDENCE TOOLS</div>
+                <h1>Two Platforms, <em>Two Strategies</em></h1>
+                <p class="lead">SQL 平台用浏览器自动化；ELK 故意绕开浏览器，直接走 REST。</p>
             </div>
-            <div class="page-no"><b>17</b> / 20</div>
+            <div class="page-no"><b>17</b> / 25</div>
         </header>
-        <section class="grid17">
-            <div class="gates">
-                <div class="gate fx" data-step="1">
-                    <div class="g">GATE 1</div>
-                    <b>分类器只做路由，不出结论</b>
-                    <span>分桶只是把订单派给某条方法。跑完该方法的 Query Steps、数值对得上，才能标 confirmed；否则标 pending，并写清"查了什么、缺什么"。</span>
-                </div>
-                <div class="gate fx" data-step="2">
-                    <div class="g">GATE 2</div>
-                    <b>指定唯一可信的证据源</b>
-                    <span>报告自带的 <code>eval_response</code> / <code>pcresp</code> 不可采信：那是验证脚本另外调的。凡涉及促销差异，一律查 ELK 拿引擎内部的真实报文。</span>
-                </div>
-                <div class="gate fx" data-step="3">
-                    <div class="g">GATE 3</div>
-                    <b>禁止用金额反推自证</b>
-                    <span>反推只能定位方向，必须读源码确认执行路径，才能下结论。</span>
-                </div>
-                <div class="gate rev fx" data-step="4">
-                    <div class="g">REVERSE GATE</div>
-                    <b>pending 不是偷懒的出口</b>
-                    <span>报文里已有的静态数据先用完，下游 SPI 报文一律查 ELK。只有取证手段确实不可用，才允许 pending，并写明原因。</span>
-                </div>
-            </div>
-            <article class="card">
-                <div class="tl-head">INCIDENT LOG</div>
-                <div class="tl">
-                    <div class="tl-row fx" data-step="1">
-                        <span class="date">2026-07-04</span>
-                        <p>签名分类器把 <b>327 单</b>"秒判"了根因，差点直接当成结论。</p>
-                        <span class="gate-tag">GATE 1</span>
+        <section class="grid13">
+            <article class="card card-accent">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">run_sql.mjs</div>
+                        <h2>把 SQL 网页平台当接口用</h2>
                     </div>
-                    <div class="tl-row fx" data-step="3">
-                        <span class="date">2026-07-21</span>
-                        <p>金额反推 <code>5 × 0.07 × 0.5 = 0.175</code> 刚好吻合，就给 <b>29 单</b>标了 confirmed。反推 ≠ 机制。</p>
-                        <span class="gate-tag">GATE 3</span>
-                    </div>
-                    <div class="tl-row fx" data-step="4">
-                        <span class="date">2026-08-19</span>
-                        <p>diff = 1.5 被草率归为"未分类"、跳过检查，实际是 <b>Method N</b>。</p>
-                        <span class="gate-tag rev">REVERSE</span>
-                    </div>
-                    <div class="tl-row fx" data-step="4">
-                        <span class="date">2026-08-19</span>
-                        <p>两单 shipping 差异，查一下报文就能定性，却标了 pending <b>甩给人工</b>。</p>
-                        <span class="gate-tag rev">REVERSE</span>
-                    </div>
-                    <div class="tl-row rule fx" data-step="2">
-                        <span class="date">2026-08-20</span>
-                        <p>立规：促销折扣差异不论多小，一律查 ELK 真实报文，对比 scope × item 分配矩阵。<b>覆盖全部 27 个 Method</b>。</p>
-                        <span class="gate-tag">GATE 2</span>
-                    </div>
+                    <span class="pill"><i class="fas fa-globe"></i> Playwright</span>
                 </div>
+                <div class="points">
+                    <div class="point"><i>FLOW</i><p>登录 → 选连接 → 填 SQL → 执行 → 读表 → <b>输出 JSON</b></p></div>
+                    <div class="point"><i>SESSION</i><p>首次登录后保存会话，之后免登录</p></div>
+                    <div class="point"><i>ENV</i><p>改一个字段，在 pre-gray / prod 之间切换</p></div>
+                    <div class="point"><i>READ-ONLY</i><p>只允许 SELECT、EXPLAIN、SHOW</p></div>
+                </div>
+            </article>
+            <article class="card card-coral">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker" style="color:var(--coral)">query_elk.mjs</div>
+                        <h2>ELK：故意不用浏览器</h2>
+                    </div>
+                    <span class="pill pill-coral"><i class="fas fa-ban"></i> Browser</span>
+                </div>
+                <div class="slow">
+                    <div><b>~20 s</b><span>单个静态文件</span></div>
+                    <div><b>56</b><span>首屏文件数</span></div>
+                    <div><b>150–180 s</b><span>冷启动登录页</span></div>
+                </div>
+                <p class="note">改成两个 REST 调用：登录换 cookie，再发 query DSL。给一个 request_id，捞回整条调用链：</p>
+                <div class="code chain">commerce-pricing 收到请求
+  → commerce-product
+  → commerce-promotion   <span class="c">折扣分配矩阵</span>
+  → integration-insurance
+  → commerce-customer
+  → pricing <span class="r">WARN</span> → 返回响应</div>
             </article>
         </section>
     </main>

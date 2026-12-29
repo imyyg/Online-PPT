@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Compounding</title>
+    <script src="../deck.js"></script>
+    <style>
+        .top18 {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 14px;
+        }
+
+        .stat {
+            align-items: center;
+            flex-direction: row;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        .stat > i {
+            color: var(--mint);
+            font-size: 34px;
+        }
+
+        .stat .kicker { margin-bottom: 4px; }
+        .stat .bignum { font-size: 52px; }
+
+        .grid18 {
+            display: grid;
+            flex: 1;
+            gap: 14px;
+            grid-template-columns: 1.05fr 1fr;
+            min-height: 0;
+        }
+
+        .six {
+            display: grid;
+            flex: 1;
+            gap: 8px;
+            grid-auto-rows: minmax(0, 1fr);
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .six .item {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8px 12px;
+        }
+
+        .six .item b { font-family: var(--mono); font-size: 16px; }
+
+        .bar {
+            background: rgba(136, 146, 176, 0.22);
+            border-radius: 6px;
+            display: flex;
+            height: 40px;
+            margin: 6px 0 12px;
+            overflow: hidden;
+        }
+
+        .bar div {
+            align-items: center;
+            color: var(--bg0);
+            display: flex;
+            font-family: var(--mono);
+            font-size: 16px;
+            font-weight: 700;
+            justify-content: center;
+            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            width: 0;
+        }
+
+        .bar .a { background: var(--mint); }
+        .bar .b { background: var(--violet); min-width: 22px; }
+
+        .legend18 {
+            color: var(--text);
+            display: grid;
+            font-size: 15.5px;
+            gap: 6px;
+        }
+
+        .legend18 i {
+            border-radius: 2px;
+            display: inline-block;
+            height: 12px;
+            margin-right: 8px;
+            width: 12px;
+        }
+
+        .loop {
+            align-items: center;
+            color: var(--violet);
+            display: flex;
+            font-size: 17px;
+            font-weight: 700;
+            gap: 10px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow"><i class="fas fa-seedling"></i> PART 02 · CODIFY</div>
+                <h1>Every Case Makes <em>the Next One Faster</em></h1>
+                <p class="lead">确诊的 case 自动沉淀进方法库；判错了，就订正结论并修订方法本身。</p>
+            </div>
+            <div class="page-no"><b>22</b> / 25</div>
+        </header>
+        <section class="top18">
+            <article class="card stat"><i class="fas fa-file-alt"></i><div><div class="kicker">方法库文档</div><div class="bignum"><span class="cu" data-to="1668">0</span><small>行</small></div></div></article>
+            <article class="card stat"><i class="fas fa-book"></i><div><div class="kicker">已定型 Method</div><div class="bignum"><span class="cu" data-to="27">0</span><small>条</small></div></div></article>
+            <article class="card stat"><i class="fas fa-flask"></i><div><div class="kicker">Worked Example</div><div class="bignum"><span class="cu" data-to="28">0</span><small>个</small></div></div></article>
+        </section>
+        <section class="grid18">
+            <article class="card">
+                <div class="card-head"><h2>每条方法固定六栏</h2></div>
+                <div class="six">
+                    <div class="item"><b>Symptom</b><span>怎么识别</span></div>
+                    <div class="item item-cyan"><b>Pre-analysis</b><span>查库前先做什么</span></div>
+                    <div class="item"><b>Query Steps</b><span>SQL 模板</span></div>
+                    <div class="item item-cyan"><b>Decision Rules</b><span>什么结果判什么根因</span></div>
+                    <div class="item item-amber"><b>Boundary</b><span>不覆盖什么</span></div>
+                    <div class="item item-violet"><b>Example</b><span>真实订单对账全过程</span></div>
+                </div>
+            </article>
+            <article class="card card-accent">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">复利效应 · METHOD U</div>
+                        <h2>213 单报告，103 单批量归因</h2>
+                    </div>
+                </div>
+                <div class="bar"><div class="a" id="barA">101</div><div class="b" id="barB">2</div></div>
+                <div class="legend18">
+                    <span><i style="background:var(--mint)"></i>101 单差异字段完全干净</span>
+                    <span><i style="background:var(--violet)"></i>2 单经促销跨商品联动后仍自洽</span>
+                </div>
+                <div class="loop"><i class="fas fa-history"></i>连"判错的历史"也保留：修正记录 + 已踩教训</div>
+            </article>
+        </section>
+    </main>
+    <script>
+        Deck.styled.then(function () {
+            setTimeout(function () {
+                document.querySelectorAll('.cu').forEach(function (el) {
+                    Deck.countUp(el, Number(el.dataset.to), { duration: 1400 });
+                });
+                document.getElementById('barA').style.width = (101 / 213 * 100) + '%';
+                document.getElementById('barB').style.width = (2 / 213 * 100) + '%';
+            }, 300);
+        });
+    </script>
+</body>
+</html>

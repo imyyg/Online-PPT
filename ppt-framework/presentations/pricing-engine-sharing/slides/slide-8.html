@@ -9,53 +9,56 @@
         .grid8 {
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: 0.95fr 1.05fr;
+            gap: 16px;
+            grid-template-columns: 0.92fr 1.08fr;
             min-height: 0;
         }
 
-        .otable td { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; padding: 5px 8px; }
-        .otable td:first-child { font-size: 10.5px; }
-        .otable tr.spot td { background: rgba(208, 122, 0, 0.1); color: var(--amber); }
-        .otable tr.spot td:first-child { color: var(--amber); }
-
-        .tree {
-            font-size: 11px;
-            line-height: 1.7;
-        }
+        .otable td { padding: 5px 10px; }
+        .otable td:first-child { color: var(--hi); font-weight: 700; }
+        .otable tr.spot td { background: rgba(255, 203, 107, 0.16); color: var(--amber); font-weight: 700; }
 
         .right8 {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             min-height: 0;
         }
 
+        .right8 .code { font-size: 14.5px; }
+
         .right8 .card { flex: 1; }
-        .right8 .point p { font-size: 11.5px; }
-        .right8 .point i { min-width: 62px; }
+
+        .right8 .points {
+            flex: 1;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .right8 .point i { min-width: 96px; }
+
+        .tease {
+            color: var(--amber);
+            font-size: 16px;
+            margin-top: auto;
+            padding-top: 10px;
+        }
     </style>
 </head>
 <body>
     <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 01 · Price Model</div>
+                <div class="eyebrow"><i class="fas fa-tags"></i> PART 01 · PRICE MODEL</div>
                 <h1>The Life of a <em>PricingLine</em></h1>
-                <p class="lead">每个商品被拆成若干条 PricingLine。每条价格行一进 Pipeline 就带着三个价格，每过一个折扣 Stage 就追加一条折扣记录、下调 finalPrice。</p>
+                <p class="lead">商品被拆成多条 PricingLine。每过一个折扣 Stage，追加一条折扣记录，下调 finalPrice。</p>
             </div>
-            <div class="page-no"><b>08</b> / 20</div>
+            <div class="page-no"><b>08</b> / 25</div>
         </header>
         <section class="grid8">
             <article class="card">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker">enum PriceComponentType</div>
-                        <h2>10 种组件，各带两套分类</h2>
-                    </div>
-                </div>
+                <div class="card-head"><h2>10 种组件 × 两套分类</h2></div>
                 <table class="otable">
-                    <thead><tr><th>Component</th><th>TaxCategory</th><th>PromotionCategory</th></tr></thead>
+                    <thead><tr><th>COMPONENT</th><th>TAX</th><th>PROMOTION</th></tr></thead>
                     <tbody>
                         <tr><td>FRAME</td><td>FRAME</td><td>FRAME</td></tr>
                         <tr><td>LENS_TYPE</td><td>LENS</td><td>LENS</td></tr>
@@ -69,22 +72,23 @@
                         <tr><td>SERVICE</td><td>SERVICE</td><td>SERVICE</td></tr>
                     </tbody>
                 </table>
-                <p class="note-muted" style="margin-top:auto;padding-top:8px">橙色这一行两套分类不对称，看起来像漏改了。它到底是 bug 还是有意为之，Part 2 揭晓。</p>
+                <p class="tease"><i class="fas fa-search"></i> 橙色这行两套分类不一致：bug 还是有意？Part 2 揭晓。</p>
             </article>
             <div class="right8">
-                <div class="code tree">PricingLine
- ├─ type          <span class="a">PriceComponentType</span>
+                <div class="code">PricingLine
+ ├─ type         <span class="a">PriceComponentType</span>
  ├─ price
- │   ├─ retailPrice    <span class="c">// 原价（commerce-product）</span>
- │   ├─ salesPrice     <span class="c">// 售价（commerce-product）</span>
- │   ├─ finalPrice     <span class="c">// 每个折扣 Stage 原地下调</span>
- │   └─ discounts[]    { type: <span class="s">promotion | insurance | credits | adjustment</span>, amount }
- └─ taxes[]            <span class="c">// TAX Stage 直接回写到这条价格行</span></div>
+ │   ├─ retailPrice   <span class="c">// 原价</span>
+ │   ├─ salesPrice    <span class="c">// 售价</span>
+ │   ├─ finalPrice    <span class="c">// 折扣 Stage 原地下调</span>
+ │   └─ discounts[]   <span class="s">promotion | insurance</span>
+ │                    <span class="s">credits | adjustment</span>
+ └─ taxes[]           <span class="c">// TAX Stage 回写</span></div>
                 <article class="card">
                     <div class="points">
-                        <div class="point"><i>ALLOCATE</i><p>credits、adjustment 这类整单金额按比例分摊到组件，用 <b>LargestRemainderAllocator（最大余数法）</b>分配尾差，分完的总和和原金额<b>精确到分</b>。</p></div>
-                        <div class="point"><i>TOTAL</i><p><code>grand_total = items_subtotal + netShipping + tax + delivery_fee</code>。netShipping 是被 credits 抵扣后的运费，adjustment 不抵运费。</p></div>
-                        <div class="point"><i>PRECISION</i><p>金额全程用 BigDecimal，输出保留 2 位小数，HALF_UP。</p></div>
+                        <div class="point"><i>ALLOCATE</i><p>整单金额按比例分摊到组件，<b>最大余数法</b>保证总和精确到分</p></div>
+                        <div class="point"><i>TOTAL</i><p>grand_total = 小计 + 净运费 + 税 + 配送费</p></div>
+                        <div class="point"><i>PRECISION</i><p>全程 BigDecimal，输出 2 位小数，HALF_UP</p></div>
                     </div>
                 </article>
             </div>

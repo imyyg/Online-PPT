@@ -3,179 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knowledge Compounding</title>
+    <title>Quick Fire Pitfalls</title>
     <script src="../deck.js"></script>
     <style>
-        .top18 {
-            display: grid;
-            gap: 12px;
-            grid-template-columns: 1.25fr 1fr 1fr 1fr;
-            margin-bottom: 12px;
-        }
-
-        .loop {
-            align-items: center;
-            display: grid;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            gap: 6px;
-            grid-template-columns: 1fr auto 1fr;
-        }
-
-        .loop div {
-            background: #fff;
-            border: 1px solid var(--line);
-            padding: 6px 8px;
-            text-align: center;
-        }
-
-        .loop div.v { border-color: rgba(123, 77, 255, 0.45); color: var(--violet); font-weight: 700; }
-        .loop i { color: var(--accent); font-style: normal; font-weight: 700; }
-
-        .stat .bignum { font-size: 46px; }
-        .stat .kicker { margin-bottom: 8px; }
-        .stat .note-muted { margin-top: 6px; }
-
-        .grid18 {
+        .qf {
             display: grid;
             flex: 1;
-            gap: 12px;
-            grid-template-columns: 1.1fr 1fr;
+            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 1fr 1fr;
             min-height: 0;
         }
 
-        .six {
-            display: grid;
+        .qf .face { padding: 16px 20px; }
+        .qf .qtext { font-size: 20px; }
+
+        .tf {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .tf span {
+            border: 1.5px solid var(--line-soft);
+            border-radius: 6px;
             flex: 1;
-            gap: 7px;
-            grid-auto-rows: minmax(0, 1fr);
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .six .item { display: flex; flex-direction: column; justify-content: center; padding: 7px 10px; }
-        .six .item b { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
-        .six .item span { font-size: 11px; }
-
-        .bar {
-            background: rgba(147, 166, 192, 0.18);
-            display: flex;
-            height: 30px;
-            margin: 10px 0 8px;
-            overflow: hidden;
-        }
-
-        .bar div {
-            align-items: center;
-            color: #fff;
-            display: flex;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10.5px;
+            font-size: 17px;
             font-weight: 700;
-            justify-content: center;
-            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-            width: 0;
+            padding: 5px 0;
+            text-align: center;
         }
 
-        .bar .a { background: var(--cyan); }
-        .bar .b { background: var(--violet); min-width: 16px; }
+        .tf span:first-child { color: var(--green); }
+        .tf span:last-child { color: var(--coral); }
 
-        .bar-legend {
-            color: var(--muted);
-            display: flex;
-            font-size: 11px;
-            gap: 14px;
-        }
+        .qf .answer { font-size: 28px; }
+        .qf .explain { font-size: 16px; margin-top: 8px; }
 
-        .bar-legend i {
-            display: inline-block;
-            height: 8px;
-            margin-right: 5px;
-            width: 8px;
-        }
-
-        .scars {
-            display: grid;
-            gap: 6px;
-            margin-top: auto;
+        .score {
+            color: var(--violet);
+            font-family: var(--mono);
+            font-weight: 700;
+            margin-left: 10px;
         }
     </style>
 </head>
 <body>
-    <main class="slide">
+    <main class="slide" data-steps="1">
         <header class="header">
             <div>
-                <div class="eyebrow">Part 02 · Codify</div>
-                <h1>Every Case Makes the <em>Next One Faster</em></h1>
-                <p class="lead">Workflow 最后一步（Step 6）：确诊的 case 自动沉淀进分析手册。新类型抽象成通用方法；判错了，就订正 RCA 并修订方法本身。</p>
+                <div class="eyebrow"><i class="fas fa-bolt"></i> QUICK FIRE · 判断对错 · 互动</div>
+                <h1>True or False? <em>All Real Pitfalls</em></h1>
+                <p class="lead">全是排查时真实踩过的坑。大家喊"对"或"错"，再翻牌。<span class="score" id="score">0 / 6</span></p>
             </div>
-            <div class="page-no"><b>18</b> / 20</div>
+            <div class="page-no"><b>18</b> / 25</div>
         </header>
-        <section class="top18">
-            <article class="card card-flat">
-                <div class="kicker">The Loop</div>
-                <div class="loop">
-                    <div>排查新 case</div><i>→</i><div>确诊 + 证据</div>
-                    <div class="v">路由时复用</div><i>←</i><div class="v">写回方法库</div>
+        <section class="qf" id="qf">
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q1 · ELK</div>
+                    <div class="qtext"><code>/api/status</code> 返回 200，说明账号密码是对的。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
                 </div>
-            </article>
-            <article class="card stat">
-                <div class="kicker">investigation-methods.md</div>
-                <div class="bignum"><span class="cu" data-to="1668">0</span><small>行</small></div>
-            </article>
-            <article class="card stat">
-                <div class="kicker">已定型 Method</div>
-                <div class="bignum" style="color:#017d8e"><span class="cu" data-to="27">0</span><small>条</small></div>
-            </article>
-            <article class="card stat">
-                <div class="kicker">Worked Example</div>
-                <div class="bignum" style="color:var(--violet)"><span class="cu" data-to="28">0</span><small>个</small></div>
-            </article>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">公开健康检查端点，<b>空凭证也返回 200</b>。真被它误判过。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q2 · ELK</div>
+                    <div class="qtext">带上 HTTP Basic Auth，就能调查询接口。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">查询接口<b>只认 session cookie</b>，Basic Auth 一律 401。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q3 · ELK</div>
+                    <div class="qtext">对 <code>request_id</code> 做 term 精确查询，就能查到日志。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">它是分词字段，term 查不到。要查 <b><code>request_id.keyword</code></b>。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q4 · ELK</div>
+                    <div class="qtext">登录提示"Invalid username or password"，就是密码错了。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">多次失败会触发<b>临时限流</b>，密码对也报这个错。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q5 · SQL</div>
+                    <div class="qtext">查出来的 <code>order_id</code> 可以直接当 key 做关联。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">会被脱敏成 <code>15****81</code>，<b>撞 key 丢数据</b>。改用 order_number。</p>
+                </div>
+            </div></div>
+            <div class="flip" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="qno">Q6 · SQL</div>
+                    <div class="qtext">结果正好 25 行，说明数据就是 25 条。</div>
+                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                </div>
+                <div class="face back wrong">
+                    <div class="answer">✗ 错</div>
+                    <p class="explain">平台一页只显示 25 行。脚本<b>按 25 一批拆分</b>，JOIN 时降到 10 或 6。</p>
+                </div>
+            </div></div>
         </section>
-        <section class="grid18">
-            <article class="card">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker">Fixed Format</div>
-                        <h2>每条方法固定六栏</h2>
-                    </div>
-                </div>
-                <div class="six">
-                    <div class="item"><b>Symptom Match</b><span>怎么识别这类差异</span></div>
-                    <div class="item item-cyan"><b>Pre-analysis</b><span>查库之前先做什么</span></div>
-                    <div class="item"><b>Query Steps</b><span>连接、库、表、SQL 模板</span></div>
-                    <div class="item item-cyan"><b>Decision Rules</b><span>什么结果判什么根因，<code>is_pricing_defect</code> 怎么取值</span></div>
-                    <div class="item item-amber"><b>Boundary</b><span>这条方法不覆盖什么</span></div>
-                    <div class="item item-violet"><b>Worked Example</b><span>真实订单号 + SQL + 数值对账全过程</span></div>
-                </div>
-            </article>
-            <article class="card card-accent">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker">Compounding · Method U</div>
-                        <h2>213 单的报告，103 单批量归因</h2>
-                    </div>
-                </div>
-                <div class="bar"><div class="a" id="barA">101</div><div class="b" id="barB">2</div></div>
-                <div class="bar-legend">
-                    <span><i style="background:var(--cyan)"></i>差异字段完全干净</span>
-                    <span><i style="background:var(--violet)"></i>经促销跨 item 联动后仍自洽</span>
-                    <span><i style="background:rgba(147,166,192,.4)"></i>其余订单</span>
-                </div>
-                <div class="scars">
-                    <div class="item item-amber"><b>连"判错的历史"也保留</b><span>编号变更史、定性修正记录（如 Method A4 于 2026-07-24 修正），每条方法下还有"⛔ 已踩教训"小节。</span></div>
-                </div>
-            </article>
-        </section>
+        <div class="strip strip-amber fx" data-step="1">
+            <strong>全是 ✗</strong>
+            <p>这些坑全写进了 Skill。<b>踩过一次，不让 AI 和后来的人再踩。</b></p>
+        </div>
     </main>
     <script>
-        Deck.styled.then(function () {
+        document.addEventListener('click', function () {
             setTimeout(function () {
-                document.querySelectorAll('.cu').forEach(function (el) {
-                    Deck.countUp(el, Number(el.dataset.to), { duration: 1400 });
-                });
-                document.getElementById('barA').style.width = (101 / 213 * 100) + '%';
-                document.getElementById('barB').style.width = (2 / 213 * 100) + '%';
-            }, 300);
+                var n = document.querySelectorAll('#qf .flip.revealed').length;
+                document.getElementById('score').textContent = n + ' / 6';
+            }, 0);
         });
     </script>
 </body>
