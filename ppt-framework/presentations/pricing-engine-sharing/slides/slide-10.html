@@ -3,280 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Behind the Scenes</title>
+    <title>Since Go-Live</title>
     <script src="../deck.js"></script>
     <style>
-        .eyebrow.leak { color: var(--coral); }
-
-        .grid9 {
+        .body11 {
+            align-items: stretch;
             display: grid;
             flex: 1;
-            gap: 16px;
-            grid-template-columns: 0.95fr 1.25fr 0.9fr;
+            gap: 18px;
+            grid-template-columns: 0.9fr 1.1fr;
             min-height: 0;
         }
 
-        .grid9 .card { gap: 10px; }
-
-        /* ---------- column 1: how it got bloated ---------- */
-        .chain {
-            display: grid;
-            flex: 1;
-            gap: 8px;
-            grid-auto-rows: minmax(0, 1fr);
-        }
-
-        .chain .item {
+        /* ---------- left: the number ---------- */
+        .hero {
             align-items: center;
-            display: grid;
-            gap: 12px;
-            grid-template-columns: 26px 1fr;
-        }
-
-        .chain .item > i {
-            color: var(--amber);
-            font-size: 18px;
+            justify-content: center;
+            overflow: hidden;
             text-align: center;
         }
 
-        .chain .item b { font-size: 18px; margin: 0; }
+        .hero .ask {
+            color: var(--hi);
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
 
-        .result {
-            background: rgba(255, 107, 107, 0.12);
-            border: 1.5px solid rgba(255, 107, 107, 0.5);
-            border-radius: 8px;
-            color: var(--coral);
+        .num {
+            color: var(--violet);
+            font-family: var(--sans);
+            font-size: 230px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+            line-height: 1;
+            margin: 6px 0 2px;
+            text-shadow: 0 0 30px rgba(195, 166, 255, 0.35);
+            transition: color 0.3s;
+        }
+
+        .num.done {
+            animation: land 0.6s cubic-bezier(0.2, 1.5, 0.4, 1);
+            color: var(--mint);
+            text-shadow: 0 0 40px rgba(100, 255, 218, 0.55);
+        }
+
+        @keyframes land {
+            0% { transform: scale(1.5); }
+            100% { transform: scale(1); }
+        }
+
+        .unit {
+            color: var(--text);
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .hero .hint-key {
+            color: var(--violet);
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 14px;
+        }
+
+        /* ---------- right: timeline ---------- */
+        .tl-card {
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .track {
+            height: 120px;
+            margin: 0 8px;
+            position: relative;
+        }
+
+        .track .bar {
+            background: linear-gradient(90deg, var(--mint), rgba(100, 255, 218, 0.25));
+            border-radius: 999px;
+            height: 6px;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 56px;
+        }
+
+        .track .end {
+            color: var(--hi);
             font-size: 17px;
             font-weight: 700;
-            line-height: 1.5;
-            padding: 10px 14px;
+            position: absolute;
+            top: 76px;
         }
 
-        /* ---------- column 2: model wall ---------- */
-        .wall {
-            align-content: flex-start;
-            display: flex;
-            flex: 1;
-            flex-wrap: wrap;
-            gap: 7px;
-            min-height: 0;
+        .track .end.l { left: 0; }
+        .track .end.r { right: 0; }
+
+        .track .end::before {
+            background: var(--mint);
+            border-radius: 50%;
+            content: '';
+            height: 16px;
+            position: absolute;
+            top: -27px;
+            width: 16px;
         }
 
-        .wall span {
-            background: rgba(255, 203, 107, 0.1);
-            border: 1.5px solid rgba(255, 203, 107, 0.45);
+        .track .end.l::before { left: 0; }
+        .track .end.r::before { right: 0; }
+
+        .pin {
+            left: 24%;
+            position: absolute;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        .pin .dot {
+            animation: ping 1.8s ease-out infinite;
+            background: var(--amber);
+            border-radius: 50%;
+            box-shadow: 0 0 0 6px rgba(255, 203, 107, 0.25);
+            height: 22px;
+            left: 50%;
+            position: absolute;
+            top: 48px;
+            transform: translateX(-50%);
+            width: 22px;
+        }
+
+        @keyframes ping {
+            0% { box-shadow: 0 0 0 0 rgba(255, 203, 107, 0.6); }
+            100% { box-shadow: 0 0 0 18px rgba(255, 203, 107, 0); }
+        }
+
+        .pin .tag {
+            background: rgba(255, 203, 107, 0.14);
+            border: 1.5px solid rgba(255, 203, 107, 0.6);
             border-radius: 6px;
             color: var(--amber);
             font-family: var(--mono);
             font-size: 14px;
             font-weight: 700;
-            padding: 4px 9px;
-            transition: all 0.6s ease;
-        }
-
-        .wall.gone span {
-            background: transparent;
-            border-color: rgba(136, 146, 176, 0.3);
-            color: var(--faint);
-            opacity: 0.5;
-            text-decoration: line-through;
-            transform: translateY(4px) rotate(var(--tilt, 0deg));
-        }
-
-        /* overlays the lower part of the (struck-through) model wall */
-        .after {
-            background: #0f2a40;
-            border: 1.5px solid rgba(100, 255, 218, 0.55);
-            border-radius: 10px;
-            bottom: 18px;
-            box-shadow: 0 -12px 30px rgba(10, 25, 47, 0.85);
-            left: 20px;
-            padding: 12px 14px;
+            left: 50%;
+            padding: 3px 10px;
             position: absolute;
-            right: 20px;
+            top: 0;
+            transform: translateX(-50%);
+            white-space: nowrap;
         }
 
-        .after .kicker { margin-bottom: 8px; }
-
-        .flowline {
-            align-items: center;
-            display: flex;
-            flex-wrap: wrap;
-            font-family: var(--mono);
-            font-size: 15px;
-            font-weight: 700;
-            gap: 6px;
+        .only {
+            background: rgba(255, 203, 107, 0.08);
+            border-left: 4px solid var(--amber);
+            border-radius: 8px;
+            padding: 14px 18px;
         }
 
-        .flowline span {
-            background: rgba(10, 25, 47, 0.7);
-            border: 1.5px solid var(--line-soft);
-            border-radius: 6px;
+        .only .kicker { color: var(--amber); }
+
+        .only b {
             color: var(--hi);
-            padding: 3px 9px;
-        }
-
-        .flowline span.core {
-            border-color: var(--mint);
-            box-shadow: 0 0 14px rgba(100, 255, 218, 0.35);
-            color: var(--mint);
-        }
-
-        .flowline i { color: var(--mint); font-size: 13px; font-style: normal; }
-
-        .after p {
-            color: var(--muted);
-            font-size: 15px;
-            margin-top: 8px;
-        }
-
-        /* ---------- column 3: numbers ---------- */
-        .stats {
-            display: grid;
-            flex: 1;
-            gap: 10px;
-            grid-auto-rows: minmax(0, 1fr);
-        }
-
-        .stat {
-            background: rgba(204, 214, 246, 0.05);
-            border: 1.5px solid var(--line-soft);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 10px 14px;
-        }
-
-        .stat .bignum { font-size: 40px; }
-        .stat .bignum .from { color: var(--coral); text-shadow: none; }
-        .stat .bignum .arrow { color: var(--faint); font-size: 0.6em; margin: 0 6px; text-shadow: none; }
-
-        .stat > span {
-            color: var(--text);
-            font-size: 15px;
-            margin-top: 4px;
-        }
-
-        .net {
-            color: var(--hi);
-            font-family: var(--mono);
-            font-size: 22px;
-            font-weight: 700;
-        }
-
-        .net .g { color: var(--green); }
-        .net .r { color: var(--coral); }
-
-        .safety {
-            align-items: center;
-            display: grid;
-            gap: 16px;
-            grid-template-columns: auto 1fr 1fr 1.25fr;
-        }
-
-        .safety .net-item {
-            align-items: center;
-            display: flex;
-            gap: 10px;
-        }
-
-        .safety .net-item i {
-            color: var(--mint);
-            font-size: 22px;
-        }
-
-        .safety .net-item b {
-            color: var(--hi);
-            font-size: 17px;
-        }
-
-        .safety .net-item small {
-            color: var(--muted);
             display: block;
-            font-size: 14px;
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        .only span {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .quiet {
+            color: rgba(136, 146, 176, 0.62);
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin-top: 12px;
         }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="2">
+    <main class="slide" data-steps="1">
         <header class="header">
             <div>
-                <div class="eyebrow leak"><i class="fas fa-bullhorn"></i> 爆料 · BEHIND THE SCENES</div>
-                <h1>It Wasn't <em>Born Clean</em></h1>
-                <p class="lead">刚才看到的 Pipeline 是重构后的样子。早期版本，其实被 AI 写"胖"了。</p>
+                <div class="eyebrow"><i class="fas fa-rocket"></i> SINCE GO-LIVE · EBD</div>
+                <h1>Quiet <em>in Production</em></h1>
+                <p class="lead">先猜一下，再按 → 揭晓。</p>
             </div>
-            <div class="page-no"><b>10</b> / 25</div>
+            <div class="page-no"><b>10</b> / 24</div>
         </header>
-        <section class="grid9">
-            <article class="card card-coral fx" data-step="0">
-                <div class="card-head"><h2>怎么变臃肿的</h2></div>
-                <div class="chain">
-                    <div class="item item-amber"><i class="fas fa-stream"></i><b>需求逐个喂给 AI</b></div>
-                    <div class="item item-amber"><i class="fas fa-random"></i><b>中途方案变更</b></div>
-                    <div class="item item-amber"><i class="fas fa-band-aid"></i><b>AI 只会打补丁</b></div>
-                    <div class="item item-amber"><i class="fas fa-cubes"></i><b>中间模型越堆越多</b></div>
-                </div>
-                <div class="result"><i class="fas fa-exclamation-circle"></i> 逻辑绕、冗余转换多、难以维护</div>
+        <section class="body11">
+            <article class="card card-accent hero">
+                <div class="ask">EBD pricing engine 上线至今，<br>业务代码改动上线过几次？</div>
+                <div class="num" id="num">?</div>
+                <div class="unit fx" data-step="1">次</div>
+                <div class="hint-key" id="hintKey">◆ 举手猜一个数</div>
             </article>
-            <article class="card fx" data-step="0">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker" style="color:var(--amber)">重构前的模型（部分）</div>
-                        <h2>19 个旧模型类被替换</h2>
-                    </div>
+            <article class="card tl-card fx" data-step="1">
+                <div class="track">
+                    <div class="bar"></div>
+                    <div class="pin"><div class="tag">2026-09</div><div class="dot"></div></div>
+                    <div class="end l">上线</div>
+                    <div class="end r">今天</div>
                 </div>
-                <div class="wall" id="wall">
-                    <span>MoneyBreakdown</span><span>SubtotalPipeline</span><span>SubtotalSummary</span>
-                    <span>PipelineContext</span><span>ItemPriceComponents</span><span>ItemComponentPrices</span>
-                    <span>ItemPriceDetail</span><span>ItemsPricingSummary</span><span>ComponentPriceSnapshot</span>
-                    <span>AllocatedCharges</span><span>LensAttributePrices</span><span>TaxCalculation</span>
-                    <span>FramePrice</span><span>LensPrice</span><span>…</span>
-                </div>
-                <div class="after fx" data-step="1">
-                    <div class="kicker">重构后：一个计算单元，两端一步映射</div>
-                    <div class="flowline">
-                        <span>Form</span><i>→</i><span>PricingItem</span><i>→</i><span class="core">PricingLine</span><i>→</i><span>PricingSummary</span><i>→</i><span>Receipt</span>
-                    </div>
-                    <p>所有 Stage 只操作 PricingLine；入参、出参用 BeanMapper 一步映射</p>
-                </div>
-            </article>
-            <article class="card card-accent fx" data-step="1">
-                <div class="card-head"><h2>重构 PR #127</h2></div>
-                <div class="stats">
-                    <div class="stat">
-                        <div class="bignum"><span class="from">533</span><span class="arrow">→</span>61</div>
-                        <span>API 入口类行数</span>
-                    </div>
-                    <div class="stat">
-                        <div class="bignum">28</div>
-                        <span>删除的生产代码文件</span>
-                    </div>
-                    <div class="stat">
-                        <div class="net"><span class="g">+3,753</span> / <span class="r">−4,407</span></div>
-                        <span>src/main 106 个文件</span>
-                    </div>
+                <div class="only">
+                    <div class="kicker">唯一的一次</div>
+                    <b>insurance 折扣改成按 cart id 查询</b>
+                    <span>除此之外，再没有新的业务代码改动上线</span>
                 </div>
             </article>
         </section>
-        <div class="strip fx" data-step="2">
-            <div class="safety">
-                <strong>安全网</strong>
-                <div class="net-item"><i class="fas fa-vial"></i><div><b>QA 回归测试</b><small>365 个 API 场景</small></div></div>
-                <div class="net-item"><i class="fas fa-terminal"></i><div><b>每个任务的自测脚本</b><small>逐任务验证行为</small></div></div>
-                <div class="net-item"><i class="fas fa-lock"></i><div><b>对外 API 契约不变</b><small>703 个单测通过</small></div></div>
-            </div>
-        </div>
+        <p class="quiet fx" data-step="1">* 之所以说"业务代码"，是因为还有 Java 和 Spring Boot 的升级，以及 DevOps 迁移 GitHub 带来的 workflow 与 action。</p>
     </main>
     <script>
-        Deck.onStep(function (n) {
-            var wall = document.getElementById('wall');
-            wall.querySelectorAll('span').forEach(function (s, i) {
-                s.style.setProperty('--tilt', ((i % 5) - 2) * 2 + 'deg');
-                s.style.transitionDelay = (n >= 1 ? i * 40 : 0) + 'ms';
+        (function () {
+            var num = document.getElementById('num');
+            var hint = document.getElementById('hintKey');
+            var timer = null;
+            Deck.onStep(function (n) {
+                clearInterval(timer);
+                num.classList.remove('done');
+                if (n < 1) {
+                    num.textContent = '?';
+                    hint.style.visibility = 'visible';
+                    return;
+                }
+                hint.style.visibility = 'hidden';
+                /* roll down from a "big" guess to the real answer */
+                var v = 30;
+                timer = setInterval(function () {
+                    v = v > 10 ? v - 3 : v - 1;
+                    if (v <= 1) {
+                        clearInterval(timer);
+                        num.textContent = '1';
+                        void num.offsetWidth;
+                        num.classList.add('done');
+                        return;
+                    }
+                    num.textContent = String(v);
+                }, 55);
             });
-            wall.classList.toggle('gone', n >= 1);
-        });
+        })();
     </script>
 </body>
 </html>

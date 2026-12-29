@@ -3,109 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Source-level RCA</title>
+    <title>Three Gates</title>
     <script src="../deck.js"></script>
     <style>
-        .repos {
-            display: grid;
-            gap: 12px;
-            grid-template-columns: repeat(3, 1fr);
-            margin-bottom: 14px;
-        }
-
-        .repo {
-            align-items: center;
-            background: var(--panel);
-            border: 1.5px solid var(--line-soft);
-            border-radius: 10px;
-            display: flex;
-            gap: 12px;
-            padding: 10px 14px;
-        }
-
-        .repo .lang {
-            border-radius: 4px;
-            color: var(--bg0);
-            font-family: var(--mono);
-            font-size: 13px;
-            font-weight: 700;
-            padding: 3px 8px;
-        }
-
-        .repo b { color: var(--hi); font-family: var(--mono); font-size: 17px; }
-
-        .cases {
+        .grid17 {
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            grid-template-columns: 1fr 1.08fr;
             min-height: 0;
         }
 
-        .cases .card { justify-content: center; }
-        .cases .card h3 { margin-bottom: 12px; }
-        .cases .note { font-size: 16.5px; }
+        .gates {
+            display: grid;
+            gap: 10px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
 
-        .mtag {
+        .gate {
+            background: var(--panel);
+            border: 1.5px solid var(--line-soft);
+            border-left: 5px solid var(--mint);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 18px;
+        }
+
+        .gate .g {
             color: var(--mint);
             font-family: var(--mono);
             font-size: 14px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
-        .flip.case .face .mtag { color: var(--violet); }
-        .flip.case .back .mtag { color: var(--mint); }
-        .flip.case .qtext { font-size: 21px; }
-        .flip.case .explain { font-size: 16px; margin-top: 10px; }
+        .gate b { color: var(--hi); font-size: 21px; margin-bottom: 4px; }
+        .gate span { color: var(--text); font-size: 16px; line-height: 1.5; }
+
+        .gate.rev { border-left-color: var(--violet); }
+        .gate.rev .g { color: var(--violet); }
+
+        .card > .tl {
+            flex: 1;
+            grid-auto-rows: minmax(0, 1fr);
+            min-height: 0;
+        }
+
+        .tl-row.rule { background: rgba(100, 255, 218, 0.08); border-left-color: var(--mint); }
+        .tl-row.rule .date { color: var(--mint); }
+        .gate-tag.rev { border-color: rgba(195, 166, 255, 0.6); color: var(--violet); }
     </style>
 </head>
 <body>
-    <main class="slide">
+    <main class="slide" data-steps="3">
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-microscope"></i> PART 02 · SOURCE-LEVEL RCA</div>
-                <h1>Read the Code, <em>Both Sides</em></h1>
-                <p class="lead">源码是给根因定性的决定性证据。新旧两边对照着读。</p>
+                <div class="eyebrow"><i class="fas fa-shield-alt"></i> PART 02 · GUARDRAILS</div>
+                <h1>Every Rule <em>Has a Scar</em></h1>
+                <p class="lead">Skill 的三道闸，每一道背后都有一次差点出错的真实经历。</p>
             </div>
-            <div class="page-no"><b>19</b> / 25</div>
+            <div class="page-no"><b>19</b> / 24</div>
         </header>
-        <section class="repos">
-            <div class="repo"><span class="lang" style="background:var(--mint)">JAVA</span><b>commerce-pricing</b></div>
-            <div class="repo"><span class="lang" style="background:var(--mint)">JAVA</span><b>commerce-promotion</b></div>
-            <div class="repo"><span class="lang" style="background:var(--violet)">PHP</span><b>老电商主站</b></div>
-        </section>
-        <section class="cases">
-            <article class="card card-accent">
-                <div class="mtag">METHOD H · 双向定责</div>
-                <h3>506 单配件折扣，一次没生效</h3>
-                <p class="note"><b>新引擎：</b>配件的 scopeCode 设错，促销匹配不上。</p>
-                <p class="note"><b>老系统：</b>白名单只有 packaging / cloth / chain。</p>
-                <p class="note">两边对照，<b>主责在 pricing</b>。</p>
-            </article>
-            <div class="flip case" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="mtag">METHOD T · ◆ 还记得第 8 页吗</div>
-                    <div class="qtext"><code>LENS_OPTION_ADDON</code> 税分类改了，促销分类没改。<br><br>bug，还是有意为之？</div>
-                    <div class="tap">CLICK ↻</div>
+        <section class="grid17">
+            <div class="gates">
+                <div class="gate fx" data-step="0">
+                    <div class="g">GATE 1</div>
+                    <b>分类器只路由，不出结论</b>
+                    <span>数值对得上才能 confirmed，否则 pending</span>
                 </div>
-                <div class="face back">
-                    <div class="mtag">ANSWER · 有意为之</div>
-                    <p class="explain"><code>git log</code> 查到 <b>PR #152</b> 专门改了税分类，但 commit 只有标题，一度被判为"改了一半"。</p>
-                    <p class="explain">最后 <b>PR 作者本人确认</b>是有意变更。改的原因，有时只能去问人。</p>
+                <div class="gate fx" data-step="1">
+                    <div class="g">GATE 2</div>
+                    <b>唯一可信的证据源</b>
+                    <span>报告自带的报文不可信，一律查 ELK 真实报文</span>
                 </div>
-            </div></div>
+                <div class="gate fx" data-step="2">
+                    <div class="g">GATE 3</div>
+                    <b>禁止金额反推自证</b>
+                    <span>反推只能指方向，结论要靠读源码</span>
+                </div>
+                <div class="gate rev fx" data-step="3">
+                    <div class="g">REVERSE GATE</div>
+                    <b>pending 不是偷懒出口</b>
+                    <span>能查的先查完，确实查不了才 pending</span>
+                </div>
+            </div>
             <article class="card">
-                <div class="mtag">METHOD C2 · 修复可复核</div>
-                <h3>说"修了"不算</h3>
-                <p class="note">记录精确到 <b>spec 目录、新增类、插入位置</b>。</p>
-                <p class="note">复核：当前 HEAD 仍含修复，测试 <b>19 / 19</b> 通过。</p>
+                <div class="kicker">INCIDENT LOG</div>
+                <div class="tl">
+                    <div class="tl-row fx" data-step="0">
+                        <span class="date">2026-07-04</span>
+                        <p>分类器"秒判" <b>327 单</b>，差点直接当结论</p>
+                        <span class="gate-tag">GATE 1</span>
+                    </div>
+                    <div class="tl-row rule fx" data-step="1">
+                        <span class="date">2026-08-20</span>
+                        <p>立规：促销差异不论多小，<b>一律查 ELK</b></p>
+                        <span class="gate-tag">GATE 2</span>
+                    </div>
+                    <div class="tl-row fx" data-step="2">
+                        <span class="date">2026-07-21</span>
+                        <p>反推 <code>5×0.07×0.5</code> 吻合，就给 <b>29 单</b>下了结论</p>
+                        <span class="gate-tag">GATE 3</span>
+                    </div>
+                    <div class="tl-row fx" data-step="3">
+                        <span class="date">2026-08-19</span>
+                        <p>diff = 1.5 草率归为"未分类"，实际是 <b>Method N</b></p>
+                        <span class="gate-tag rev">REVERSE</span>
+                    </div>
+                    <div class="tl-row fx" data-step="3">
+                        <span class="date">2026-08-19</span>
+                        <p>查下报文就能定性，却标 pending <b>甩给人工</b></p>
+                        <span class="gate-tag rev">REVERSE</span>
+                    </div>
+                </div>
             </article>
         </section>
-        <div class="strip strip-amber">
-            <strong>HARD RULE</strong>
-            <p>标了"已修复"，也要先核实<b>被测环境确实部署了那个 commit</b>。</p>
-        </div>
     </main>
 </body>
 </html>

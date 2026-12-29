@@ -3,48 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Fire Pitfalls</title>
+    <title>Detective Time</title>
     <script src="../deck.js"></script>
     <style>
-        .qf {
+        .det {
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: 1fr 1fr;
+            gap: 18px;
+            grid-template-columns: 1fr 1fr;
             min-height: 0;
         }
 
-        .qf .face { padding: 16px 20px; }
-        .qf .qtext { font-size: 20px; }
+        .det .face { padding: 22px 26px; }
+        .det .qtext { font-size: 23px; }
+        .det .opts { grid-template-columns: 1fr; }
+        .det .answer { font-size: 32px; }
 
-        .tf {
-            display: flex;
-            gap: 10px;
+        .clue {
+            background: rgba(255, 203, 107, 0.12);
+            border-left: 4px solid var(--amber);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 17px;
+            line-height: 1.55;
             margin-top: 14px;
+            padding: 10px 14px;
         }
 
-        .tf span {
-            border: 1.5px solid var(--line-soft);
-            border-radius: 6px;
-            flex: 1;
+        .clue b { color: var(--amber); }
+
+        .lesson {
+            background: rgba(100, 255, 218, 0.1);
+            border: 1.5px dashed rgba(100, 255, 218, 0.5);
+            border-radius: 8px;
+            color: var(--hi);
             font-size: 17px;
             font-weight: 700;
-            padding: 5px 0;
-            text-align: center;
-        }
-
-        .tf span:first-child { color: var(--green); }
-        .tf span:last-child { color: var(--coral); }
-
-        .qf .answer { font-size: 28px; }
-        .qf .explain { font-size: 16px; margin-top: 8px; }
-
-        .score {
-            color: var(--violet);
-            font-family: var(--mono);
-            font-weight: 700;
-            margin-left: 10px;
+            line-height: 1.55;
+            margin-top: 16px;
+            padding: 10px 14px;
         }
     </style>
 </head>
@@ -52,92 +49,54 @@
     <main class="slide" data-steps="1">
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-bolt"></i> QUICK FIRE · 判断对错 · 互动</div>
-                <h1>True or False? <em>All Real Pitfalls</em></h1>
-                <p class="lead">全是排查时真实踩过的坑。大家喊"对"或"错"，再翻牌。<span class="score" id="score">0 / 6</span></p>
+                <div class="eyebrow"><i class="fas fa-user-secret"></i> DETECTIVE TIME · 你来判根因 · 互动</div>
+                <h1>Two Cases, <em>You Be the Judge</em></h1>
+                <p class="lead">两个都来自老 PHP 代码里的隐含规则。先投票，再翻牌看源码。</p>
             </div>
-            <div class="page-no"><b>18</b> / 25</div>
+            <div class="page-no"><b>18</b> / 24</div>
         </header>
-        <section class="qf" id="qf">
+        <section class="det">
             <div class="flip" data-reveal><div class="inner">
                 <div class="face front">
-                    <div class="qno">Q1 · ELK</div>
-                    <div class="qtext"><code>/api/status</code> 返回 200，说明账号密码是对的。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                    <div class="qno">CASE 1 · BOGO 买一送一</div>
+                    <div class="qtext">两件商品一贵一便宜，<br>哪件付钱（CHARGE）？</div>
+                    <div class="clue"><b>线索：</b>按"便宜的付钱"反推，金额<b>完全对得上</b>。</div>
+                    <div class="opts">
+                        <div class="opt"><b>A</b>便宜的付钱</div>
+                        <div class="opt"><b>B</b>贵的付钱</div>
+                    </div>
+                    <div class="tap">CLICK ↻</div>
                 </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">公开健康检查端点，<b>空凭证也返回 200</b>。真被它误判过。</p>
+                <div class="face back">
+                    <div class="qno">SOURCE SAYS</div>
+                    <div class="answer">B · 贵的付钱</div>
+                    <p class="explain">我们一开始就判反了。读完 <code>BogoDiscount.php</code> 的<b>降序排序 + 配对循环</b>，才确认真实规则。</p>
+                    <div class="lesson">数字对上 ≠ 机制对上</div>
                 </div>
             </div></div>
             <div class="flip" data-reveal><div class="inner">
                 <div class="face front">
-                    <div class="qno">Q2 · ELK</div>
-                    <div class="qtext">带上 HTTP Basic Auth，就能调查询接口。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
+                    <div class="qno">CASE 2 · 捆绑折扣</div>
+                    <div class="qtext">配置写着 <code>discount_scope = 'frame'</code>，挑打折商品时按什么排序？</div>
+                    <div class="opts">
+                        <div class="opt"><b>A</b>按 frame 价格</div>
+                        <div class="opt"><b>B</b>按整单 subtotal</div>
+                        <div class="opt"><b>C</b>看另一个条件</div>
+                    </div>
+                    <div class="tap">CLICK ↻</div>
                 </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">查询接口<b>只认 session cookie</b>，Basic Auth 一律 401。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q3 · ELK</div>
-                    <div class="qtext">对 <code>request_id</code> 做 term 精确查询，就能查到日志。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">它是分词字段，term 查不到。要查 <b><code>request_id.keyword</code></b>。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q4 · ELK</div>
-                    <div class="qtext">登录提示"Invalid username or password"，就是密码错了。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">多次失败会触发<b>临时限流</b>，密码对也报这个错。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q5 · SQL</div>
-                    <div class="qtext">查出来的 <code>order_id</code> 可以直接当 key 做关联。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">会被脱敏成 <code>15****81</code>，<b>撞 key 丢数据</b>。改用 order_number。</p>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">Q6 · SQL</div>
-                    <div class="qtext">结果正好 25 行，说明数据就是 25 条。</div>
-                    <div class="tf"><span>✓ 对</span><span>✗ 错</span></div>
-                </div>
-                <div class="face back wrong">
-                    <div class="answer">✗ 错</div>
-                    <p class="explain">平台一页只显示 25 行。脚本<b>按 25 一批拆分</b>，JOIN 时降到 10 或 6。</p>
+                <div class="face back">
+                    <div class="qno">SOURCE SAYS · BaseCoupon.php:460</div>
+                    <div class="answer">C · 看有没有附加折扣</div>
+                    <p class="explain">有附加折扣时，<b>改按整单 subtotal 排序</b>。scope 字段只决定折扣主分类。</p>
+                    <div class="lesson">字段名会骗人</div>
                 </div>
             </div></div>
         </section>
-        <div class="strip strip-amber fx" data-step="1">
-            <strong>全是 ✗</strong>
-            <p>这些坑全写进了 Skill。<b>踩过一次，不让 AI 和后来的人再踩。</b></p>
+        <div class="strip fx" data-step="1">
+            <strong>WHY</strong>
+            <p>这类规则不在文档里，单测覆盖不到，只有<b>产线订单 + 读老代码</b>才挖得出来。</p>
         </div>
     </main>
-    <script>
-        document.addEventListener('click', function () {
-            setTimeout(function () {
-                var n = document.querySelectorAll('#qf .flip.revealed').length;
-                document.getElementById('score').textContent = n + ' / 6';
-            }, 0);
-        });
-    </script>
 </body>
 </html>

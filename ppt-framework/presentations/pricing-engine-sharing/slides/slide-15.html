@@ -3,112 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Why Triage Is Hard</title>
+    <title>Triage Skill Overview</title>
     <script src="../deck.js"></script>
     <style>
-        .grid11 {
-            display: grid;
-            flex: 1;
-            gap: 16px;
-            grid-template-columns: 1fr 1fr;
-            min-height: 0;
+        .hflow { flex: 1; min-height: 0; }
+        .hflow .link { flex-basis: 24px; }
+        .hflow .node { padding: 16px 14px; }
+        .hflow .node b { font-size: 22px; }
+        .hflow .node span { font-size: 17px; line-height: 1.6; }
+
+        .tool {
+            background: rgba(100, 255, 218, 0.08);
+            border-left: 3px solid var(--mint);
+            border-radius: 4px;
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.45;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+            padding: 6px 8px;
         }
 
-        .src {
-            display: grid;
-            flex: 1;
-            gap: 9px;
-            grid-auto-rows: minmax(0, 1fr);
+        .hflow .node.ev { flex: 1.9 1 0; }
+        .hflow .node.ev .tool { font-size: 14px; padding: 8px 10px; }
+        .hflow .node.ev .tool b { color: var(--mint); display: inline; font-size: 14px; }
+
+        .hflow .node.gate { border-top-color: var(--coral); }
+        .hflow .node.loop { border-top-color: var(--violet); }
+
+        .warn {
+            color: var(--coral);
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: auto;
+            padding-top: 10px;
         }
 
-        .src .item {
-            align-items: center;
-            display: grid;
-            gap: 14px;
-            grid-template-columns: 28px 1fr;
-        }
-
-        .src .item > i {
-            color: var(--mint);
-            font-size: 20px;
+        .loopback {
+            border: 2px dashed rgba(195, 166, 255, 0.6);
+            border-top: 0;
+            border-radius: 0 0 10px 10px;
+            color: var(--violet);
+            font-size: 16px;
+            font-weight: 700;
+            height: 34px;
+            line-height: 30px;
+            margin: 0 4% 0 64%;
             text-align: center;
         }
 
-        .src .item-violet > i { color: var(--violet); }
-        .src .item-amber > i { color: var(--amber); }
-        .src .item-cyan > i { color: var(--cyan); }
-        .src .item-coral > i { color: var(--coral); }
+        /* arrowhead at the left end: the loop flows back up into the method library */
+        .loopback::before {
+            border-bottom: 12px solid var(--violet);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            content: '';
+            left: -9px;
+            position: absolute;
+            top: -12px;
+        }
 
-        .ev {
+        .bottom12 {
             display: grid;
-            flex: 1;
-            gap: 12px;
-            grid-auto-rows: minmax(0, 1fr);
+            gap: 16px;
             grid-template-columns: 1fr 1fr;
-        }
-
-        .ev .box {
-            background: rgba(204, 214, 246, 0.05);
-            border: 1.5px solid var(--line-soft);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            justify-content: center;
-            padding: 14px 16px;
-        }
-
-        .ev .box i {
-            color: var(--mint);
-            font-size: 24px;
-        }
-
-        .ev .box b {
-            color: var(--hi);
-            font-size: 19px;
-        }
-
-        .ev .box span {
-            color: var(--muted);
-            font-size: 15px;
-            line-height: 1.5;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
-    <main class="slide">
+    <main class="slide" data-steps="2">
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-exclamation-triangle"></i> PART 02 · THE HARD PART</div>
-                <h1>A FAIL Is Only <em>the Beginning</em></h1>
-                <p class="lead">报告只说"哪个字段差了多少"，不说"为什么"。同样差 1.5 元，原因可能完全不同。</p>
+                <div class="eyebrow"><i class="fas fa-robot"></i> PART 02 · PRICING SHADOW TRIAGE SKILL</div>
+                <h1>From Report to <em>Root Cause</em></h1>
+                <p class="lead">输入一个 Jenkins build 号，逐单取证、判定、出报告，最后把新方法写回方法库。</p>
             </div>
-            <div class="page-no"><b>15</b> / 25</div>
+            <div class="page-no"><b>15</b> / 24</div>
         </header>
-        <section class="grid11">
-            <article class="card">
-                <div class="card-head"><h2>嫌疑人有好几个</h2></div>
-                <div class="src">
-                    <div class="item"><i class="fas fa-calculator"></i><div><b>新引擎 commerce-pricing</b><span>漏了规则，或分类、scope 写错</span></div></div>
-                    <div class="item item-violet"><i class="fas fa-ticket-alt"></i><div><b>促销引擎 commerce-promotion</b><span>折扣分配和老系统不一致</span></div></div>
-                    <div class="item item-amber"><i class="fas fa-scroll"></i><div><b>legacy PHP 隐含规则</b><span>没写进任何文档的"老规矩"</span></div></div>
-                    <div class="item item-cyan"><i class="fas fa-truck"></i><div><b>部署版本</b><span>修复合并了，被测环境未必部署</span></div></div>
-                    <div class="item item-coral"><i class="fas fa-vial"></i><div><b>验证脚本自己</b><span>报告附带的报文不等于真实调用</span></div></div>
-                </div>
-            </article>
-            <article class="card">
-                <div class="card-head"><h2>证据散落在四处</h2></div>
-                <div class="ev">
-                    <div class="box"><i class="fas fa-database"></i><b>SQL 网页平台</b><span>只能网页操作，一页 25 行，字段被脱敏</span></div>
-                    <div class="box"><i class="fas fa-stream"></i><b>ELK 日志</b><span>一次请求横跨 5 个服务</span></div>
-                    <div class="box"><i class="fas fa-code"></i><b>3 个代码库</b><span>2 个 Java + 1 个老 PHP</span></div>
-                    <div class="box"><i class="fas fa-code-branch"></i><b>git 历史</b><span>改动意图只能从提交记录追</span></div>
-                </div>
-                <div class="strip">
-                    <strong>SO</strong>
-                    <p>跨系统、重复、要严谨：我把它写成了 <b>Pricing Shadow Triage</b> Skill。</p>
-                </div>
-            </article>
+        <section class="hflow">
+            <div class="node fx" data-step="0">
+                <div class="step-no">INPUT</div>
+                <b>输入</b>
+                <span>build 号，支持区间；或本地报告</span>
+            </div>
+            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="0">
+                <div class="step-no">PARSE</div>
+                <b>解析</b>
+                <span>8 并发拉报告，抽出 request_id</span>
+            </div>
+            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="0">
+                <div class="step-no">ROUTE</div>
+                <b>路由</b>
+                <span>按差异字段分桶，派给排查方法</span>
+                <div class="warn">只分诊<br>不下结论</div>
+            </div>
+            <div class="link fx" data-step="1"><i class="fas fa-chevron-right"></i></div>
+            <div class="node ev fx" data-step="1">
+                <div class="step-no">EVIDENCE</div>
+                <b>取证</b>
+                <div class="tool"><b>run_sql</b> Playwright → SQL 平台</div>
+                <div class="tool"><b>query_elk</b> REST → 全链路日志</div>
+                <div class="tool"><b>代码</b> 3 个仓库 + git log</div>
+                <div class="tool"><b>报文</b> 报告里的静态数据</div>
+            </div>
+            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
+            <div class="node gate fx" data-step="2">
+                <div class="step-no">JUDGE</div>
+                <b>判定</b>
+                <span>27 条方法，数值必须对得上</span>
+                <div class="warn" style="color:var(--mint)">confirmed<br>/ pending</div>
+            </div>
+            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
+            <div class="node fx" data-step="2">
+                <div class="step-no">OUTPUT</div>
+                <b>产出</b>
+                <span>HTML 批注、Excel、根因汇总</span>
+            </div>
+            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
+            <div class="node loop fx" data-step="2">
+                <div class="step-no">CODIFY</div>
+                <b>沉淀</b>
+                <span>新类型写成方法；判错就修订</span>
+            </div>
+        </section>
+        <div class="loopback fx" data-step="2"><i class="fas fa-undo"></i> 写回方法库，下次直接复用</div>
+        <section class="bottom12">
+            <div class="strip fx" data-step="2">
+                <strong>彩蛋</strong>
+                <p>这个 Skill 本身也是<b>一条 Pipeline</b>。</p>
+            </div>
+            <div class="strip strip-amber fx" data-step="2">
+                <strong>RULE</strong>
+                <p>每条结论<b>必须附证据</b>：SQL / 日志 / 报文 / 源码。</p>
+            </div>
         </section>
     </main>
 </body>

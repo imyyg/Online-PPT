@@ -3,96 +3,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Price Model</title>
+    <title>爆料</title>
     <script src="../deck.js"></script>
     <style>
-        .grid8 {
-            display: grid;
-            flex: 1;
-            gap: 16px;
-            grid-template-columns: 0.92fr 1.08fr;
-            min-height: 0;
+        .slide {
+            overflow: hidden;
+            padding: 0;
         }
 
-        .otable td { padding: 5px 10px; }
-        .otable td:first-child { color: var(--hi); font-weight: 700; }
-        .otable tr.spot td { background: rgba(255, 203, 107, 0.16); color: var(--amber); font-weight: 700; }
-
-        .right8 {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            min-height: 0;
+        /* everything that shakes lives in .stage (.slide's transform is the fit scale) */
+        .stage {
+            inset: 0;
+            position: absolute !important;
         }
 
-        .right8 .code { font-size: 14.5px; }
-
-        .right8 .card { flex: 1; }
-
-        .right8 .points {
-            flex: 1;
-            grid-auto-rows: minmax(0, 1fr);
+        .stage.shake {
+            animation: shake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
         }
 
-        .right8 .point i { min-width: 96px; }
+        @keyframes shake {
+            10% { transform: translate(-14px, 8px) rotate(-1deg); }
+            20% { transform: translate(16px, -10px) rotate(1.2deg); }
+            30% { transform: translate(-12px, -6px) rotate(-0.8deg); }
+            40% { transform: translate(10px, 10px) rotate(0.6deg); }
+            55% { transform: translate(-6px, 4px); }
+            70% { transform: translate(4px, -3px); }
+            85% { transform: translate(-2px, 1px); }
+            100% { transform: none; }
+        }
 
-        .tease {
-            color: var(--amber);
-            font-size: 16px;
-            margin-top: auto;
-            padding-top: 10px;
+        /* warm glow behind the word, grows on impact */
+        .glow {
+            background: radial-gradient(circle, rgba(255, 140, 40, 0.55) 0%, rgba(255, 70, 40, 0.22) 32%, transparent 62%);
+            height: 900px;
+            left: 50%;
+            opacity: 0;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0.2);
+            width: 900px;
+        }
+
+        .glow.go {
+            animation: glow 1.4s ease-out forwards;
+        }
+
+        @keyframes glow {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+            12% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+            100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.85); }
+        }
+
+        .ring {
+            border: 6px solid rgba(255, 210, 120, 0.9);
+            border-radius: 50%;
+            height: 120px;
+            left: 50%;
+            opacity: 0;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 120px;
+        }
+
+        .ring.go { animation: ring 0.9s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
+        .ring.r2.go { animation-delay: 0.12s; border-color: rgba(255, 120, 80, 0.75); }
+        .ring.r3.go { animation-delay: 0.26s; border-color: rgba(100, 255, 218, 0.6); }
+
+        @keyframes ring {
+            0% { border-width: 26px; opacity: 1; transform: translate(-50%, -50%) scale(0); }
+            100% { border-width: 1px; opacity: 0; transform: translate(-50%, -50%) scale(13); }
+        }
+
+        canvas {
+            height: 720px;
+            inset: 0;
+            pointer-events: none;
+            position: absolute;
+            width: 1280px;
+        }
+
+        .word {
+            color: transparent;
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            font-size: 280px;
+            font-weight: 900;
+            left: 50%;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            opacity: 0;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(3.2);
+            white-space: nowrap;
+        }
+
+        .word span {
+            background: linear-gradient(180deg, #fff6c8 0%, #ffd34d 30%, #ff8a1f 62%, #ff3d2e 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0 0 22px rgba(255, 120, 40, 0.75)) drop-shadow(0 0 60px rgba(255, 60, 30, 0.45));
+        }
+
+        .word.go {
+            animation: slam 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) forwards, flicker 3.2s ease-in-out 1.2s infinite;
+        }
+
+        @keyframes slam {
+            0% { filter: blur(18px); opacity: 0; transform: translate(-50%, -50%) scale(3.2) rotate(-6deg); }
+            45% { filter: blur(0); opacity: 1; transform: translate(-50%, -50%) scale(0.9) rotate(1deg); }
+            100% { filter: blur(0); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.18); }
+        }
+
+        .flash {
+            background: radial-gradient(circle, #fff 0%, #ffe9b0 40%, rgba(255, 180, 80, 0.6) 70%, rgba(255, 120, 40, 0));
+            inset: -40px;
+            opacity: 0;
+            pointer-events: none;
+            position: absolute !important;
+            z-index: 5 !important;
+        }
+
+        .flash.go { animation: flash 0.55s ease-out forwards; }
+
+        @keyframes flash {
+            0% { opacity: 0; }
+            8% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .page-no {
+            position: absolute !important;
+            right: 60px;
+            top: 44px;
+        }
+
+        /* revealed on step 1; centred with left/right so .fx's transform doesn't fight it */
+        .reveal-line {
+            color: #ffe2b0;
+            font-size: 34px;
+            font-weight: 700;
+            left: 0;
+            letter-spacing: 0.02em;
+            position: absolute !important;
+            right: 0;
+            text-align: center;
+            text-shadow: 0 0 18px rgba(255, 140, 40, 0.55);
+            top: 552px;
+        }
+
+        .replay {
+            bottom: 34px;
+            color: var(--faint);
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            left: 50%;
+            opacity: 0.7;
+            position: absolute !important;
+            transform: translateX(-50%);
         }
     </style>
 </head>
 <body>
-    <main class="slide">
-        <header class="header">
-            <div>
-                <div class="eyebrow"><i class="fas fa-tags"></i> PART 01 · PRICE MODEL</div>
-                <h1>The Life of a <em>PricingLine</em></h1>
-                <p class="lead">商品被拆成多条 PricingLine。每过一个折扣 Stage，追加一条折扣记录，下调 finalPrice。</p>
-            </div>
-            <div class="page-no"><b>08</b> / 25</div>
-        </header>
-        <section class="grid8">
-            <article class="card">
-                <div class="card-head"><h2>10 种组件 × 两套分类</h2></div>
-                <table class="otable">
-                    <thead><tr><th>COMPONENT</th><th>TAX</th><th>PROMOTION</th></tr></thead>
-                    <tbody>
-                        <tr><td>FRAME</td><td>FRAME</td><td>FRAME</td></tr>
-                        <tr><td>LENS_TYPE</td><td>LENS</td><td>LENS</td></tr>
-                        <tr><td>COLOR_TYPE</td><td>LENS</td><td>LENS</td></tr>
-                        <tr><td>LENS_INDEX</td><td>LENS</td><td>LENS</td></tr>
-                        <tr><td>LENS_COATING</td><td>LENS</td><td>LENS</td></tr>
-                        <tr><td>LENS_PACKAGE</td><td>LENS</td><td>LENS</td></tr>
-                        <tr><td>LENS_OPTION</td><td>LENS</td><td>LENS</td></tr>
-                        <tr class="spot"><td>LENS_OPTION_ADDON</td><td>ACCESSORY</td><td>LENS_OPTION</td></tr>
-                        <tr><td>ACCESSORY</td><td>ACCESSORY</td><td>ACCESSORY</td></tr>
-                        <tr><td>SERVICE</td><td>SERVICE</td><td>SERVICE</td></tr>
-                    </tbody>
-                </table>
-                <p class="tease"><i class="fas fa-search"></i> 橙色这行两套分类不一致：bug 还是有意？Part 2 揭晓。</p>
-            </article>
-            <div class="right8">
-                <div class="code">PricingLine
- ├─ type         <span class="a">PriceComponentType</span>
- ├─ price
- │   ├─ retailPrice   <span class="c">// 原价</span>
- │   ├─ salesPrice    <span class="c">// 售价</span>
- │   ├─ finalPrice    <span class="c">// 折扣 Stage 原地下调</span>
- │   └─ discounts[]   <span class="s">promotion | insurance</span>
- │                    <span class="s">credits | adjustment</span>
- └─ taxes[]           <span class="c">// TAX Stage 回写</span></div>
-                <article class="card">
-                    <div class="points">
-                        <div class="point"><i>ALLOCATE</i><p>整单金额按比例分摊到组件，<b>最大余数法</b>保证总和精确到分</p></div>
-                        <div class="point"><i>TOTAL</i><p>grand_total = 小计 + 净运费 + 税 + 配送费</p></div>
-                        <div class="point"><i>PRECISION</i><p>全程 BigDecimal，输出 2 位小数，HALF_UP</p></div>
-                    </div>
-                </article>
-            </div>
-        </section>
+    <main class="slide" id="slide" data-steps="1">
+        <div class="stage" id="stage">
+            <div class="glow" id="glow"></div>
+            <div class="ring" id="r1"></div>
+            <div class="ring r2" id="r2"></div>
+            <div class="ring r3" id="r3"></div>
+            <canvas id="fx" width="2560" height="1440"></canvas>
+            <div class="word" id="word"><span>爆料</span></div>
+        </div>
+        <div class="reveal-line fx" data-step="1">2026-08-06，在项目开发基本完成后，发布前把整个项目又重构了一遍</div>
+        <div class="flash" id="flash"></div>
+        <div class="page-no"><b>08</b> / 24</div>
+        <div class="replay">CLICK TO BOOM AGAIN</div>
     </main>
+    <script>
+        (function () {
+            var canvas = document.getElementById('fx');
+            var ctx = canvas.getContext('2d');
+            ctx.scale(2, 2);
+            var W = 1280, H = 720, CX = W / 2, CY = H / 2;
+            var parts = [], embers = [], raf = null;
+
+            function burst() {
+                parts = [];
+                var i, a, sp;
+                /* hot sparks */
+                for (i = 0; i < 220; i++) {
+                    a = Math.random() * Math.PI * 2;
+                    sp = 6 + Math.random() * 18;
+                    parts.push({
+                        x: CX, y: CY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.75,
+                        life: 1, decay: 0.012 + Math.random() * 0.02, size: 1.5 + Math.random() * 3.5,
+                        hue: 20 + Math.random() * 35, kind: 'spark'
+                    });
+                }
+                /* debris chunks */
+                for (i = 0; i < 40; i++) {
+                    a = Math.random() * Math.PI * 2;
+                    sp = 3 + Math.random() * 9;
+                    parts.push({
+                        x: CX, y: CY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3,
+                        life: 1, decay: 0.008 + Math.random() * 0.01, size: 4 + Math.random() * 8,
+                        rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, kind: 'chunk'
+                    });
+                }
+                /* smoke */
+                for (i = 0; i < 26; i++) {
+                    a = Math.random() * Math.PI * 2;
+                    sp = 1 + Math.random() * 3;
+                    parts.push({
+                        x: CX, y: CY, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.6,
+                        life: 1, decay: 0.006 + Math.random() * 0.006, size: 40 + Math.random() * 60, kind: 'smoke'
+                    });
+                }
+                if (!raf) raf = requestAnimationFrame(tick);
+            }
+
+            function spawnEmber() {
+                embers.push({
+                    x: CX + (Math.random() - 0.5) * 700, y: CY + 120 + Math.random() * 120,
+                    vy: -(0.4 + Math.random() * 1.2), vx: (Math.random() - 0.5) * 0.4,
+                    life: 1, decay: 0.004 + Math.random() * 0.006, size: 1 + Math.random() * 2.2
+                });
+            }
+
+            function tick() {
+                ctx.clearRect(0, 0, W, H);
+                ctx.globalCompositeOperation = 'lighter';
+                for (var i = parts.length - 1; i >= 0; i--) {
+                    var p = parts[i];
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.kind === 'spark') { p.vx *= 0.96; p.vy = p.vy * 0.96 + 0.18; }
+                    else if (p.kind === 'chunk') { p.vx *= 0.985; p.vy += 0.28; p.rot += p.vr; }
+                    else { p.vx *= 0.97; p.vy = p.vy * 0.97 - 0.05; p.size += 1.2; }
+                    p.life -= p.decay;
+                    if (p.life <= 0) { parts.splice(i, 1); continue; }
+                    if (p.kind === 'spark') {
+                        ctx.strokeStyle = 'hsla(' + p.hue + ',100%,' + (55 + p.life * 30) + '%,' + p.life + ')';
+                        ctx.lineWidth = p.size;
+                        ctx.lineCap = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p.x - p.vx * 2.2, p.y - p.vy * 2.2);
+                        ctx.stroke();
+                    } else if (p.kind === 'chunk') {
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'source-over';
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.fillStyle = 'rgba(255,' + Math.round(120 + 80 * p.life) + ',60,' + p.life + ')';
+                        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+                        ctx.restore();
+                    } else {
+                        ctx.save();
+                        ctx.globalCompositeOperation = 'source-over';
+                        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size);
+                        g.addColorStop(0, 'rgba(120,110,120,' + (0.22 * p.life) + ')');
+                        g.addColorStop(1, 'rgba(120,110,120,0)');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+                /* lingering embers drifting up */
+                if (Math.random() < 0.35) spawnEmber();
+                for (var j = embers.length - 1; j >= 0; j--) {
+                    var e = embers[j];
+                    e.x += e.vx + Math.sin(e.y / 30) * 0.3; e.y += e.vy; e.life -= e.decay;
+                    if (e.life <= 0) { embers.splice(j, 1); continue; }
+                    ctx.fillStyle = 'rgba(255,' + Math.round(140 + 80 * e.life) + ',70,' + e.life + ')';
+                    ctx.beginPath();
+                    ctx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalCompositeOperation = 'source-over';
+                raf = requestAnimationFrame(tick);
+            }
+
+            function restart(el, cls) {
+                el.classList.remove(cls);
+                void el.offsetWidth;
+                el.classList.add(cls);
+            }
+
+            function boom() {
+                ['word', 'glow', 'r1', 'r2', 'r3', 'flash'].forEach(function (id) {
+                    restart(document.getElementById(id), 'go');
+                });
+                restart(document.getElementById('stage'), 'shake');
+                burst();
+            }
+
+            Deck.styled.then(function () { setTimeout(boom, 350); });
+            document.getElementById('slide').addEventListener('click', function (e) {
+                if (e.target.closest('.stepper')) return;
+                boom();
+            });
+        })();
+    </script>
 </body>
 </html>

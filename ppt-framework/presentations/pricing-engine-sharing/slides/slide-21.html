@@ -3,123 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Three Gates</title>
+    <title>The Numbers</title>
     <script src="../deck.js"></script>
     <style>
-        .grid17 {
+        .nums {
             display: grid;
             flex: 1;
-            gap: 16px;
-            grid-template-columns: 1fr 1.08fr;
+            gap: 18px;
+            grid-template-columns: repeat(3, 1fr);
             min-height: 0;
         }
 
-        .gates {
+        .nums .face { padding: 26px 28px; }
+        .nums .front .qtext { font-size: 26px; }
+
+        .nums .front .big-q {
+            color: rgba(195, 166, 255, 0.35);
+            font-family: var(--mono);
+            font-size: 130px;
+            font-weight: 700;
+            line-height: 1;
+            margin-top: 12px;
+        }
+
+        .nums .back .qtext { color: var(--muted); font-size: 20px; }
+        .nums .back .bignum { font-size: 84px; margin: 12px 0; }
+
+        .brk {
             display: grid;
             gap: 10px;
-            grid-auto-rows: minmax(0, 1fr);
+            margin-top: 14px;
         }
 
-        .gate {
-            background: var(--panel);
-            border: 1.5px solid var(--line-soft);
-            border-left: 5px solid var(--mint);
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 10px 18px;
+        .brk div {
+            align-items: center;
+            background: rgba(136, 146, 176, 0.1);
+            border-left: 4px solid var(--c);
+            border-radius: 8px;
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 52px 1fr;
+            padding: 8px 14px;
         }
 
-        .gate .g {
-            color: var(--mint);
+        .brk b {
+            color: var(--c);
             font-family: var(--mono);
-            font-size: 14px;
-            font-weight: 700;
-            margin-bottom: 4px;
+            font-size: 40px;
+            line-height: 1.1;
         }
 
-        .gate b { color: var(--hi); font-size: 21px; margin-bottom: 4px; }
-        .gate span { color: var(--text); font-size: 16px; line-height: 1.5; }
-
-        .gate.rev { border-left-color: var(--violet); }
-        .gate.rev .g { color: var(--violet); }
-
-        .card > .tl {
-            flex: 1;
-            grid-auto-rows: minmax(0, 1fr);
-            min-height: 0;
+        .brk span {
+            color: var(--text);
+            font-size: 16.5px;
+            line-height: 1.4;
         }
 
-        .tl-row.rule { background: rgba(100, 255, 218, 0.08); border-left-color: var(--mint); }
-        .tl-row.rule .date { color: var(--mint); }
-        .gate-tag.rev { border-color: rgba(195, 166, 255, 0.6); color: var(--violet); }
+        .callback {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 4px;
+        }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="3">
+    <main class="slide" data-particles>
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-shield-alt"></i> PART 02 · GUARDRAILS</div>
-                <h1>Every Rule <em>Has a Scar</em></h1>
-                <p class="lead">Skill 的三道闸，每一道背后都有一次差点出错的真实经历。</p>
+                <div class="eyebrow"><i class="fas fa-trophy"></i> PART 03 · REVEAL · 互动</div>
+                <h1>The Numbers, <em>Finally</em></h1>
+                <p class="lead">还记得开场竞猜和 Part 2 的投票吗？先喊一个数，再翻牌。</p>
             </div>
-            <div class="page-no"><b>21</b> / 25</div>
+            <div class="page-no"><b>21</b> / 24</div>
         </header>
-        <section class="grid17">
-            <div class="gates">
-                <div class="gate fx" data-step="0">
-                    <div class="g">GATE 1</div>
-                    <b>分类器只路由，不出结论</b>
-                    <span>数值对得上才能 confirmed，否则 pending</span>
-                </div>
-                <div class="gate fx" data-step="1">
-                    <div class="g">GATE 2</div>
-                    <b>唯一可信的证据源</b>
-                    <span>报告自带的报文不可信，一律查 ELK 真实报文</span>
-                </div>
-                <div class="gate fx" data-step="2">
-                    <div class="g">GATE 3</div>
-                    <b>禁止金额反推自证</b>
-                    <span>反推只能指方向，结论要靠读源码</span>
-                </div>
-                <div class="gate rev fx" data-step="3">
-                    <div class="g">REVERSE GATE</div>
-                    <b>pending 不是偷懒出口</b>
-                    <span>能查的先查完，确实查不了才 pending</span>
-                </div>
-            </div>
-            <article class="card">
-                <div class="kicker">INCIDENT LOG</div>
-                <div class="tl">
-                    <div class="tl-row fx" data-step="0">
-                        <span class="date">2026-07-04</span>
-                        <p>分类器"秒判" <b>327 单</b>，差点直接当结论</p>
-                        <span class="gate-tag">GATE 1</span>
-                    </div>
-                    <div class="tl-row rule fx" data-step="1">
-                        <span class="date">2026-08-20</span>
-                        <p>立规：促销差异不论多小，<b>一律查 ELK</b></p>
-                        <span class="gate-tag">GATE 2</span>
-                    </div>
-                    <div class="tl-row fx" data-step="2">
-                        <span class="date">2026-07-21</span>
-                        <p>反推 <code>5×0.07×0.5</code> 吻合，就给 <b>29 单</b>下了结论</p>
-                        <span class="gate-tag">GATE 3</span>
-                    </div>
-                    <div class="tl-row fx" data-step="3">
-                        <span class="date">2026-08-19</span>
-                        <p>diff = 1.5 草率归为"未分类"，实际是 <b>Method N</b></p>
-                        <span class="gate-tag rev">REVERSE</span>
-                    </div>
-                    <div class="tl-row fx" data-step="3">
-                        <span class="date">2026-08-19</span>
-                        <p>查下报文就能定性，却标 pending <b>甩给人工</b></p>
-                        <span class="gate-tag rev">REVERSE</span>
-                    </div>
-                </div>
-            </article>
+        <section class="nums" id="nums"></section>
+        <section class="callback">
+            <div class="strip"><strong>竞猜 Q3</strong><p>回放订单数：几百 / 几千 / 几万 / 更多</p></div>
+            <div class="strip strip-amber"><strong>投票</strong><p>真问题数：0–5 / 5–20 / 20+</p></div>
         </section>
     </main>
+    <script>
+        var DATA = [
+            { q: '一共回放了多少笔产线订单？', value: 43, unit: '万+ 笔', note: '' },
+            { q: '验证出了多少个真问题？', value: 13, unit: '个', note: '经取证、数值对账、源码确认后归因的缺陷' },
+            {
+                q: '这些真问题，最后都怎么处理了？',
+                breakdown: [
+                    { n: 5, label: '已修复', color: 'var(--green)' },
+                    { n: 3, label: '与业务确认后，以重构后的做法为准', color: 'var(--cyan)' },
+                    { n: 5, label: '一致的重构后的偏离', color: 'var(--amber)' }
+                ]
+            }
+        ];
+        var box = document.getElementById('nums');
+        DATA.forEach(function (d, i) {
+            var el = document.createElement('div');
+            el.className = 'flip';
+            el.setAttribute('data-reveal', '');
+            var shown = d.breakdown
+                ? '<div class="brk">' + d.breakdown.map(function (r) {
+                    return '<div style="--c:' + r.color + '"><b class="v" data-to="' + r.n + '">0</b><span>' + r.label + '</span></div>';
+                }).join('') + '</div>'
+                : '<div class="bignum"><span class="v" data-to="' + d.value + '">0</span><small>' + d.unit + '</small></div>';
+            el.innerHTML = '<div class="inner">' +
+                '<div class="face front"><div class="qno">NUMBER 0' + (i + 1) + '</div><div class="qtext">' + d.q +
+                '</div><div class="big-q">?</div><div class="tap">CLICK ↻</div></div>' +
+                '<div class="face back"><div class="qno">NUMBER 0' + (i + 1) + '</div><div class="qtext">' + d.q +
+                '</div>' + shown + (d.note ? '<p class="explain">' + d.note + '</p>' : '') + '</div></div>';
+            el.addEventListener('click', function () {
+                /* the shared [data-reveal] handler toggles the class after this one runs */
+                setTimeout(function () {
+                    if (!el.classList.contains('revealed') || el.dataset.done) return;
+                    el.dataset.done = '1';
+                    el.querySelectorAll('.v').forEach(function (v) {
+                        Deck.countUp(v, Number(v.dataset.to), { duration: 1300 });
+                    });
+                }, 250);
+            });
+            box.appendChild(el);
+        });
+    </script>
 </body>
 </html>

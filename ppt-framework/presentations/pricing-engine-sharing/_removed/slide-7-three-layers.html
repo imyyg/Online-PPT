@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot-Plug in Three Layers</title>
+    <script src="../deck.js"></script>
+    <style>
+        .grid7 {
+            display: grid;
+            flex: 1;
+            gap: 16px;
+            grid-template-columns: 1fr 1fr;
+            min-height: 0;
+        }
+
+        .rows {
+            display: grid;
+            gap: 12px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .layer-row {
+            background: var(--panel);
+            border: 1.5px solid var(--line-soft);
+            border-left: 5px solid var(--mint);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 12px 18px;
+        }
+
+        .layer-row.cfg { border-left-color: var(--cyan); }
+        .layer-row.req { border-left-color: var(--violet); }
+
+        .layer-row .lv {
+            color: var(--mint);
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .layer-row.cfg .lv { color: var(--cyan); }
+        .layer-row.req .lv { color: var(--violet); }
+
+        .layer-row b {
+            color: var(--hi);
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .layer-row span {
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .right {
+            display: grid;
+            gap: 14px;
+            grid-template-rows: minmax(0, 1fr) auto;
+            min-height: 0;
+        }
+
+        .gif-card {
+            background: #071426;
+            border: 2px solid rgba(100, 255, 218, 0.5);
+            border-radius: 12px;
+            box-shadow: 0 0 26px rgba(100, 255, 218, 0.18), 0 12px 30px rgba(0, 0, 0, 0.35);
+            margin: 0;
+            min-height: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gif-card img {
+            display: block;
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+
+
+        .right .flip.mini { height: 176px; }
+        .right .flip.mini .face { padding-bottom: 18px; padding-top: 18px; }
+        .right .flip.mini .tap { bottom: auto; top: 18px; }
+
+        .flip.mini .qtext { font-size: 21px; }
+        .flip.mini .opts { grid-template-columns: repeat(3, 1fr); }
+        .flip.mini .opt { font-size: 16px; }
+        .flip.mini .answer { font-size: 30px; }
+    </style>
+</head>
+<body>
+    <main class="slide">
+        <header class="header">
+            <div>
+                <div class="eyebrow"><i class="fas fa-layer-group"></i> PART 01 · HOT-PLUGGABLE</div>
+                <h1>Plug In at <em>Three Layers</em></h1>
+            </div>
+            <div class="page-no"><b>07</b> / 25</div>
+        </header>
+        <section class="grid7">
+            <div class="rows">
+                <div class="layer-row">
+                    <div class="lv">CODE · 有哪些 Stage</div>
+                    <b>注解绑定，启动时自注册</b>
+                    <span>实现 <code>StageHandler</code> + 标注 <code>@PipelineStageBinding</code>，执行器自动收集，不用改它。</span>
+                </div>
+                <div class="layer-row cfg">
+                    <div class="lv">CONFIG · 跑哪些、什么顺序</div>
+                    <b>一个 stages 列表</b>
+                    <span>同时决定启停和顺序，可按 locale 覆盖。首尾两个 Stage 写死，配置改不到。</span>
+                </div>
+                <div class="layer-row req">
+                    <div class="lv">REQUEST · 这一次跳过哪些</div>
+                    <b>同一条 Pipeline，不同执行深度</b>
+                    <span>没传的参数对应的 Stage 自动跳过。Cart 页和 Checkout 页共用一个 API。</span>
+                </div>
+            </div>
+            <div class="right">
+                <figure class="gif-card">
+                    <img src="../Factory_worker_rearranging_pipel%E2%80%A6_9659e4c6.gif" alt="工人在流水线上拔出、重排管段">
+                </figure>
+                <div class="flip mini" data-reveal>
+                    <div class="inner">
+                        <div class="face front">
+                            <div class="qno">◆ QUICK QUIZ</div>
+                            <div class="qtext">两个 Handler 绑定了同一个 Stage，会发生什么？</div>
+                            <div class="opts">
+                                <div class="opt"><b>A</b>后者覆盖</div>
+                                <div class="opt"><b>B</b>都执行</div>
+                                <div class="opt"><b>C</b>启动失败</div>
+                            </div>
+                            <div class="tap">CLICK ↻</div>
+                        </div>
+                        <div class="face back">
+                            <div class="qno">ANSWER</div>
+                            <div class="answer">C · 启动直接失败</div>
+                            <p class="explain"><code>computeIfAbsent</code> 发现重复绑定就抛 <code>IllegalStateException</code>。<b>Fail fast</b>：冲突带不到线上。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

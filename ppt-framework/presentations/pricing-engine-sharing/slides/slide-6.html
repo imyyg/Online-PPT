@@ -212,6 +212,28 @@
             padding: 2px 8px;
         }
 
+        /* ---------- GIF beside the title (always on) ---------- */
+        .header > div:first-child { flex: 1; min-width: 0; }
+
+        .gif-head {
+            aspect-ratio: 16 / 9;
+            background: #071426;
+            border: 2px solid rgba(100, 255, 218, 0.5);
+            border-radius: 10px;
+            box-shadow: 0 0 22px rgba(100, 255, 218, 0.18), 0 8px 22px rgba(0, 0, 0, 0.35);
+            flex: 0 0 auto;
+            height: 132px;
+            margin: 0 64px 0 0;
+            overflow: hidden;
+        }
+
+        .gif-head img {
+            display: block;
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+        }
+
         /* ---------- bottom panels ---------- */
         .panels {
             display: grid;
@@ -369,7 +391,8 @@
                 <h1>One Pipeline, <em>Hot-Pluggable</em> Stages</h1>
                 <p class="lead" id="cap"></p>
             </div>
-            <div class="page-no"><b>06</b> / 25</div>
+            <figure class="gif-head"><img src="../Factory_worker_rearranging_pipel%E2%80%A6_9659e4c6.gif" alt="工人在流水线上拔出、重排管段"></figure>
+            <div class="page-no"><b>06</b> / 24</div>
         </header>
 
         <section class="zone" id="zone">
@@ -432,7 +455,7 @@
                 { key: 'insurance', label: 'toggle.insurance', note: 'INSURANCE' }
             ];
             var CAPTIONS = [
-                '这是加入 ADJUSTMENT 之前的 Pipeline：<b>首尾两个 Stage 固定</b>，中间的 Stage 由配置决定启用和顺序。按 → 开始。',
+                '<b>首尾两个 Stage 固定</b>，中间的 Stage 由配置决定启用和顺序。',
                 '① 完整执行：<b>PricingSummary</b> 是唯一的共享状态，依次流经每个 Stage，被原地写入折扣、运费和税。',
                 '② 请求级跳过：不传 <code>shipping_address</code>，TAX 和 DELIVERY_FEE 跳过；SHIPPING 照常执行，只算免运费提示。',
                 '③ 代码级插入（IST-28210）：新 Handler 加上 <code>@PipelineStageBinding</code>，配置里加一行，ADJUSTMENT 就插进来了。',

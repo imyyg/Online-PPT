@@ -3,100 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detective Time</title>
+    <title>Knowledge Compounding</title>
     <script src="../deck.js"></script>
     <style>
-        .det {
+        .top18 {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 14px;
+        }
+
+        .stat {
+            align-items: center;
+            flex-direction: row;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        .stat > i {
+            color: var(--mint);
+            font-size: 34px;
+        }
+
+        .stat .kicker { margin-bottom: 4px; }
+        .stat .bignum { font-size: 52px; }
+
+        .grid18 {
             display: grid;
             flex: 1;
-            gap: 18px;
-            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            grid-template-columns: 1.05fr 1fr;
             min-height: 0;
         }
 
-        .det .face { padding: 22px 26px; }
-        .det .qtext { font-size: 23px; }
-        .det .opts { grid-template-columns: 1fr; }
-        .det .answer { font-size: 32px; }
-
-        .clue {
-            background: rgba(255, 203, 107, 0.12);
-            border-left: 4px solid var(--amber);
-            border-radius: 6px;
-            color: var(--text);
-            font-size: 17px;
-            line-height: 1.55;
-            margin-top: 14px;
-            padding: 10px 14px;
+        .six {
+            display: grid;
+            flex: 1;
+            gap: 8px;
+            grid-auto-rows: minmax(0, 1fr);
+            grid-template-columns: 1fr 1fr;
         }
 
-        .clue b { color: var(--amber); }
+        .six .item {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8px 12px;
+        }
 
-        .lesson {
-            background: rgba(100, 255, 218, 0.1);
-            border: 1.5px dashed rgba(100, 255, 218, 0.5);
-            border-radius: 8px;
-            color: var(--hi);
+        .six .item b { font-family: var(--mono); font-size: 16px; }
+
+        .bar {
+            background: rgba(136, 146, 176, 0.22);
+            border-radius: 6px;
+            display: flex;
+            height: 40px;
+            margin: 6px 0 12px;
+            overflow: hidden;
+        }
+
+        .bar div {
+            align-items: center;
+            color: var(--bg0);
+            display: flex;
+            font-family: var(--mono);
+            font-size: 16px;
+            font-weight: 700;
+            justify-content: center;
+            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            width: 0;
+        }
+
+        .bar .a { background: var(--mint); }
+        .bar .b { background: var(--violet); min-width: 22px; }
+
+        .legend18 {
+            color: var(--text);
+            display: grid;
+            font-size: 15.5px;
+            gap: 6px;
+        }
+
+        .legend18 i {
+            border-radius: 2px;
+            display: inline-block;
+            height: 12px;
+            margin-right: 8px;
+            width: 12px;
+        }
+
+        .loop {
+            align-items: center;
+            color: var(--violet);
+            display: flex;
             font-size: 17px;
             font-weight: 700;
-            line-height: 1.55;
-            margin-top: 16px;
-            padding: 10px 14px;
+            gap: 10px;
+            margin-top: auto;
         }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="1">
+    <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-user-secret"></i> DETECTIVE TIME · 你来判根因 · 互动</div>
-                <h1>Two Cases, <em>You Be the Judge</em></h1>
-                <p class="lead">两个都来自老 PHP 代码里的隐含规则。先投票，再翻牌看源码。</p>
+                <div class="eyebrow"><i class="fas fa-seedling"></i> PART 02 · CODIFY</div>
+                <h1>Every Case Makes <em>the Next One Faster</em></h1>
+                <p class="lead">确诊的 case 自动沉淀进方法库；判错了，就订正结论并修订方法本身。</p>
             </div>
-            <div class="page-no"><b>20</b> / 25</div>
+            <div class="page-no"><b>20</b> / 24</div>
         </header>
-        <section class="det">
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">CASE 1 · BOGO 买一送一</div>
-                    <div class="qtext">两件商品一贵一便宜，<br>哪件付钱（CHARGE）？</div>
-                    <div class="clue"><b>线索：</b>按"便宜的付钱"反推，金额<b>完全对得上</b>。</div>
-                    <div class="opts">
-                        <div class="opt"><b>A</b>便宜的付钱</div>
-                        <div class="opt"><b>B</b>贵的付钱</div>
-                    </div>
-                    <div class="tap">CLICK ↻</div>
-                </div>
-                <div class="face back">
-                    <div class="qno">SOURCE SAYS</div>
-                    <div class="answer">B · 贵的付钱</div>
-                    <p class="explain">我们一开始就判反了。读完 <code>BogoDiscount.php</code> 的<b>降序排序 + 配对循环</b>，才确认真实规则。</p>
-                    <div class="lesson">数字对上 ≠ 机制对上</div>
-                </div>
-            </div></div>
-            <div class="flip" data-reveal><div class="inner">
-                <div class="face front">
-                    <div class="qno">CASE 2 · 捆绑折扣</div>
-                    <div class="qtext">配置写着 <code>discount_scope = 'frame'</code>，挑打折商品时按什么排序？</div>
-                    <div class="opts">
-                        <div class="opt"><b>A</b>按 frame 价格</div>
-                        <div class="opt"><b>B</b>按整单 subtotal</div>
-                        <div class="opt"><b>C</b>看另一个条件</div>
-                    </div>
-                    <div class="tap">CLICK ↻</div>
-                </div>
-                <div class="face back">
-                    <div class="qno">SOURCE SAYS · BaseCoupon.php:460</div>
-                    <div class="answer">C · 看有没有附加折扣</div>
-                    <p class="explain">有附加折扣时，<b>改按整单 subtotal 排序</b>。scope 字段只决定折扣主分类。</p>
-                    <div class="lesson">字段名会骗人</div>
-                </div>
-            </div></div>
+        <section class="top18">
+            <article class="card stat"><i class="fas fa-file-alt"></i><div><div class="kicker">方法库文档</div><div class="bignum"><span class="cu" data-to="1668">0</span><small>行</small></div></div></article>
+            <article class="card stat"><i class="fas fa-book"></i><div><div class="kicker">已定型 Method</div><div class="bignum"><span class="cu" data-to="27">0</span><small>条</small></div></div></article>
+            <article class="card stat"><i class="fas fa-flask"></i><div><div class="kicker">Worked Example</div><div class="bignum"><span class="cu" data-to="28">0</span><small>个</small></div></div></article>
         </section>
-        <div class="strip fx" data-step="1">
-            <strong>WHY</strong>
-            <p>这类规则不在文档里，单测覆盖不到，只有<b>产线订单 + 读老代码</b>才挖得出来。</p>
-        </div>
+        <section class="grid18">
+            <article class="card">
+                <div class="card-head"><h2>每条方法固定六栏</h2></div>
+                <div class="six">
+                    <div class="item"><b>Symptom</b><span>怎么识别</span></div>
+                    <div class="item item-cyan"><b>Pre-analysis</b><span>查库前先做什么</span></div>
+                    <div class="item"><b>Query Steps</b><span>SQL 模板</span></div>
+                    <div class="item item-cyan"><b>Decision Rules</b><span>什么结果判什么根因</span></div>
+                    <div class="item item-amber"><b>Boundary</b><span>不覆盖什么</span></div>
+                    <div class="item item-violet"><b>Example</b><span>真实订单对账全过程</span></div>
+                </div>
+            </article>
+            <article class="card card-accent">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">复利效应 · METHOD U</div>
+                        <h2>213 单报告，103 单批量归因</h2>
+                    </div>
+                </div>
+                <div class="bar"><div class="a" id="barA">101</div><div class="b" id="barB">2</div></div>
+                <div class="legend18">
+                    <span><i style="background:var(--mint)"></i>101 单差异字段完全干净</span>
+                    <span><i style="background:var(--violet)"></i>2 单经促销跨商品联动后仍自洽</span>
+                </div>
+                <div class="loop"><i class="fas fa-history"></i>连"判错的历史"也保留：修正记录 + 已踩教训</div>
+            </article>
+        </section>
     </main>
+    <script>
+        Deck.styled.then(function () {
+            setTimeout(function () {
+                document.querySelectorAll('.cu').forEach(function (el) {
+                    Deck.countUp(el, Number(el.dataset.to), { duration: 1400 });
+                });
+                document.getElementById('barA').style.width = (101 / 213 * 100) + '%';
+                document.getElementById('barB').style.width = (2 / 213 * 100) + '%';
+            }, 300);
+        });
+    </script>
 </body>
 </html>

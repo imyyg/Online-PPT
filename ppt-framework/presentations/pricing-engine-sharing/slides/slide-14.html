@@ -3,112 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Replay</title>
+    <title>Why Triage Is Hard</title>
     <script src="../deck.js"></script>
     <style>
-        .hflow { flex: 0 0 250px; }
-        .hflow .node.skill { border-top-color: var(--violet); }
-        .hflow .node.skill .ic { color: var(--violet); }
-
-        .fields {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 8px;
-        }
-
-        .fields i {
-            background: rgba(100, 255, 218, 0.12);
-            border-radius: 4px;
-            color: var(--mint);
-            font-family: var(--mono);
-            font-size: 13px;
-            font-style: normal;
-            font-weight: 700;
-            padding: 1px 6px;
-        }
-
-        .row10 {
+        .grid11 {
             display: grid;
             flex: 1;
             gap: 16px;
-            grid-template-columns: repeat(3, 1fr);
-            margin-top: 18px;
+            grid-template-columns: 1fr 1fr;
             min-height: 0;
         }
 
-        .row10 .card { justify-content: center; }
-        .row10 .card h3 { margin-bottom: 10px; }
-        .row10 .card h3 i { color: var(--mint); margin-right: 8px; }
-        .row10 .card-accent h3 i { color: var(--amber); }
+        .src {
+            display: grid;
+            flex: 1;
+            gap: 9px;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .src .item {
+            align-items: center;
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 28px 1fr;
+        }
+
+        .src .item > i {
+            color: var(--mint);
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .src .item-violet > i { color: var(--violet); }
+        .src .item-amber > i { color: var(--amber); }
+        .src .item-cyan > i { color: var(--cyan); }
+        .src .item-coral > i { color: var(--coral); }
+
+        .ev {
+            display: grid;
+            flex: 1;
+            gap: 12px;
+            grid-auto-rows: minmax(0, 1fr);
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ev .box {
+            background: rgba(204, 214, 246, 0.05);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            justify-content: center;
+            padding: 14px 16px;
+        }
+
+        .ev .box i {
+            color: var(--mint);
+            font-size: 24px;
+        }
+
+        .ev .box b {
+            color: var(--hi);
+            font-size: 19px;
+        }
+
+        .ev .box span {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="2">
+    <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-redo"></i> PART 02 · REPLAY</div>
-                <h1>Replay Production, <em>Diff Every Cent</em></h1>
-                <p class="lead">老系统已经算好了"标准答案"：数据库里每笔订单真实收的钱。让新引擎再算一遍，逐字段对比。</p>
+                <div class="eyebrow"><i class="fas fa-exclamation-triangle"></i> PART 02 · THE HARD PART</div>
+                <h1>A FAIL Is Only <em>the Beginning</em></h1>
+                <p class="lead">报告只说"哪个字段差了多少"，不说"为什么"。同样差 1.5 元，原因可能完全不同。</p>
             </div>
-            <div class="page-no"><b>14</b> / 25</div>
+            <div class="page-no"><b>14</b> / 24</div>
         </header>
-        <section class="hflow">
-            <div class="node fx" data-step="0">
-                <i class="ic fas fa-database"></i>
-                <div class="step-no">01</div>
-                <b>产线订单</b>
-                <span>老链路算出的真实金额</span>
-            </div>
-            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
-            <div class="node fx" data-step="0">
-                <i class="ic fas fa-puzzle-piece"></i>
-                <div class="step-no">02</div>
-                <b>构造请求</b>
-                <span>按订单拼出 API 参数</span>
-            </div>
-            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
-            <div class="node fx" data-step="0">
-                <i class="ic fas fa-cogs"></i>
-                <div class="step-no">03</div>
-                <b>调用新引擎</b>
-                <span>QA 脚本调 calculations API</span>
-            </div>
-            <div class="link fx" data-step="1"><i class="fas fa-chevron-right"></i></div>
-            <div class="node fx" data-step="1">
-                <i class="ic fas fa-balance-scale"></i>
-                <div class="step-no">04</div>
-                <b>金额比对</b>
-                <span>新结果 vs 原订单</span>
-                <div class="fields"><i>subtotal</i><i>shipping</i><i>discount</i><i>grand_total</i></div>
-            </div>
-            <div class="link fx" data-step="1"><i class="fas fa-chevron-right"></i></div>
-            <div class="node fx" data-step="1">
-                <i class="ic fas fa-chart-bar"></i>
-                <div class="step-no">05</div>
-                <b>对比报告</b>
-                <span>Jenkins + Allure，每单 PASS / FAIL</span>
-            </div>
-            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
-            <div class="node skill fx" data-step="2">
-                <i class="ic fas fa-user-secret"></i>
-                <div class="step-no">06</div>
-                <b>差异分析</b>
-                <span>交给 Triage Skill 定位根因</span>
-            </div>
-        </section>
-        <section class="row10">
-            <article class="card fx" data-step="0">
-                <h3><i class="fas fa-ghost"></i>为什么叫 Shadow</h3>
-                <p class="note">新引擎在"影子"里跑，结果只用来对比，<b>不影响任何用户</b>。</p>
+        <section class="grid11">
+            <article class="card">
+                <div class="card-head"><h2>嫌疑人有好几个</h2></div>
+                <div class="src">
+                    <div class="item"><i class="fas fa-calculator"></i><div><b>新引擎 commerce-pricing</b><span>漏了规则，或分类、scope 写错</span></div></div>
+                    <div class="item item-violet"><i class="fas fa-ticket-alt"></i><div><b>促销引擎 commerce-promotion</b><span>折扣分配和老系统不一致</span></div></div>
+                    <div class="item item-amber"><i class="fas fa-scroll"></i><div><b>legacy PHP 隐含规则</b><span>没写进任何文档的"老规矩"</span></div></div>
+                    <div class="item item-cyan"><i class="fas fa-truck"></i><div><b>部署版本</b><span>修复合并了，被测环境未必部署</span></div></div>
+                    <div class="item item-coral"><i class="fas fa-vial"></i><div><b>验证脚本自己</b><span>报告附带的报文不等于真实调用</span></div></div>
+                </div>
             </article>
-            <article class="card fx" data-step="1">
-                <h3><i class="fas fa-random"></i>为什么用产线数据</h3>
-                <p class="note">促销叠加、保险、积分、多商品组合，手写用例很难写全。</p>
-            </article>
-            <article class="card card-accent fx" data-step="2">
-                <h3><i class="fas fa-weight-hanging"></i>真正的工作量在 06</h3>
-                <p class="note">跑报告只要点一下。<b>每个 FAIL 为什么错</b>，才最耗人。</p>
+            <article class="card">
+                <div class="card-head"><h2>证据散落在四处</h2></div>
+                <div class="ev">
+                    <div class="box"><i class="fas fa-database"></i><b>SQL 网页平台</b><span>只能网页操作，一页 25 行，字段被脱敏</span></div>
+                    <div class="box"><i class="fas fa-stream"></i><b>ELK 日志</b><span>一次请求横跨 5 个服务</span></div>
+                    <div class="box"><i class="fas fa-code"></i><b>3 个代码库</b><span>2 个 Java + 1 个老 PHP</span></div>
+                    <div class="box"><i class="fas fa-code-branch"></i><b>git 历史</b><span>改动意图只能从提交记录追</span></div>
+                </div>
+                <div class="strip">
+                    <strong>SO</strong>
+                    <p>跨系统、重复、要严谨：我把它写成了 <b>Pricing Shadow Triage</b> Skill。</p>
+                </div>
             </article>
         </section>
     </main>

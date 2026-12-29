@@ -3,159 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knowledge Compounding</title>
+    <title>Part 4 · Next Step</title>
     <script src="../deck.js"></script>
     <style>
-        .top18 {
-            display: grid;
-            gap: 14px;
-            grid-template-columns: repeat(3, 1fr);
-            margin-bottom: 14px;
-        }
+        .eyebrow.next { color: var(--amber); }
 
-        .stat {
-            align-items: center;
-            flex-direction: row;
-            gap: 16px;
-            padding: 16px 20px;
-        }
-
-        .stat > i {
-            color: var(--mint);
-            font-size: 34px;
-        }
-
-        .stat .kicker { margin-bottom: 4px; }
-        .stat .bignum { font-size: 52px; }
-
-        .grid18 {
+        .evo {
+            align-items: stretch;
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: 1.05fr 1fr;
+            gap: 0;
+            grid-template-columns: 1fr 70px 1.12fr;
             min-height: 0;
         }
 
-        .six {
+        .evo .card { gap: 12px; }
+
+        .evo .card-head { margin-bottom: 4px; }
+
+        .evo .card-head > i {
+            color: var(--mint);
+            font-size: 30px;
+        }
+
+        .agent .card-head > i { color: var(--amber); }
+
+        .agent {
+            background: linear-gradient(150deg, rgba(255, 203, 107, 0.14), var(--panel) 60%);
+            border: 1.5px solid rgba(255, 203, 107, 0.5);
+            border-left: 4px solid var(--amber);
+        }
+
+        .agent .kicker { color: var(--amber); }
+
+        .rows {
             display: grid;
             flex: 1;
-            gap: 8px;
+            gap: 10px;
             grid-auto-rows: minmax(0, 1fr);
-            grid-template-columns: 1fr 1fr;
         }
 
-        .six .item {
+        .rw {
+            align-items: center;
+            background: rgba(204, 214, 246, 0.05);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 8px;
+            display: grid;
+            gap: 14px;
+            grid-template-columns: 64px 1fr;
+            padding: 10px 14px;
+        }
+
+        .rw i {
+            color: var(--faint);
+            font-family: var(--mono);
+            font-size: 13px;
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        .rw p {
+            color: var(--text);
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .agent .rw { border-color: rgba(255, 203, 107, 0.25); }
+        .agent .rw i { color: var(--amber); }
+        .agent .rw p b { color: var(--hi); }
+
+        .arrow {
+            align-items: center;
+            color: var(--amber);
             display: flex;
             flex-direction: column;
+            font-size: 30px;
             justify-content: center;
-            padding: 8px 12px;
         }
 
-        .six .item b { font-family: var(--mono); font-size: 16px; }
-
-        .bar {
-            background: rgba(136, 146, 176, 0.22);
-            border-radius: 6px;
-            display: flex;
-            height: 40px;
-            margin: 6px 0 12px;
-            overflow: hidden;
-        }
-
-        .bar div {
-            align-items: center;
-            color: var(--bg0);
-            display: flex;
+        .arrow small {
+            color: var(--amber);
             font-family: var(--mono);
-            font-size: 16px;
+            font-size: 13px;
             font-weight: 700;
-            justify-content: center;
-            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-            width: 0;
+            margin-top: 6px;
         }
 
-        .bar .a { background: var(--mint); }
-        .bar .b { background: var(--violet); min-width: 22px; }
-
-        .legend18 {
-            color: var(--text);
-            display: grid;
-            font-size: 15.5px;
+        .flowline {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
             gap: 6px;
         }
 
-        .legend18 i {
-            border-radius: 2px;
-            display: inline-block;
-            height: 12px;
-            margin-right: 8px;
-            width: 12px;
+        .flowline span {
+            background: rgba(10, 25, 47, 0.7);
+            border: 1.5px solid rgba(255, 203, 107, 0.4);
+            border-radius: 6px;
+            color: var(--hi);
+            font-size: 15px;
+            font-weight: 700;
+            padding: 4px 10px;
         }
 
-        .loop {
-            align-items: center;
-            color: var(--violet);
-            display: flex;
-            font-size: 17px;
-            font-weight: 700;
-            gap: 10px;
-            margin-top: auto;
+        .flowline span.goal {
+            background: rgba(100, 255, 218, 0.12);
+            border-color: var(--mint);
+            color: var(--mint);
         }
+
+        .flowline em { color: var(--amber); font-style: normal; }
+
+        .reuse {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .reuse .chip {
+            background: rgba(100, 255, 218, 0.1);
+            border: 1.5px solid rgba(100, 255, 218, 0.4);
+            border-radius: 999px;
+            color: var(--hi);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 4px 12px;
+        }
+
+        .reuse .chip i { color: var(--mint); margin-right: 6px; }
     </style>
 </head>
 <body>
-    <main class="slide">
+    <main class="slide" data-steps="2" data-particles>
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-seedling"></i> PART 02 · CODIFY</div>
-                <h1>Every Case Makes <em>the Next One Faster</em></h1>
-                <p class="lead">确诊的 case 自动沉淀进方法库；判错了，就订正结论并修订方法本身。</p>
+                <div class="eyebrow next"><i class="fas fa-route"></i> PART 04 · NEXT STEP</div>
+                <h1>From Skill to <em>Troubleshooting Agent</em></h1>
+                <p class="lead">下一步：价格一旦算错，<b>快速定位到根因</b>。</p>
             </div>
-            <div class="page-no"><b>22</b> / 25</div>
+            <div class="page-no"><b>22</b> / 24</div>
         </header>
-        <section class="top18">
-            <article class="card stat"><i class="fas fa-file-alt"></i><div><div class="kicker">方法库文档</div><div class="bignum"><span class="cu" data-to="1668">0</span><small>行</small></div></div></article>
-            <article class="card stat"><i class="fas fa-book"></i><div><div class="kicker">已定型 Method</div><div class="bignum"><span class="cu" data-to="27">0</span><small>条</small></div></div></article>
-            <article class="card stat"><i class="fas fa-flask"></i><div><div class="kicker">Worked Example</div><div class="bignum"><span class="cu" data-to="28">0</span><small>个</small></div></div></article>
-        </section>
-        <section class="grid18">
-            <article class="card">
-                <div class="card-head"><h2>每条方法固定六栏</h2></div>
-                <div class="six">
-                    <div class="item"><b>Symptom</b><span>怎么识别</span></div>
-                    <div class="item item-cyan"><b>Pre-analysis</b><span>查库前先做什么</span></div>
-                    <div class="item"><b>Query Steps</b><span>SQL 模板</span></div>
-                    <div class="item item-cyan"><b>Decision Rules</b><span>什么结果判什么根因</span></div>
-                    <div class="item item-amber"><b>Boundary</b><span>不覆盖什么</span></div>
-                    <div class="item item-violet"><b>Example</b><span>真实订单对账全过程</span></div>
-                </div>
-            </article>
+        <section class="evo">
             <article class="card card-accent">
                 <div class="card-head">
                     <div>
-                        <div class="kicker">复利效应 · METHOD U</div>
-                        <h2>213 单报告，103 单批量归因</h2>
+                        <div class="kicker">TODAY</div>
+                        <h2>Pricing Shadow Triage Skill</h2>
                     </div>
+                    <i class="fas fa-user-secret"></i>
                 </div>
-                <div class="bar"><div class="a" id="barA">101</div><div class="b" id="barB">2</div></div>
-                <div class="legend18">
-                    <span><i style="background:var(--mint)"></i>101 单差异字段完全干净</span>
-                    <span><i style="background:var(--violet)"></i>2 单经促销跨商品联动后仍自洽</span>
+                <div class="rows">
+                    <div class="rw"><i>场景</i><p>上线前的 shadow 验证</p></div>
+                    <div class="rw"><i>输入</i><p>Jenkins build 号 / 对比报告</p></div>
+                    <div class="rw"><i>方式</i><p>批量分诊 FAIL 订单</p></div>
+                    <div class="rw"><i>产出</i><p>根因报告 + 证据</p></div>
                 </div>
-                <div class="loop"><i class="fas fa-history"></i>连"判错的历史"也保留：修正记录 + 已踩教训</div>
+            </article>
+            <div class="arrow fx" data-step="1"><i class="fas fa-angle-double-right"></i><small>演进</small></div>
+            <article class="card agent fx" data-step="1">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">NEXT</div>
+                        <h2>Pricing Engine Troubleshooting Agent</h2>
+                    </div>
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="rows">
+                    <div class="rw"><i>场景</i><p><b>线上价格计算错误</b></p></div>
+                    <div class="rw"><i>输入</i><p>一笔出问题的订单 / 一次请求</p></div>
+                    <div class="rw"><i>目标</i><p><b>快速定位到根因</b>，结论附证据</p></div>
+                </div>
+                <div class="flowline">
+                    <span>价格算错了</span><em>→</em><span>取证</span><em>→</em><span>匹配方法</span><em>→</em><span class="goal">根因</span>
+                </div>
             </article>
         </section>
+        <div class="strip fx" data-step="2">
+            <strong>直接复用</strong>
+            <div class="reuse">
+                <span class="chip"><i class="fas fa-book"></i>27 条排查方法</span>
+                <span class="chip"><i class="fas fa-database"></i>SQL 查询</span>
+                <span class="chip"><i class="fas fa-stream"></i>ELK 全链路日志</span>
+                <span class="chip"><i class="fas fa-code"></i>三仓库源码分析</span>
+                <span class="chip"><i class="fas fa-shield-alt"></i>三道闸</span>
+            </div>
+        </div>
     </main>
-    <script>
-        Deck.styled.then(function () {
-            setTimeout(function () {
-                document.querySelectorAll('.cu').forEach(function (el) {
-                    Deck.countUp(el, Number(el.dataset.to), { duration: 1400 });
-                });
-                document.getElementById('barA').style.width = (101 / 213 * 100) + '%';
-                document.getElementById('barB').style.width = (2 / 213 * 100) + '%';
-            }, 300);
-        });
-    </script>
 </body>
 </html>

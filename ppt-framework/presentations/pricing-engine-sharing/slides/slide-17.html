@@ -3,99 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evidence Tools</title>
+    <title>Source-level RCA</title>
     <script src="../deck.js"></script>
     <style>
-        .grid13 {
+        .repos {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(3, 1fr);
+            margin-bottom: 14px;
+        }
+
+        .repo {
+            align-items: center;
+            background: var(--panel);
+            border: 1.5px solid var(--line-soft);
+            border-radius: 10px;
+            display: flex;
+            gap: 12px;
+            padding: 10px 14px;
+        }
+
+        .repo .lang {
+            border-radius: 4px;
+            color: var(--bg0);
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 8px;
+        }
+
+        .repo b { color: var(--hi); font-family: var(--mono); font-size: 17px; }
+
+        .cases {
             display: grid;
             flex: 1;
-            gap: 16px;
-            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            grid-template-columns: repeat(3, 1fr);
             min-height: 0;
         }
 
-        .grid13 .card { gap: 12px; }
+        .cases .card { justify-content: center; }
+        .cases .card h3 { margin-bottom: 12px; }
+        .cases .note { font-size: 16.5px; }
 
-        .grid13 .points {
-            flex: 1;
-            grid-auto-rows: minmax(0, 1fr);
+        .mtag {
+            color: var(--mint);
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
 
-        .grid13 .point i { min-width: 96px; }
-
-        .slow {
-            display: grid;
-            gap: 10px;
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .slow div {
-            background: rgba(255, 107, 107, 0.1);
-            border: 1.5px solid rgba(255, 107, 107, 0.4);
-            border-radius: 8px;
-            padding: 10px 12px;
-        }
-
-        .slow b {
-            color: var(--coral);
-            display: block;
-            font-size: 28px;
-            font-weight: 800;
-        }
-
-        .slow span { color: var(--text); font-size: 15px; }
-
-        .chain { font-size: 14px; line-height: 1.55; }
+        .flip.case .face .mtag { color: var(--violet); }
+        .flip.case .back .mtag { color: var(--mint); }
+        .flip.case .qtext { font-size: 21px; }
+        .flip.case .explain { font-size: 16px; margin-top: 10px; }
     </style>
 </head>
 <body>
     <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-tools"></i> PART 02 · EVIDENCE TOOLS</div>
-                <h1>Two Platforms, <em>Two Strategies</em></h1>
-                <p class="lead">SQL 平台用浏览器自动化；ELK 故意绕开浏览器，直接走 REST。</p>
+                <div class="eyebrow"><i class="fas fa-microscope"></i> PART 02 · SOURCE-LEVEL RCA</div>
+                <h1>Read the Code, <em>Both Sides</em></h1>
+                <p class="lead">源码是给根因定性的决定性证据。新旧两边对照着读。</p>
             </div>
-            <div class="page-no"><b>17</b> / 25</div>
+            <div class="page-no"><b>17</b> / 24</div>
         </header>
-        <section class="grid13">
+        <section class="repos">
+            <div class="repo"><span class="lang" style="background:var(--mint)">JAVA</span><b>commerce-pricing</b></div>
+            <div class="repo"><span class="lang" style="background:var(--mint)">JAVA</span><b>commerce-promotion</b></div>
+            <div class="repo"><span class="lang" style="background:var(--violet)">PHP</span><b>老电商主站</b></div>
+        </section>
+        <section class="cases">
             <article class="card card-accent">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker">run_sql.mjs</div>
-                        <h2>把 SQL 网页平台当接口用</h2>
-                    </div>
-                    <span class="pill"><i class="fas fa-globe"></i> Playwright</span>
-                </div>
-                <div class="points">
-                    <div class="point"><i>FLOW</i><p>登录 → 选连接 → 填 SQL → 执行 → 读表 → <b>输出 JSON</b></p></div>
-                    <div class="point"><i>SESSION</i><p>首次登录后保存会话，之后免登录</p></div>
-                    <div class="point"><i>ENV</i><p>改一个字段，在 pre-gray / prod 之间切换</p></div>
-                    <div class="point"><i>READ-ONLY</i><p>只允许 SELECT、EXPLAIN、SHOW</p></div>
-                </div>
+                <div class="mtag">METHOD H · 双向定责</div>
+                <h3>506 单配件折扣，一次没生效</h3>
+                <p class="note"><b>新引擎：</b>配件的 scopeCode 设错，促销匹配不上。</p>
+                <p class="note"><b>老系统：</b>白名单只有 packaging / cloth / chain。</p>
+                <p class="note">两边对照，<b>主责在 pricing</b>。</p>
             </article>
-            <article class="card card-coral">
-                <div class="card-head">
-                    <div>
-                        <div class="kicker" style="color:var(--coral)">query_elk.mjs</div>
-                        <h2>ELK：故意不用浏览器</h2>
-                    </div>
-                    <span class="pill pill-coral"><i class="fas fa-ban"></i> Browser</span>
+            <div class="flip case" data-reveal><div class="inner">
+                <div class="face front">
+                    <div class="mtag">METHOD T · ◆ 还记得第 7 页吗</div>
+                    <div class="qtext"><code>LENS_OPTION_ADDON</code> 税分类改了，促销分类没改。<br><br>bug，还是有意为之？</div>
+                    <div class="tap">CLICK ↻</div>
                 </div>
-                <div class="slow">
-                    <div><b>~20 s</b><span>单个静态文件</span></div>
-                    <div><b>56</b><span>首屏文件数</span></div>
-                    <div><b>150–180 s</b><span>冷启动登录页</span></div>
+                <div class="face back">
+                    <div class="mtag">ANSWER · 有意为之</div>
+                    <p class="explain"><code>git log</code> 查到 <b>PR #152</b> 专门改了税分类，但 commit 只有标题，一度被判为"改了一半"。</p>
+                    <p class="explain">最后 <b>PR 作者本人确认</b>是有意变更。改的原因，有时只能去问人。</p>
                 </div>
-                <p class="note">改成两个 REST 调用：登录换 cookie，再发 query DSL。给一个 request_id，捞回整条调用链：</p>
-                <div class="code chain">commerce-pricing 收到请求
-  → commerce-product
-  → commerce-promotion   <span class="c">折扣分配矩阵</span>
-  → integration-insurance
-  → commerce-customer
-  → pricing <span class="r">WARN</span> → 返回响应</div>
+            </div></div>
+            <article class="card">
+                <div class="mtag">METHOD C2 · 修复可复核</div>
+                <h3>说"修了"不算</h3>
+                <p class="note">记录精确到 <b>spec 目录、新增类、插入位置</b>。</p>
+                <p class="note">复核：当前 HEAD 仍含修复，测试 <b>19 / 19</b> 通过。</p>
             </article>
         </section>
+        <div class="strip strip-amber">
+            <strong>HARD RULE</strong>
+            <p>标了"已修复"，也要先核实<b>被测环境确实部署了那个 commit</b>。</p>
+        </div>
     </main>
 </body>
 </html>

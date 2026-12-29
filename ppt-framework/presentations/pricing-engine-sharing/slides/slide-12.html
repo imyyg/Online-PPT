@@ -3,223 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GD Banner Roll-out</title>
+    <title>Part 2 · Shadow Verification</title>
     <script src="../deck.js"></script>
     <style>
-        .stats {
-            display: grid;
-            gap: 14px;
-            grid-template-columns: repeat(4, 1fr);
-            height: 168px;
-            margin-bottom: 14px;
-        }
-
-        .stat {
-            justify-content: center;
-            padding: 16px 20px;
-        }
-
-        .stat .kicker { margin-bottom: 6px; }
-        .stat .bignum { font-size: 58px; }
-        .stat .bignum small { font-size: 0.36em; }
-
-        .stat .sub {
-            color: var(--text);
-            font-size: 15.5px;
-            margin-top: 8px;
-        }
-
-        .stat .sub b { color: var(--amber); }
-        .stat.small-change .bignum { color: var(--coral); text-shadow: 0 0 20px rgba(255, 107, 107, 0.3); }
-        .stat.small-change .sub b { color: var(--coral); }
-
-        .flip.stat-q .face { padding: 16px 20px; }
-        .flip.stat-q .qtext { font-size: 19px; }
-        .flip.stat-q .bignum { font-size: 58px; }
-        .flip.stat-q .explain { font-size: 15px; margin-top: 6px; }
-
-        .body12 {
+        .body9 {
+            align-items: center;
             display: grid;
             flex: 1;
-            gap: 14px;
-            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            grid-template-columns: 1.1fr 1fr;
             min-height: 0;
         }
 
-        /* ---------- bars ---------- */
-        .bars {
-            display: grid;
-            flex: 1;
-            gap: 18px;
-            align-content: center;
-        }
-
-        .bar-row .lbl {
-            align-items: baseline;
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-        }
-
-        .bar-row .lbl b { color: var(--hi); font-size: 18px; }
-        .bar-row .lbl span { color: var(--muted); font-family: var(--mono); font-size: 15px; font-weight: 700; }
-
-        .bar {
-            background: rgba(136, 146, 176, 0.2);
-            border-radius: 6px;
-            display: flex;
-            height: 34px;
-            overflow: hidden;
-        }
-
-        .bar div {
-            align-items: center;
-            color: var(--bg0);
-            display: flex;
+        .big-part {
+            color: rgba(100, 255, 218, 0.14);
             font-family: var(--mono);
-            font-size: 14px;
+            font-size: 150px;
             font-weight: 700;
-            justify-content: center;
-            transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-            white-space: nowrap;
-            width: 0;
+            line-height: 0.85;
         }
 
-        .bar .base { background: rgba(100, 255, 218, 0.35); color: var(--hi); }
-        .bar .rewrite { background: var(--coral); min-width: 6px; }
-        .bar .gd { background: var(--amber); }
-        .bar .other { background: rgba(100, 255, 218, 0.55); }
+        .statement {
+            color: var(--hi);
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-top: 10px;
+        }
 
-        .legend12 {
+        .statement em {
+            color: var(--coral);
+            font-style: normal;
+            text-shadow: 0 0 22px rgba(255, 107, 107, 0.4);
+        }
+
+        .ask {
             color: var(--text);
-            display: flex;
-            flex-wrap: wrap;
-            font-size: 14.5px;
-            gap: 6px 16px;
+            font-size: 22px;
+            line-height: 1.6;
+            margin-top: 22px;
         }
 
-        .legend12 i {
-            border-radius: 2px;
-            display: inline-block;
-            height: 11px;
-            margin-right: 6px;
-            width: 11px;
-        }
-
-        /* ---------- stages ---------- */
-        .stg {
+        .compare {
             display: grid;
-            flex: 1;
-            gap: 8px;
-            grid-auto-rows: minmax(0, 1fr);
+            gap: 12px;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 26px;
         }
 
-        .stg .item {
-            align-items: center;
-            display: grid;
-            gap: 14px;
-            grid-template-columns: 1fr auto;
-        }
-
-        .stg .item b { font-family: var(--mono); font-size: 18px; margin: 0; }
-        .stg .item span { font-size: 15px; }
-
-        .stg .ok-tag {
-            background: rgba(126, 231, 135, 0.14);
-            border: 1.5px solid rgba(126, 231, 135, 0.55);
-            border-radius: 999px;
-            color: var(--green);
-            font-family: var(--mono);
-            font-size: 13px;
-            font-weight: 700;
-            padding: 3px 10px;
-            white-space: nowrap;
-        }
+        .poll { height: 380px; }
+        .poll .opts { grid-template-columns: 1fr; }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="1">
+    <main class="slide" data-particles>
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-flag"></i> ROLL-OUT · GD BANNER</div>
-                <h1>Second Banner, <em>Same Engine</em></h1>
-                <p class="lead">架构设计得好不好，第二个品牌接进来就知道。<b>用数据说话。</b></p>
+                <div class="eyebrow"><i class="fas fa-user-secret"></i> PART 02 · SHADOW VERIFICATION</div>
             </div>
-            <div class="page-no"><b>12</b> / 25</div>
+            <div class="page-no"><b>12</b> / 24</div>
         </header>
-        <section class="stats">
-            <article class="card stat">
-                <div class="kicker">新增类</div>
-                <div class="bignum"><span class="cu" data-to="56">0</span><small>个</small></div>
-                <div class="sub">全部是新文件</div>
-            </article>
-            <article class="card stat">
-                <div class="kicker">新增代码</div>
-                <div class="bignum"><span class="cu" data-to="9399">0</span><small>行</small></div>
-                <div class="sub"><b>86%</b> 是退款 / VAT / BOGO 等 GD 独有业务</div>
-            </article>
-            <article class="card stat small-change">
-                <div class="kicker" style="color:var(--coral)">存量代码改写</div>
-                <div class="bignum"><span class="cu" data-to="310">0</span><small>行</small></div>
-                <div class="sub">仅占基线 <b>2.8%</b></div>
-            </article>
-            <div class="flip stat-q" data-reveal>
+        <section class="body9">
+            <div>
+                <div class="big-part">02</div>
+                <div class="statement">代码对了<br>≠ <em>价格对了</em></div>
+                <p class="ask">单测、Code Review、QA 用例都过了，<br>你敢直接切流吗？</p>
+                <div class="compare">
+                    <div class="item item-cyan"><b>单元测试验证</b><span>"我理解的规则"</span></div>
+                    <div class="item"><b>产线订单记录</b><span>"老系统真实收的钱"</span></div>
+                </div>
+            </div>
+            <div class="flip poll" data-reveal>
                 <div class="inner">
                     <div class="face front">
-                        <div class="qno">◆ 猜一猜</div>
-                        <div class="qtext">核心编排器 PipelineExecutor 改了几行？</div>
+                        <div class="qno">◆ 举手投票</div>
+                        <div class="qtext">回放一遍产线订单，能挖出多少个<span style="color:var(--coral)">真问题</span>？</div>
+                        <div class="opts">
+                            <div class="opt"><b>A</b>0 – 5 个</div>
+                            <div class="opt"><b>B</b>5 – 20 个</div>
+                            <div class="opt"><b>C</b>20 个以上</div>
+                        </div>
                         <div class="tap">CLICK ↻</div>
                     </div>
                     <div class="face back">
-                        <div class="qno">PipelineExecutor</div>
-                        <div class="bignum">9<small>行</small></div>
-                        <p class="explain">只加了一条 PARTIAL_REFUND 的请求级跳过规则</p>
+                        <div class="qno">ANSWER</div>
+                        <div class="answer">Part 3 揭晓</div>
+                        <p class="explain"><b>真问题</b>：经取证、数值对账、源码确认后，归因为缺陷的差异。报告里的 FAIL 数不算。</p>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="body12 fx" data-step="1">
-            <article class="card">
-                <div class="card-head"><h2>改动集中在新增，不是改写</h2></div>
-                <div class="bars">
-                    <div class="bar-row">
-                        <div class="lbl"><b>存量基线</b><span>10,955 行</span></div>
-                        <div class="bar"><div class="rewrite" data-w="2.83"></div><div class="base" data-w="97.17">原样保留</div></div>
-                    </div>
-                    <div class="bar-row">
-                        <div class="lbl"><b>GD 新增</b><span>9,399 行</span></div>
-                        <div class="bar"><div class="gd" data-w="86">86% GD 独有业务</div><div class="other" data-w="14">14%</div></div>
-                    </div>
-                </div>
-                <div class="legend12">
-                    <span><i style="background:var(--coral)"></i>改写 310 行（2.8%）</span>
-                    <span><i style="background:var(--amber)"></i>退款 / VAT / BOGO 等</span>
-                </div>
-            </article>
-            <article class="card card-accent">
-                <div class="card-head"><h2>3 个全新计价阶段</h2></div>
-                <div class="stg">
-                    <div class="item item-amber"><div><b>TWO_FOR_ONE</b><span>GD 的买一送一</span></div><span class="ok-tag">既有扩展点</span></div>
-                    <div class="item item-amber"><div><b>PARTIAL_REFUND</b><span>部分退款</span></div><span class="ok-tag">既有扩展点</span></div>
-                    <div class="item item-amber"><div><b>VAT</b><span>英国增值税</span></div><span class="ok-tag">既有扩展点</span></div>
-                </div>
-                <p class="note" style="margin-top:8px">每个都是：枚举 + Handler + <code>@PipelineStageBinding</code></p>
-            </article>
-        </section>
     </main>
-    <script>
-        Deck.styled.then(function () {
-            setTimeout(function () {
-                document.querySelectorAll('.cu').forEach(function (el) {
-                    Deck.countUp(el, Number(el.dataset.to), { duration: 1400 });
-                });
-            }, 300);
-        });
-        Deck.onStep(function (n) {
-            document.querySelectorAll('.bar [data-w]').forEach(function (el) {
-                el.style.width = n >= 1 ? el.dataset.w + '%' : '0';
-            });
-        });
-    </script>
 </body>
 </html>

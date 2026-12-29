@@ -34,8 +34,11 @@
             justify-content: center;
         }
 
-        .pair .item b { font-size: 20px; }
-        .pair .item span { font-size: 16px; }
+        .pair { gap: 8px; }
+        .pair .item { padding-bottom: 6px; padding-top: 6px; }
+        .pair .item b { font-size: 19px; }
+        .pair .item span { font-size: 15.5px; line-height: 1.4; }
+        .vs .card-head { margin-bottom: 10px; }
 
         .asis .item b { color: var(--coral); }
     </style>
@@ -46,21 +49,22 @@
             <div>
                 <div class="eyebrow"><i class="fas fa-history"></i> PART 01 · BACKGROUND</div>
                 <h1>Why Rebuild <em>Pricing</em></h1>
-                <p class="lead">价格计算原来散落在 PHP 2019 项目里。这次 Cart 重构，把它抽成独立的 Java 服务 <b>commerce-pricing</b>。</p>
+                <p class="lead">价格计算原来散落在 PHP 2019 和 easy 两个项目里，现在收拢为 <b>commerce-pricing</b> 这一个 <b>single source</b>。</p>
             </div>
-            <div class="page-no"><b>04</b> / 25</div>
+            <div class="page-no"><b>04</b> / 24</div>
         </header>
         <section class="vs">
             <article class="card card-coral asis">
                 <div class="card-head">
-                    <h2>AS-IS · PHP 2019</h2>
+                    <h2>AS-IS · 2019 + easy</h2>
                     <span class="pill pill-coral">Legacy</span>
                 </div>
                 <div class="pair">
                     <div class="item item-coral"><b>耦合度高</b><span>和购物车、订单逻辑缠在一起，无法独立迭代</span></div>
                     <div class="item item-coral"><b>扩展性差</b><span>多品牌差异靠 if/else 硬编码</span></div>
                     <div class="item item-coral"><b>维护困难</b><span>逻辑分散在多个文件，没有统一流水线</span></div>
-                    <div class="item item-coral"><b>一致性风险</b><span>Cart、Checkout、换货各算一部分</span></div>
+                    <div class="item item-coral"><b>一致性风险</b><span>两个项目各算一套，Cart、Checkout、换货各算一部分</span></div>
+                    <div class="item item-coral"><b>缺乏可测性</b><span>计算逻辑嵌在业务流程里，无法单独验证</span></div>
                 </div>
             </article>
             <div class="vs-mid"><i class="fas fa-arrow-right"></i></div>
@@ -71,9 +75,10 @@
                 </div>
                 <div class="pair">
                     <div class="item"><b>解耦：独立微服务</b><span>分层架构 + SPI，通过 HTTP 契约对接上下游</span></div>
-                    <div class="item item-cyan"><b>统一：一条 Pipeline</b><span>所有调用方共用一个计算 API</span></div>
+                    <div class="item item-cyan"><b>Single Source：一条 Pipeline</b><span>所有调用方共用一个计算 API，价格只在一处算</span></div>
                     <div class="item item-violet"><b>灵活：配置驱动</b><span>Stage、运费、配送费写在配置里，可按 locale 覆盖</span></div>
                     <div class="item item-amber"><b>渐进：先验证再切流</b><span>回放产线订单对比新旧结果</span></div>
+                    <div class="item" style="background:rgba(126, 231, 135, 0.08);border-left-color:var(--green)"><b>可测：无状态计算 API</b><span>同样的入参得到同样的结果，可以回放、可以对比</span></div>
                 </div>
             </article>
         </section>

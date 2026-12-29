@@ -3,132 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Triage Skill Overview</title>
+    <title>Evidence Tools</title>
     <script src="../deck.js"></script>
     <style>
-        .hflow { flex: 1; min-height: 0; }
-        .hflow .link { flex-basis: 24px; }
-        .hflow .node { padding: 16px 14px; }
-        .hflow .node b { font-size: 22px; }
-        .hflow .node span { font-size: 17px; line-height: 1.6; }
-
-        .tool {
-            background: rgba(100, 255, 218, 0.08);
-            border-left: 3px solid var(--mint);
-            border-radius: 4px;
-            color: var(--text);
-            font-family: var(--mono);
-            font-size: 13px;
-            line-height: 1.45;
-            margin-top: 8px;
-            overflow-wrap: anywhere;
-            padding: 6px 8px;
-        }
-
-        .hflow .node.ev { flex: 1.9 1 0; }
-        .hflow .node.ev .tool { font-size: 14px; padding: 8px 10px; }
-        .hflow .node.ev .tool b { color: var(--mint); display: inline; font-size: 14px; }
-
-        .hflow .node.gate { border-top-color: var(--coral); }
-        .hflow .node.loop { border-top-color: var(--violet); }
-
-        .warn {
-            color: var(--coral);
-            font-size: 15px;
-            font-weight: 700;
-            margin-top: auto;
-            padding-top: 10px;
-        }
-
-        .loopback {
-            border: 2px dashed rgba(195, 166, 255, 0.6);
-            border-top: 0;
-            border-radius: 0 0 10px 10px;
-            color: var(--violet);
-            font-size: 16px;
-            font-weight: 700;
-            height: 34px;
-            line-height: 30px;
-            margin: 0 4% 0 64%;
-            text-align: center;
-        }
-
-        .bottom12 {
+        .grid13 {
             display: grid;
+            flex: 1;
             gap: 16px;
             grid-template-columns: 1fr 1fr;
-            margin-top: 10px;
+            min-height: 0;
         }
+
+        .grid13 .card { gap: 12px; }
+
+        .grid13 .points {
+            flex: 1;
+            grid-auto-rows: minmax(0, 1fr);
+        }
+
+        .grid13 .point i { min-width: 96px; }
+
+        .slow {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .slow div {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1.5px solid rgba(255, 107, 107, 0.4);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .slow b {
+            color: var(--coral);
+            display: block;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .slow span { color: var(--text); font-size: 15px; }
+
+        .chain { font-size: 14px; line-height: 1.55; }
     </style>
 </head>
 <body>
-    <main class="slide" data-steps="2">
+    <main class="slide">
         <header class="header">
             <div>
-                <div class="eyebrow"><i class="fas fa-robot"></i> PART 02 · PRICING SHADOW TRIAGE SKILL</div>
-                <h1>From Report to <em>Root Cause</em></h1>
-                <p class="lead">输入一个 Jenkins build 号，逐单取证、判定、出报告，最后把新方法写回方法库。</p>
+                <div class="eyebrow"><i class="fas fa-tools"></i> PART 02 · EVIDENCE TOOLS</div>
+                <h1>Two Platforms, <em>Two Strategies</em></h1>
+                <p class="lead">SQL 平台用浏览器自动化；ELK 故意绕开浏览器，直接走 REST。</p>
             </div>
-            <div class="page-no"><b>16</b> / 25</div>
+            <div class="page-no"><b>16</b> / 24</div>
         </header>
-        <section class="hflow">
-            <div class="node fx" data-step="0">
-                <div class="step-no">INPUT</div>
-                <b>输入</b>
-                <span>build 号，支持区间；或本地报告</span>
-            </div>
-            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
-            <div class="node fx" data-step="0">
-                <div class="step-no">PARSE</div>
-                <b>解析</b>
-                <span>8 并发拉报告，抽出 request_id</span>
-            </div>
-            <div class="link fx" data-step="0"><i class="fas fa-chevron-right"></i></div>
-            <div class="node fx" data-step="0">
-                <div class="step-no">ROUTE</div>
-                <b>路由</b>
-                <span>按差异字段分桶，派给排查方法</span>
-                <div class="warn">只分诊<br>不下结论</div>
-            </div>
-            <div class="link fx" data-step="1"><i class="fas fa-chevron-right"></i></div>
-            <div class="node ev fx" data-step="1">
-                <div class="step-no">EVIDENCE</div>
-                <b>取证</b>
-                <div class="tool"><b>run_sql</b> Playwright → SQL 平台</div>
-                <div class="tool"><b>query_elk</b> REST → 全链路日志</div>
-                <div class="tool"><b>代码</b> 3 个仓库 + git log</div>
-                <div class="tool"><b>报文</b> 报告里的静态数据</div>
-            </div>
-            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
-            <div class="node gate fx" data-step="2">
-                <div class="step-no">JUDGE</div>
-                <b>判定</b>
-                <span>27 条方法，数值必须对得上</span>
-                <div class="warn" style="color:var(--mint)">confirmed<br>/ pending</div>
-            </div>
-            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
-            <div class="node fx" data-step="2">
-                <div class="step-no">OUTPUT</div>
-                <b>产出</b>
-                <span>HTML 批注、Excel、根因汇总</span>
-            </div>
-            <div class="link fx" data-step="2"><i class="fas fa-chevron-right"></i></div>
-            <div class="node loop fx" data-step="2">
-                <div class="step-no">CODIFY</div>
-                <b>沉淀</b>
-                <span>新类型写成方法；判错就修订</span>
-            </div>
-        </section>
-        <div class="loopback fx" data-step="2"><i class="fas fa-undo"></i> 写回方法库，下次直接复用</div>
-        <section class="bottom12">
-            <div class="strip fx" data-step="2">
-                <strong>彩蛋</strong>
-                <p>这个 Skill 本身也是<b>一条 Pipeline</b>。</p>
-            </div>
-            <div class="strip strip-amber fx" data-step="2">
-                <strong>RULE</strong>
-                <p>每条结论<b>必须附证据</b>：SQL / 日志 / 报文 / 源码。</p>
-            </div>
+        <section class="grid13">
+            <article class="card card-accent">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker">run_sql.mjs</div>
+                        <h2>把 SQL 网页平台当接口用</h2>
+                    </div>
+                    <span class="pill"><i class="fas fa-globe"></i> Playwright</span>
+                </div>
+                <div class="points">
+                    <div class="point"><i>FLOW</i><p>登录 → 选连接 → 填 SQL → 执行 → 读表 → <b>输出 JSON</b></p></div>
+                    <div class="point"><i>SESSION</i><p>首次登录后保存会话，之后免登录</p></div>
+                    <div class="point"><i>ENV</i><p>改一个字段，在 pre-gray / prod 之间切换</p></div>
+                    <div class="point"><i>READ-ONLY</i><p>只允许 SELECT、EXPLAIN、SHOW</p></div>
+                </div>
+            </article>
+            <article class="card card-coral">
+                <div class="card-head">
+                    <div>
+                        <div class="kicker" style="color:var(--coral)">query_elk.mjs</div>
+                        <h2>ELK：故意不用浏览器</h2>
+                    </div>
+                    <span class="pill pill-coral"><i class="fas fa-ban"></i> Browser</span>
+                </div>
+                <div class="slow">
+                    <div><b>~20 s</b><span>单个静态文件</span></div>
+                    <div><b>56</b><span>首屏文件数</span></div>
+                    <div><b>150–180 s</b><span>冷启动登录页</span></div>
+                </div>
+                <p class="note">改成两个 REST 调用：登录换 cookie，再发 query DSL。给一个 request_id，捞回整条调用链：</p>
+                <div class="code chain">commerce-pricing 收到请求
+  → commerce-product
+  → commerce-promotion   <span class="c">折扣分配矩阵</span>
+  → integration-insurance
+  → commerce-customer
+  → pricing <span class="r">WARN</span> → 返回响应</div>
+            </article>
         </section>
     </main>
 </body>
